@@ -9,7 +9,7 @@
        scrollbars on a dark-mode machine. -->
   <meta name="color-scheme" content="light">
   <title>The Real Heroes of Ecommerce</title>
-  <meta name="description" content="The Real Heroes of Ecommerce — a newsletter about CRO, Shopify, and the customers doing the grading.">
+  <meta name="description" content="Comics, CRO tips, insights on customer psychology, and a lot of rambling. The Real Heroes of Ecommerce newsletter.">
   <link rel="canonical" href="https://therealheroesofecommerce.com/">
   <link rel="icon" href="/favicon.png" type="image/png">
   <!-- The page is set entirely in this one face, so it is worth fetching
@@ -20,21 +20,26 @@
   <link rel="stylesheet" href="/assets/css/site.css">
   <style>
     /* ====================================================================
-       HOMEPAGE, rebuilt 2026-12-06 (Shep's call). The page is now one
-       comic and two buttons -- nothing else. It replaced the 2026-10-26
-       one-pager (the booth drawing, "CRO is a test", Shep's letter and
-       three text links) wholesale; that version is in git.
+       HOMEPAGE, rebuilt 2026-12-06 (Shep's call). The page is a header,
+       one comic, one line of copy and one button. It replaced the
+       2026-10-26 one-pager (the booth drawing, "CRO is a test", Shep's
+       letter and three text links) wholesale; that version is in git.
 
-       Everything the page does NOT have is the point. No header bar, no
-       wordmark, no nav, no site footer, no copy. The comic carries the
-       argument and the two buttons are the only asks. Anything added
-       here has to beat "nothing", which is a higher bar than it sounds.
+       Everything the page does NOT have is still the point. No feature
+       list, no cards, no post list, no site footer. Anything added here
+       has to beat "nothing", which is a higher bar than it sounds.
 
        The rest of the site is still published but is deliberately not
        linked from here: /newsletter/ (the hub and all 125 issues) and
        /workshop/* stay live and unlisted, reachable by URL or from
        search only -- Shep's call, 2026-12-06. /cro-strategy/ redirects
        here. The only on-site link below is the privacy policy.
+
+       Everything is flush left on one axis: the logo, the comic, the
+       copy and the button all start at the same place. That is why the
+       header's .wrap is pulled in to the stage width rather than running
+       to the shared 1120 -- otherwise the wordmark sits left of the
+       picture under it and the column has two left edges.
 
        Still Bryndan Write, as this page has been since 2026-10-26 --
        which matters more now than it did: the comic's own lettering is
@@ -50,14 +55,19 @@
       font-display: swap;
     }
 
-    /* The page takes site.css's tokens, 8px corners and .wrap, and
-       re-points --font at Bryndan. That carve-out is the whole of what
-       makes this page look like itself. */
+    /* The page takes site.css's tokens, 8px corners, .wrap, the header
+       bar and .btn, and re-points --font at Bryndan. That carve-out is
+       the whole of what makes this page look like itself. */
     :root {
       /* The face has ONE weight; the fallback list is ordered to keep the
          reflow small rather than to look like Bryndan, which nothing in a
          system stack does. */
       --font: "Bryndan Write", "Space Grotesk", system-ui, sans-serif;
+      /* One number for the column, used by the header and the stage so
+         they cannot drift apart. 820 rather than the shared 1120: the
+         comic is 1200x900 line art, and past about this width the hand
+         lettering starts to look like a blown-up screenshot. */
+      --stage: 820px;
     }
 
     /* Without this, a browser asked for bold draws Bryndan by smearing
@@ -66,10 +76,10 @@
        other page is set in a face that has a real bold. */
     body { font-synthesis-weight: none; }
 
-    /* The page is one short object, so it is centred in the viewport
-       rather than sitting at the top of a tall empty column. min-height
-       with a flex column keeps the privacy line pinned to the bottom on a
-       tall window without the comic drifting away from the buttons. */
+    /* The page is one short object, so the content block is centred in
+       the viewport rather than sitting at the top of a tall empty
+       column. The privacy line stays pinned to the bottom on a tall
+       window without the comic drifting away from the button. */
     body {
       min-height: 100svh;
       display: flex;
@@ -83,30 +93,72 @@
       padding-block: 40px;
     }
 
-    /* 820px, not the shared 1120: the comic is 1200x900 line art on
-       transparent white, and past about this width the hand lettering
-       starts to look like a blown-up screenshot. */
-    .stage { max-width: 820px; }
+    /* --- header --------------------------------------------------------
+       Wordmark left, one control right -- the structure site.css already
+       draws for every other page. Two things are local to this page: the
+       row is pulled in to the stage width so the mark lines up with the
+       comic, and the control is the outline button rather than site.css's
+       amber `.cta`, because the amber is spoken for by the newsletter
+       button below and two fills would be the page shouting twice.
 
+       240px for the mark is the sizing tuned to the two-line wordmark --
+       see CLAUDE.md before swapping in a different logo.
+       ------------------------------------------------------------------ */
+    .site-header .wrap { max-width: var(--stage); }
+    .site-nav a.cta--ghost {
+      padding: 0 24px;
+      color: var(--fg);
+      background: #ffffff;
+      border: 1px solid var(--line);
+    }
+    .site-nav a.cta--ghost:hover { border-color: var(--fg); color: var(--fg); }
+
+    .stage { max-width: var(--stage); }
+
+    /* The comic is a transparent PNG, so the radius and the shadow have
+       nothing to hold on to on their own -- hence the white fill and the
+       hairline. 12px is Shep's call and the one thing on the site that
+       is not the shared 8px; the shadow is deliberately lighter than
+       --card-shadow, which is built to lift a card off a section
+       background and would read as a drop shadow under a drawing. */
     .comic {
       display: block;
       width: 100%;
       height: auto;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.07);
     }
 
-    /* The two asks. Amber fill for the newsletter -- the thing the page
-       is actually for -- and the outline for the other, so there is one
-       primary and one secondary rather than two shouts. .btn-row comes
-       from site.css. */
-    .asks { justify-content: center; margin-top: 8px; }
-    .asks .btn { font-size: 1.0625rem; }
+    /* The one line of copy. A notch above body size so it reads as the
+       page's sentence rather than a caption, and held to a measure --
+       Bryndan is wide, and across the full 820 this runs past the point
+       where the eye can find the next line. */
+    .pitch {
+      max-width: 58ch;
+      margin: 32px 0 0;
+      font-size: clamp(1.05rem, 1.7vw, 1.22rem);
+      line-height: 1.6;
+    }
+
+    /* .btn-row from site.css is already flex-start, so the button sits
+       on the same left edge as everything above it. */
+    .ask { margin-top: 20px; }
+    .ask .btn { font-size: 1.0625rem; }
 
     /* Not the shared site-footer include: this page links to one thing on
-       this site and that is deliberate. Quiet enough not to compete with
-       the buttons. */
+       this site and that is deliberate. Left with the rest of the column,
+       not centred under it. */
     .legal {
+      /* body is a flex column, so without this the <p> shrinks to its
+         own text and `margin-inline: auto` centres that box -- the link
+         ends up in the middle of the window instead of on the column's
+         left edge with everything else. */
+      width: 100%;
+      max-width: var(--stage);
+      margin-inline: auto;
       padding: 0 var(--gutter) 28px;
-      text-align: center;
       font-size: 0.875rem;
       color: var(--muted);
     }
@@ -114,14 +166,31 @@
 
     @media (max-width: 600px) {
       main { padding-block: 24px; }
-      /* Stacked and full-width: two pills side by side at phone width end
-         up as two cramped half-buttons. */
-      .asks { flex-direction: column; align-items: stretch; }
-      .asks .btn { width: 100%; }
+      /* Full-width button: a single pill floating at phone width looks
+         like it came loose from something. */
+      .ask .btn { width: 100%; }
+    }
+    @media (max-width: 420px) {
+      .site-header .bar { gap: 12px; }
+      .brand img { width: 170px; }
+      .site-nav a.cta--ghost { height: 40px; padding: 0 14px; font-size: 0.9rem; }
     }
   </style>
 </head>
 <body>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="bar">
+      <a class="brand" href="/" aria-label="The Real Heroes of Ecommerce home">
+        <img src="logo.png" alt="The Real Heroes of Ecommerce" width="1000" height="225">
+      </a>
+      <nav class="site-nav">
+        <a class="cta cta--ghost" href="https://www.linkedin.com/in/jasonsdshepherd/">Contact me</a>
+      </nav>
+    </div>
+  </div>
+</header>
 
 <main>
   <div class="stage wrap">
@@ -131,9 +200,12 @@
     <img class="comic" src="comic-optimize-it-later.png" width="1200" height="900"
          alt="Three pixel-art figures. The boss says: &quot;Ok team, let's just get this page up now, we can otpimize it later.&quot; An employee asks: &quot;uh…. when's later, boss?&quot; The boss answers: &quot;After we blew through our ad budget.&quot;">
 
-    <div class="btn-row asks">
+    <!-- Shep's copy, 2026-12-06, verbatim. "The RHOE newsletter" is his
+         abbreviation and stays. -->
+    <p class="pitch">Sign up for The RHOE newsletter and get comics, tips for CRO, insights on customer psychology, and a lot of rambling.</p>
+
+    <div class="btn-row ask">
       <a class="btn btn--primary" href="https://heroesofecommerce.substack.com">Go to newsletter</a>
-      <a class="btn btn--ghost" href="https://www.linkedin.com/in/jasonsdshepherd/">Contact me</a>
     </div>
   </div>
 </main>

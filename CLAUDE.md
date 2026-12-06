@@ -50,7 +50,17 @@ being redone later — don't rebuild it from history without asking.
 
 ## Pages
 
-- `index.html` — the homepage. One comic, two buttons, one privacy link.
+- `index.html` — the homepage: header (wordmark left, "Contact me" to
+  LinkedIn right), the comic, one line of Shep's copy, a "Go to
+  newsletter" button to Substack, and a privacy link. Everything is
+  flush left on ONE axis, which is why the header's `.wrap` is pulled in
+  to the stage width (`--stage`, 820px) instead of running to the shared
+  1120 — otherwise the wordmark sits left of the picture under it. The
+  comic is the site's one 12px corner (everything else is 8px) with a
+  lighter shadow than `--card-shadow`, plus a white fill and a hairline,
+  because the PNG is transparent and a radius has nothing to bite on
+  without them. The header control is the outline style, not site.css's
+  amber `.cta`: the amber is spoken for by the newsletter button.
   It is **set in Bryndan Write, not Space Grotesk** — see Style. That
   matters more than it used to: the comic's own lettering is hand-drawn,
   and a geometric sans under it reads as two documents stacked. It takes
