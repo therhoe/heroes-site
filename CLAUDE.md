@@ -6,23 +6,35 @@ Always `git pull` before starting — Shep edits and commits from his own machin
 Marketing site for a boutique CRO agency (Shep + one other person), built
 around the Snapshot CRO Shopify app.
 
-**Pause mode ended (2026-10)**: the Substack redirect stub and
-`preview-home.html` are gone. `index.html` IS the live homepage —
-make homepage changes there.
+**The homepage is one comic and two buttons** (Shep's call,
+2026-12-06). `index.html` is the live homepage: the comic
+`comic-optimize-it-later.png`, a "Go to newsletter" button to Substack,
+a "Contact me" button to LinkedIn, and a small privacy link. No header
+bar, no wordmark, no nav, no site footer, no copy. That replaced the
+2026-10-26 one-pager (the booth drawing, "CRO is a test", Shep's letter
+and three text links) wholesale; it is in git. **Anything added here has
+to beat "nothing"** — that bar is the page's whole design.
 
-**The homepage was a one-pager from 2026-10-26 to 2026-11-25**: Shep's
-letter and three off-site links, deliberately linking to nothing else
-on this site, with the newsletter archive orphaned as the accepted
-cost. **That ended 2026-11-25** (Shep's call) when a shared footer went
-on every page — Home · Work with me · Newsletter · Privacy Policy. The
-archive is reachable from the front door again. The letter itself is
-untouched; it is the footer that links out, not the copy.
+**Live but deliberately unlisted**: `/newsletter/` (the hub and all 125
+issues) and `/workshop/*`. They keep working for anyone with a link or
+coming from search; nothing on the site links to them from the front
+door. Shep's call, 2026-12-06 — the archive was kept rather than
+redirected because it ranks, and the workshop because someone Shep knows
+uses it as reference. Don't "fix" the orphaning.
 
-**The site was cut down hard on 2026-11-25** (Shep's call). Deleted,
-with their assets: `hire-cro-agency.html`, `snapshot/` entire (both the
-landing page and `grid.html`), `snapshot-insights.html`, `demo/` (10
-pages) and `learn/` (4). That took the site from 210 live URLs to 192.
-All of it is in git; none of it was the only copy. `/snapshot/` is
+**`/cro-strategy/` came down 2026-12-06** (Shep's call). `cro-strategy.html`
+is now a `noindex` meta-refresh stub to `/`, kept at the same permalink
+because the URL was handed out and is linked from newsletter issues. The
+real page — hero and bio card, logo marquee, four-step timeline, PACE
+cards, Data Analytics section, $150 booking card, three CTAs at
+`https://cal.com/jason-shepherd-fblx2v/snapshot-cro` — is in git. Don't
+rebuild it from history without asking. Its assets (`assets/logos/`,
+`assets/logos/tools/`, `shep.jpg`) are still in the repo, unused.
+
+**Earlier cuts, for context.** The site was cut hard on 2026-11-25:
+`hire-cro-agency.html`, `snapshot/` entire, `snapshot-insights.html`,
+`demo/` (10 pages) and `learn/` (4) were deleted, 210 live URLs down to
+192. All of it is in git; none of it was the only copy. `/snapshot/` is
 being redone later — don't rebuild it from history without asking.
 
 ## Current facts (don't reintroduce stale numbers)
@@ -38,45 +50,40 @@ being redone later — don't rebuild it from history without asking.
 
 ## Pages
 
-- `index.html` — homepage, rebuilt 2026-10-26 as a one-pager on the shape
-  of idiosync.site's index: a drawing at ~36% of the measure, the
-  headline "CRO is a test" with the yellow highlight, Shep's letter at a
-  64ch measure, and three plain text links (Substack, the App Store
-  listing, LinkedIn). It replaced the wide two-column hero and the
-  three-card grid wholesale — that version is in git at `2b182c7~1`. It
-  is **set in Bryndan Write, not Space Grotesk** — see Style. No cards,
-  no feature list: anything added here has to beat "nothing".
-  The header pill was black and round until 2026-11-25; it is now the
-  site's amber 8px control like every other page's.
-- `cro-strategy.html` → `/cro-strategy/` — the CRO service page, built
-  2026-11-24/25 from a redesign a friend made in Claude, which Shep
-  preferred to his own. It is **the page the site's styling comes
-  from** — see Style. Hero with a bio card, a client logo marquee, a
-  four-step timeline, the PACE cards, a Data Analytics section
-  (Snapshot / GA4 / Clarity) with a Loom walkthrough, and a $150
-  booking card. All three CTAs point at
-  `https://cal.com/jason-shepherd-fblx2v/snapshot-cro`; change one,
-  change all three. **`/snapshot/` on the standalone site still
-  advertises the same session at $90** — the two prices have not been
-  reconciled.
-  Its header wears the SNAPSHOT wordmark, not the site's, at its own
-  190px sizing: that mark is 3.4:1 against `logo.png`'s 4.4:1, so the
-  240px used elsewhere stands 70px tall and bursts the bar.
-- `newsletter.html` → `/newsletter/` — newsletter hub (latest issues +
-  year-grouped archive, 125 issues). Moved onto `site.css` 2026-11-25;
-  its canvas came down from 1200 to the shared 1120.
-- `snapshot-privacy-policy.html` — the app's privacy policy, and the only
-  one there is. Restyled 2026-11-25 onto `site.css`: it had been the
-  site's outlier, system sans with its own blue links and greys and no
-  header. It keeps a 760px measure (`.wrap` is overridden) because it
-  is prose end to end. `privacy-policy.html` is NOT a second policy: it
-  is a redirect stub left at the old URL because that address is
-  probably registered as the app's privacy link in the Shopify Partner
-  Dashboard, where a 404 is a review problem. Delete it once that
-  listing is repointed. It keeps the pre-redesign styling on purpose
-  (Shep's call) and is the one page that does NOT load `site.css`.
+- `index.html` — the homepage. One comic, two buttons, one privacy link.
+  It is **set in Bryndan Write, not Space Grotesk** — see Style. That
+  matters more than it used to: the comic's own lettering is hand-drawn,
+  and a geometric sans under it reads as two documents stacked. It takes
+  `site.css` for tokens, 8px corners, `.wrap` and `.btn`, but does NOT
+  include `_includes/site-footer.html` — the one privacy link is its own
+  markup, on purpose. The stage is capped at 820px, not the shared 1120:
+  past that the hand lettering looks like a blown-up screenshot.
+- `privacy.html` → `/privacy.html` — **the website's own privacy policy**,
+  written 2026-12-06. Covers hosting logs (GitHub Pages), the newsletter
+  and workshop email forms (Apps Script → private Google Sheet, Substack
+  for delivery), and the fact that there is no analytics, no advertising
+  and no cookie set by this site — which is true, nothing on the site
+  loads a tag. Contact is the LinkedIn profile, not an email address.
+  This is what the shared footer's "Privacy Policy" points at now.
+- `snapshot-privacy-policy.html` — **the Snapshot CRO app's policy**, a
+  different document for a different thing. Still the one registered
+  with Shopify. Styled off `site.css` with a 760px measure (`.wrap` is
+  overridden) because it is prose end to end.
+  `privacy-policy.html` is NOT a third policy: it is a redirect stub left
+  at the old URL because that address is probably registered as the app's
+  privacy link in the Shopify Partner Dashboard, where a 404 is a review
+  problem. Delete it once that listing is repointed. It keeps the
+  pre-redesign styling on purpose (Shep's call) and is the one page that
+  does NOT load `site.css`.
   **Check whether the Partner Dashboard still links `/snapshot/`** —
-  that page is a 404 now.
+  that page is a 404.
+- An **idiosync privacy policy** was asked for on 2026-12-06 and is not
+  written yet: Shep still has to say what idiosync collects. Don't guess
+  at it.
+- `newsletter.html` → `/newsletter/` — newsletter hub (latest issues +
+  year-grouped archive, 125 issues). Live, unlisted. On `site.css` since
+  2026-11-25; shared 1120 canvas.
+- `cro-strategy.html` → `/cro-strategy/` — redirect stub, see above.
 
 ## Assets (root, all transparent PNG, Shep's own art)
 
@@ -94,16 +101,18 @@ being redone later — don't rebuild it from history without asking.
   `.is-light` adding `invert(1)` for the two light marks and
   `.is-square` sizing the one square badge. Don't use
   `filter: brightness(0)` — it flattens knockout text into the badge.
-- `assets/logos/tools/` — `snapshot.png`, `ga4.svg`, `clarity.png` for
-  the Data Analytics cards. **`snapshot.png` is load-bearing twice**:
-  it is also `/cro-strategy/`'s header wordmark, because the copy it
-  used to use (`snapshot/assets/img/logo-black.png`) was deleted with
-  that directory.
+- `assets/logos/tools/` — `snapshot.png`, `ga4.svg`, `clarity.png`, the
+  Data Analytics cards' marks. Unused since `/cro-strategy/` became a
+  stub; kept for when it comes back.
+- `comic-optimize-it-later.png` — 1200x900. **The homepage.** The whole
+  page is this image plus two buttons. Shep's art; the lettering is
+  hand-drawn and has a typo in it ("otpimize") that is his and stays.
+  The alt text carries the joke verbatim, because the joke is the page.
 - `hero-booth-cro.png` — 1000x1000, the booth with a "Conversion rate
-  optimization" sign and white panels. This is the homepage drawing.
+  optimization" sign and white panels. Was the homepage drawing
+  2026-10-26 → 2026-12-06. Unused now but kept.
 - `hero-booth.png` — the earlier booth, yellow panels and an "ANALYTICS /
-  Help 5¢" sign. Unused since the 2026-10-26 one-pager but kept. Don't
-  consolidate the two.
+  Help 5¢" sign. Unused but kept. Don't consolidate the three.
 - `heroes-lineup.png` — the old hero band, unused but kept.
 
 Not art, but it lives with it: `assets/fonts/bryndan-write.woff2`, 23KB,
@@ -127,8 +136,11 @@ the homepage's typeface. See Style.
   consent first.
 - Migration script: `.claude/scripts/migrate_substack.py` (takes the
   Substack export zip).
-- `_includes/site-footer.html` is the footer on every public page: Home ·
-  Work with me · Newsletter · Privacy Policy, and nothing else.
+- `_includes/site-footer.html` is the shared footer: Home · Newsletter ·
+  Privacy Policy (`/privacy.html`), and nothing else. It renders on
+  `/newsletter/`, the 125 issues and the two policy pages. **The homepage
+  does NOT include it** as of 2026-12-06 — it carries one quiet privacy
+  link instead.
   `index.html` and `snapshot-privacy-policy.html` had no front matter
   before 2026-11-25, so Jekyll copied them verbatim and never ran
   Liquid on them; both now carry an empty front matter block so the
@@ -195,7 +207,8 @@ and the separate "marketing pages" look went with the pages that wore
 them.
 
 **`assets/css/site.css` is the system, and `/cro-strategy/` is where it
-came from** — Shep picked that page's styling and it was lifted out so
+came from** (that page is a stub now, but the stylesheet it donated is
+still the site's) — Shep picked that page's styling and it was lifted out so
 every page draws from one file instead of four drifting copies. It
 owns the tokens, base type, `.wrap`, the header bar, nav, buttons, the
 card primitive, `.eyebrow` and the footer. A page's own `<style>` block
@@ -212,8 +225,9 @@ keeps only what that page alone needs.
 - `.btn--primary` / `.btn--ghost` must stay AFTER `.btn` in source
   order — same specificity, and they were once above it, which made
   both hero buttons black.
-- `_includes/site-footer.html` is the footer on every page. Markup
-  only: styling lives in `site.css`. Four links, no others.
+- `_includes/site-footer.html` is the shared footer. Markup only:
+  styling lives in `site.css`. Three links, no others — and not on the
+  homepage.
 - Normal capitalization throughout, including nav items and buttons —
   Shep's call, 2026-10-05. Don't lowercase them.
 - `newsletter.html` and the newsletter layout keep a **sticky** header.
@@ -271,11 +285,11 @@ breaks the meaning. Do NOT "fix" grammatical quirks that could be
 deliberate, or creative spellings ("secret layer", "tons of nonsense") —
 when in doubt, keep it verbatim and flag it instead.
 
-**Newsletter lists**: the old "show ALL posts uncapped" homepage panel
-went away with the 2026-10 redesign. Now the homepage card shows the
-latest 6 (`index.html`, `limit: 6`) and the hub shows the latest 3 plus
-the full year-grouped archive, which IS uncapped (`newsletter.html`).
-Keep the archive complete — the length "shows commitment" (Shep).
+**Newsletter lists**: the homepage has carried no post list since the
+2026-10 redesign and carries nothing at all now. The hub shows the
+latest 3 plus the full year-grouped archive, which IS uncapped
+(`newsletter.html`). Keep the archive complete — the length "shows
+commitment" (Shep).
 
 **EXCEPTION: newsletter posts** (`_newsletter/*.html`) keep their exact
 source formatting and capitalization. Never restyle article content.
