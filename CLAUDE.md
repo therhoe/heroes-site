@@ -104,16 +104,49 @@ being redone later — don't rebuild it from history without asking.
 - `cro-strategy.html` → `/cro-strategy/` — the CRO session page. Live
   but unlisted, see above. On `site.css`, which it donated; keeps its
   own `<style>` block for what only it needs.
-- `welcome.html` → `/welcome/` — **a copy of `cro-strategy.html`**,
-  taken 2026-12-09 (Shep's call) to be changed over gradually. Only the
-  hero differs so far: the RHOE wordmark instead of Snapshot's, the
-  "Welcome to The RHOE" h1, Shep's scope-creep paragraph, and two
-  hrefless buttons ("Skip to the apps", "Contact Shep") waiting on
-  destinations. Everything under the hero — marquee, four-step
-  timeline, PACE cards, Data Analytics, the $150 booking card — and the
-  header's cal.com pill are still the CRO page's, on purpose. **The two
-  files are near-identical**: a fix to one almost certainly belongs in
-  the other until they genuinely diverge. Also live and unlisted.
+- `welcome.html` → `/welcome/` — **started as a copy of
+  `cro-strategy.html`**, taken 2026-12-09 (Shep's call) to be changed
+  over gradually. Live and unlisted like the rest. It has already moved
+  on from the copy in four places:
+  - **The hero.** The RHOE wordmark (`logo.png`) instead of Snapshot's,
+    the "Welcome to The RHOE" h1, Shep's scope-creep paragraph, and two
+    **hrefless** buttons ("Skip to the apps", "Contact Shep") waiting on
+    destinations — no `href` rather than `#`, so they are honestly
+    inert; add the href and they work. Because the mark is the two-line
+    `logo.png`, this page does NOT carry `/cro-strategy/`'s 190px
+    `.brand img` override — it takes site.css's 240px, and 170px on a
+    phone. Don't copy that override back in.
+  - **The bio card's name line.** The two-line role list
+    (`.bio-titles`) is replaced by `.bio-name` — "← Shep", the arrow
+    `aria-hidden` and pinned to `--font` because U+2190 is outside the
+    font subset. The bio paragraph is Shep's newer "stumbling through
+    ecommerce since 2014" copy, not the CRO page's.
+  - **A 60/40 `.explore` section** under the hero (Shep's call,
+    2026-12-09): one tall card left, two stacked right, same shape as
+    Data Analytics but `3fr`/`2fr` — fractions, not percentages, or the
+    24px gap overflows. Every word in it is **lorem ipsum** and every
+    button in it is inert, by instruction: the shape is the deliverable,
+    not the copy. Each card's "Find out more" is a real `<button>` that
+    opens ONE shared `<dialog>`, filled by cloning the card's own
+    `.ex-modal-src` block — so a card and its modal copy are edited in
+    the same place. `showModal()` gives the focus trap, Esc and the
+    backdrop; the modal art is `hero-booth.png` standing in.
+  - **Bryndan Write on headings and buttons** (Shep's call,
+    2026-12-09), via `--font-display`, with the font preloaded. Body
+    copy stays Space Grotesk. The face ships ONE weight and
+    `font-synthesis-weight: none` is set with it, so every
+    `font-weight: 700` here renders regular — hierarchy is size, not
+    weight, and a heading cannot be fixed by adding weight. `.eyebrow`
+    is deliberately excluded. See Style for the rest of the font's
+    gotchas.
+
+  Everything else under the hero — the marquee, the four-step timeline,
+  the PACE cards, Data Analytics, the $150 booking card — and the
+  header's cal.com pill are still the CRO page's, on purpose. So **the
+  two files still share most of their markup**: a fix below the hero
+  that isn't in the four areas above almost certainly belongs in both.
+  The page's own `<style>` block carries long notes on each of these
+  decisions; read them before editing it.
 
 ## Assets (root, all transparent PNG, Shep's own art)
 
@@ -142,11 +175,14 @@ being redone later — don't rebuild it from history without asking.
   optimization" sign and white panels. Was the homepage drawing
   2026-10-26 → 2026-12-06. Unused now but kept.
 - `hero-booth.png` — the earlier booth, yellow panels and an "ANALYTICS /
-  Help 5¢" sign. Unused but kept. Don't consolidate the three.
+  Help 5¢" sign. **In use again since 2026-12-09** as the stand-in art
+  in all three of `/welcome/`'s `.explore` modals, until there is real
+  art for them. Don't consolidate the three booths.
 - `heroes-lineup.png` — the old hero band, unused but kept.
 
 Not art, but it lives with it: `assets/fonts/bryndan-write.woff2`, 23KB,
-the homepage's typeface. See Style.
+the homepage's typeface — and, since 2026-12-09, `/welcome/`'s headings
+and buttons. See Style.
 
 ## Content collections
 
@@ -262,10 +298,14 @@ keeps only what that page alone needs.
 - `newsletter.html` and the newsletter layout keep a **sticky** header.
   That is behaviour their year headers need, not a style difference.
 
-**The homepage is the one carve-out.** It takes all of `site.css` —
-8px corners, the amber pill, the shared footer, the 1120 canvas — but
-re-points `--font` at **Bryndan Write**, self-hosted at
-`assets/fonts/bryndan-write.woff2`, copied from the idiosync repo.
+**The homepage is the carve-out, and `/welcome/` is half of one.** The
+homepage takes all of `site.css` — 8px corners, the amber pill, the
+shared footer, the 1120 canvas — but re-points `--font` at **Bryndan
+Write**, self-hosted at `assets/fonts/bryndan-write.woff2`, copied from
+the idiosync repo. `/welcome/` uses the same face from 2026-12-09, but
+only on its headings and buttons, via its own `--font-display`; its body
+copy stays Space Grotesk, and `.eyebrow` is excluded. Everything below
+applies to both, except where it says "the homepage".
 Things that follow from the face, and that will bite anyone editing it:
 
 - **It ships ONE weight.** `font-synthesis-weight: none` is on the body,
