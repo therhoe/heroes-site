@@ -454,13 +454,58 @@ permalink: /welcome/
        are 160px square so they stay sharp on a 3x screen.
        ------------------------------------------------------------------ */
     .says { padding-block: 76px 44px; }
+    /* 10px, not 24px: the section grew a lede under its heading on
+       2026-12-09 and the two belong together. The old 24px now sits
+       below the lede instead. */
     .says h2 {
-      margin: 0 0 24px;
+      margin: 0 0 10px;
       font-size: clamp(1.4rem, 2.4vw, 1.8rem);
       font-weight: 700;
       line-height: 1.2;
       letter-spacing: -0.025em;
     }
+    .says .lede { max-width: 68ch; margin: 0 0 28px; color: var(--muted); }
+
+    /* --- the services grid ----------------------------------------------
+       Shep's call, 2026-12-09: a 2x2 of what the CRO work covers, under
+       the intro and above the client quotes.
+
+       A real <ul>. It is a list of four things, and a screen reader
+       saying "list, four items" is the whole point -- a grid of <div>s
+       would say nothing. list-style is dropped and the marker drawn as
+       a ::before square, because the accent cannot carry text (see
+       CLAUDE.md) but is fine as a block of colour beside it.
+
+       2x2 by `repeat(2, minmax(0, 1fr))`, collapsing to one column with
+       the rest of the page at the 760px breakpoint below.
+       ------------------------------------------------------------------ */
+    .svc-grid {
+      list-style: none;
+      margin: 0 0 40px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+    }
+    .svc-grid li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .svc-grid li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      /* 0.75em down from the text's own top, so the square sits on the
+         first line's optical centre and stays there if an item wraps. */
+      top: 0.55em;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
     .says-grid {
       display: grid;
       grid-template-columns: 1.5fr 1fr;
@@ -592,11 +637,6 @@ permalink: /welcome/
        section full-bleed on a phone. */
     .cover { padding-block: 76px 96px; }
     #what-we-cover { scroll-margin-top: 28px; }
-    /* Same reason as #what-we-cover above: without it the heading lands
-       flush against the top of the viewport. .explore's own 72px of top
-       padding already sits inside the section, so this only needs to
-       clear the gap, not repeat it. */
-    #apps { scroll-margin-top: 28px; }
     .cover h2 {
       margin: 0 0 14px;
       font-size: clamp(1.55rem, 2.6vw, 2.05rem);
@@ -957,6 +997,7 @@ permalink: /welcome/
       .marquee-track { gap: 40px; padding-right: 40px; }
       .pace-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
       .says-grid { grid-template-columns: minmax(0, 1fr); }
+      .svc-grid { grid-template-columns: minmax(0, 1fr); }
       /* No .letter override on purpose -- more air here on a phone would
          undo the join and split the page into two blocks. */
     }
@@ -1006,18 +1047,11 @@ permalink: /welcome/
         <h1>Welcome to The RHOE</h1>
         <p class="sub">The project is a great example of scope-creep. The RHOE started out as a newsletter and then a podcast. But podcasting is harder than coding, so I started learning that. Now there are three Shopify apps and a lot of conversion rate optimization work on the side. The newsletter is still lettering, and more to check out if you do the whole Shopify thing&hellip;</p>
 
-        <div class="btn-row">
-          <!-- Wired up 2026-12-09 (Shep's call); both were hrefless
-               until then. "Skip to the apps" is a same-page jump to
-               #apps, the L'entree section -- note that section holds
-               the newsletter card as well as the two apps, so the jump
-               lands slightly above what the label promises. "Contact
-               Shep" goes to the same LinkedIn profile the homepage's
-               "Contact me" uses; there is no contact address on the
-               site by design. -->
-          <a class="btn btn--primary" href="#apps">Skip to the apps</a>
-          <a class="btn btn--ghost" href="https://www.linkedin.com/in/jasonsdshepherd/">Contact Shep</a>
-        </div>
+        <!-- The hero's two buttons ("Skip to the apps", "Contact Shep")
+             were removed 2026-12-09 at Shep's request, a few hours after
+             being wired up. The .btn-row goes with them rather than
+             being left empty: an empty flex row still contributes its
+             gap and margin. Both are in git if they come back. -->
       </div>
 
       <!-- Shep's copy, rewritten by him 2026-11-25. Verbatim: the
@@ -1058,9 +1092,9 @@ permalink: /welcome/
        <dialog>, its script and all the .ex-modal rules with it. If a
        card ever needs a modal again, it is in git, not commented out
        here. -->
-  <section class="explore wrap" id="apps">
-    <h2>L'entrée</h2>
-    <p class="lede">Here are the big projects we got going...</p>
+  <section class="explore wrap">
+    <h2>Big Projects</h2>
+    <p class="lede">Here are the big things we got going on...</p>
 
     <div class="explore-grid">
 
@@ -1166,7 +1200,27 @@ permalink: /welcome/
        no NWFA mark in assets/logos/, and inventing one for a real
        company is not on. -->
   <section class="says wrap">
-    <h2>What clients say&hellip;</h2>
+    <!-- Retitled from "What clients say..." 2026-12-09 (Shep's call) and
+         given an intro and a services grid. The client quotes below are
+         unchanged and now close the section rather than being all of
+         it: services, then the proof. NOTE this is the first change in
+         this section that /cro-strategy/ does NOT get -- the two pages
+         have genuinely diverged here. -->
+    <h2>CRO Services</h2>
+    <!-- Shep's copy, 2026-12-09, verbatim but for the casing of the
+         list items below. -->
+    <p class="lede">I approach conversion rate optimization using the PACE framework, something I developed from working in qualitative research. It is specifically geared towards ecommerce and digital marketing. And it gets great results. You can read more about it below, or I would be happy to walk you through it.</p>
+
+    <!-- "Experimentation &amp; AB testing" came in as "AB Testing".
+         Lowercased to match the other three, per CLAUDE.md's rule about
+         normalising pasted copy to the page's pattern. The "AB" itself
+         is left as Shep wrote it, not changed to "A/B". -->
+    <ul class="svc-grid">
+      <li>On-page analysis</li>
+      <li>Traffic &amp; channel audit</li>
+      <li>Experimentation &amp; AB testing</li>
+      <li>Conversion funnel audit</li>
+    </ul>
 
     <div class="says-grid">
 

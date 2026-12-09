@@ -123,14 +123,13 @@ being redone later — don't rebuild it from history without asking.
   over gradually. Live and unlisted like the rest. It has already moved
   on from the copy in four places:
   - **The hero.** The RHOE wordmark (`logo.png`) instead of Snapshot's,
-    the "Welcome to The RHOE" h1, Shep's scope-creep paragraph, and two
-    buttons, wired up 2026-12-09: "Skip to the apps" jumps to `#apps`,
-    the `.explore` section (which also holds the newsletter card, so the
-    jump lands a little above what the label promises), and "Contact
-    Shep" goes to the same LinkedIn profile the homepage uses — there is
-    no contact address on the site by design. `#apps` carries
-    `scroll-margin-top`, like `#what-we-cover`, or the heading lands
-    flush against the top of the viewport. Because the mark is the two-line
+    the "Welcome to The RHOE" h1, Shep's scope-creep paragraph, and **no
+    buttons**. It had two, "Skip to the apps" and "Contact Shep"; they
+    were hrefless, wired up on 2026-12-09, and removed a few hours later
+    the same day at Shep's request. The `.btn-row` went with them rather
+    than being left empty, and so did the `#apps` id and its
+    `scroll-margin-top`, which existed only as that button's target.
+    All of it is in git. Because the mark is the two-line
     `logo.png`, this page does NOT carry `/cro-strategy/`'s 190px
     `.brand img` override — it takes site.css's 240px, and 170px on a
     phone. Don't copy that override back in.
@@ -139,7 +138,8 @@ being redone later — don't rebuild it from history without asking.
     `aria-hidden` and pinned to `--font` because U+2190 is outside the
     font subset. The bio paragraph is Shep's newer "stumbling through
     ecommerce since 2014" copy, not the CRO page's.
-  - **A 60/40 `.explore` section** ("L'entrée") under the hero (Shep's
+  - **A 60/40 `.explore` section** ("Big Projects", renamed from
+    "L'entrée" 2026-12-09) under the hero (Shep's
     call, 2026-12-09): one tall card left, two stacked right, same shape
     as Data Analytics but `3fr`/`2fr` — fractions, not percentages, or
     the 24px gap overflows. All three cards are real; nothing in this
@@ -178,11 +178,22 @@ being redone later — don't rebuild it from history without asking.
     is deliberately excluded. See Style for the rest of the font's
     gotchas.
 
+  - **The `.says` section is now "CRO Services"** (Shep's call,
+    2026-12-09, renamed from "What clients say…"). Under the heading:
+    Shep's PACE intro paragraph, then `.svc-grid`, a 2x2 of what the
+    work covers. That grid is a real `<ul>` with `list-style` dropped
+    and the marker drawn as an amber `::before` square — `--accent`
+    cannot carry text, but it is fine as a block of colour. The two
+    client quotes are unchanged and now close the section instead of
+    being all of it. **This is the first change below the hero that
+    `/cro-strategy/` does not get**, so the two pages have genuinely
+    started to diverge here.
+
   Everything else under the hero — the marquee, the four-step timeline,
   the PACE cards, Data Analytics, the $150 booking card — and the
   header's cal.com pill are still the CRO page's, on purpose. So **the
   two files still share most of their markup**: a fix below the hero
-  that isn't in the four areas above almost certainly belongs in both.
+  that isn't in the five areas above almost certainly belongs in both.
   The page's own `<style>` block carries long notes on each of these
   decisions; read them before editing it.
 
