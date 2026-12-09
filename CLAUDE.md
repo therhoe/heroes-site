@@ -80,9 +80,17 @@ being redone later — don't rebuild it from history without asking.
   written 2026-12-06. Covers hosting logs (GitHub Pages), the newsletter
   and workshop email forms (Apps Script → private Google Sheet, Substack
   for delivery), and the fact that there is no analytics, no advertising
-  and no cookie set by this site — which is true, nothing on the site
-  loads a tag. Contact is the LinkedIn profile, not an email address.
-  This is what the shared footer's "Privacy Policy" points at now.
+  and no cookie set by this site — which was true of every page when it
+  was written: nothing on the site loaded a tag. Contact is the LinkedIn
+  profile, not an email address. This is what the shared footer's
+  "Privacy Policy" points at now.
+  **Out of date as of 2026-12-09, and Shep knows**: `/welcome/`'s
+  newsletter card embeds Substack in an iframe, the site's first
+  third-party load. The page itself still sets no cookie, but the frame
+  is Substack's and is not covered by what this policy says. Flagged,
+  not changed — the wording is Shep's call. `/welcome/` does render the
+  shared footer, so it links to this policy from the same page as the
+  embed.
 - `snapshot-privacy-policy.html` — **the Snapshot CRO app's policy**, a
   different document for a different thing. Still the one registered
   with Shopify. Styled off `site.css` with a 760px measure (`.wrap` is
@@ -121,16 +129,25 @@ being redone later — don't rebuild it from history without asking.
     `aria-hidden` and pinned to `--font` because U+2190 is outside the
     font subset. The bio paragraph is Shep's newer "stumbling through
     ecommerce since 2014" copy, not the CRO page's.
-  - **A 60/40 `.explore` section** under the hero (Shep's call,
-    2026-12-09): one tall card left, two stacked right, same shape as
-    Data Analytics but `3fr`/`2fr` — fractions, not percentages, or the
-    24px gap overflows. Every word in it is **lorem ipsum** and every
-    button in it is inert, by instruction: the shape is the deliverable,
-    not the copy. Each card's "Find out more" is a real `<button>` that
-    opens ONE shared `<dialog>`, filled by cloning the card's own
-    `.ex-modal-src` block — so a card and its modal copy are edited in
-    the same place. `showModal()` gives the focus trap, Esc and the
-    backdrop; the modal art is `hero-booth.png` standing in.
+  - **A 60/40 `.explore` section** ("L'entrée") under the hero (Shep's
+    call, 2026-12-09): one tall card left, two stacked right, same shape
+    as Data Analytics but `3fr`/`2fr` — fractions, not percentages, or
+    the 24px gap overflows. The **two right-hand cards are still
+    placeholder** — lorem ipsum, inert buttons, by instruction: there
+    the shape is the deliverable, not the copy. Each has a "Find out
+    more" `<button>` opening ONE shared `<dialog>`, filled by cloning
+    that card's own `.ex-modal-src` block, so a card and its modal copy
+    are edited in the same place; `showModal()` gives the focus trap,
+    Esc and the backdrop, and the modal art is `hero-booth.png` standing
+    in. The **left card is real**: Shep's newsletter copy, and since
+    2026-12-09 a live **Substack embed** (`.ex-embed`) in place of its
+    link, so people subscribe on the page instead of being sent away.
+    Its button and its `ex1` modal block are gone — don't re-add them.
+    The embed is Substack's own snippet with the `src` untouched; a
+    `title` and `loading="lazy"` were added, and the snippet's fixed
+    `width="480"` is overridden in CSS (`max-width: 480px`) so it
+    shrinks on a phone. The **height stays fixed at 320** — the frame is
+    cross-origin, so nothing here can measure its content.
   - **Bryndan Write on headings and buttons** (Shep's call,
     2026-12-09), via `--font-display`, with the font preloaded. Body
     copy stays Space Grotesk. The face ships ONE weight and
