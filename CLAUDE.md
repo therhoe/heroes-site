@@ -22,14 +22,21 @@ door. Shep's call, 2026-12-06 — the archive was kept rather than
 redirected because it ranks, and the workshop because someone Shep knows
 uses it as reference. Don't "fix" the orphaning.
 
-**`/cro-strategy/` came down 2026-12-06** (Shep's call). `cro-strategy.html`
-is now a `noindex` meta-refresh stub to `/`, kept at the same permalink
-because the URL was handed out and is linked from newsletter issues. The
-real page — hero and bio card, logo marquee, four-step timeline, PACE
-cards, Data Analytics section, $150 booking card, three CTAs at
-`https://cal.com/jason-shepherd-fblx2v/snapshot-cro` — is in git. Don't
-rebuild it from history without asking. Its assets (`assets/logos/`,
-`assets/logos/tools/`, `shep.jpg`) are still in the repo, unused.
+**`/cro-strategy/` is live again as of 2026-12-09** (Shep's call). It
+came down 2026-12-06 and was a `noindex` meta-refresh stub to `/` for
+three days; it has been restored byte-for-byte from the commit before
+the stub, so it is the same page it was — hero and bio card, logo
+marquee, four-step timeline, PACE cards, Data Analytics section, $150
+booking card, three CTAs at
+`https://cal.com/jason-shepherd-fblx2v/snapshot-cro`. The stub, and the
+`sitemap: false` it carried, are gone.
+
+It is live but **unlisted**, like `/newsletter/` and `/workshop/*`:
+nothing links to it. The two links that used to, the footer include's
+"Work with me" and the same item in `newsletter.html`'s nav, were
+removed on 2026-12-06 and were NOT put back when the page returned —
+that is pending Shep's call, not an oversight. The homepage still links
+to nothing on this site.
 
 **Earlier cuts, for context.** The site was cut hard on 2026-11-25:
 `hire-cro-agency.html`, `snapshot/` entire, `snapshot-insights.html`,
@@ -93,7 +100,9 @@ being redone later — don't rebuild it from history without asking.
 - `newsletter.html` → `/newsletter/` — newsletter hub (latest issues +
   year-grouped archive, 125 issues). Live, unlisted. On `site.css` since
   2026-11-25; shared 1120 canvas.
-- `cro-strategy.html` → `/cro-strategy/` — redirect stub, see above.
+- `cro-strategy.html` → `/cro-strategy/` — the CRO session page. Live
+  but unlisted, see above. On `site.css`, which it donated; keeps its
+  own `<style>` block for what only it needs.
 
 ## Assets (root, all transparent PNG, Shep's own art)
 
@@ -112,8 +121,8 @@ being redone later — don't rebuild it from history without asking.
   `.is-square` sizing the one square badge. Don't use
   `filter: brightness(0)` — it flattens knockout text into the badge.
 - `assets/logos/tools/` — `snapshot.png`, `ga4.svg`, `clarity.png`, the
-  Data Analytics cards' marks. Unused since `/cro-strategy/` became a
-  stub; kept for when it comes back.
+  Data Analytics cards' marks. In use again since `/cro-strategy/` came
+  back 2026-12-09. `snapshot.png` is also that page's header wordmark.
 - `comic-optimize-it-later.png` — 1200x900. **The homepage.** The whole
   page is this image plus two buttons. Shep's art; the lettering is
   hand-drawn and has a typo in it ("otpimize") that is his and stays.
@@ -217,8 +226,7 @@ and the separate "marketing pages" look went with the pages that wore
 them.
 
 **`assets/css/site.css` is the system, and `/cro-strategy/` is where it
-came from** (that page is a stub now, but the stylesheet it donated is
-still the site's) — Shep picked that page's styling and it was lifted out so
+came from** — Shep picked that page's styling and it was lifted out so
 every page draws from one file instead of four drifting copies. It
 owns the tokens, base type, `.wrap`, the header bar, nav, buttons, the
 card primitive, `.eyebrow` and the footer. A page's own `<style>` block
