@@ -34,9 +34,10 @@ booking card, three CTAs at
 It is live but **unlisted**, like `/newsletter/` and `/workshop/*`:
 nothing links to it. The two links that used to, the footer include's
 "Work with me" and the same item in `newsletter.html`'s nav, were
-removed on 2026-12-06 and were NOT put back when the page returned —
-that is pending Shep's call, not an oversight. The homepage still links
-to nothing on this site.
+removed on 2026-12-06 and stay removed — Shep's call, 2026-12-09, asked
+and answered when the page came back. It is reached by its URL and from
+the newsletter issues that already link it. Don't "fix" this either; the
+homepage still links to nothing on this site.
 
 **Earlier cuts, for context.** The site was cut hard on 2026-11-25:
 `hire-cro-agency.html`, `snapshot/` entire, `snapshot-insights.html`,
