@@ -252,24 +252,24 @@ permalink: /welcome/
       height: auto;
     }
     .ex-card p { margin: 0 0 14px; }
-    /* Looks like a text link, IS a button. It opens a dialog rather than
-       going anywhere, and an <a> with no href is not focusable or
-       operable by keyboard. Styling a button down is the cheap half of
-       this; the semantics are the half that matters. */
+    /* A real link again as of 2026-12-09: these go to the Shopify App
+       Store rather than opening a dialog, so the <button> and all the
+       resets that made one look like a link are gone with the modals.
+       It keeps its own font-size and underline offset -- site.css's
+       link styling is tuned for body copy, not for a card's one
+       action. */
     .ex-link {
-      appearance: none;
-      background: none;
-      border: 0;
-      padding: 0;
-      font: inherit;
       font-size: 0.95rem;
       color: inherit;
       text-decoration: underline;
       text-underline-offset: 4px;
       text-decoration-thickness: 1px;
-      cursor: pointer;
     }
     .ex-link:hover { text-decoration-thickness: 2px; }
+    /* Same trap as the bio card's arrow: U+2192 is outside the Bryndan
+       subset, and .ex-link is in the --font-display list above, so
+       without this the arrow alone falls back mid-link. */
+    .ex-link-arrow { font-family: var(--font); }
 
     /* --- the newsletter card's Substack embed ---------------------------
        Shep's call, 2026-12-09. The left card subscribes people on this
@@ -297,71 +297,6 @@ permalink: /welcome/
       background: transparent;
     }
 
-    /* --- the modal ------------------------------------------------------
-       A real <dialog> opened with showModal(), so the focus trap, the
-       Esc key, the inert background and the ::backdrop come from the
-       browser instead of from script here.
-
-       Mobile is Shep's spec: full width and height less a 20px margin
-       all round. `margin: auto` on a dialog centres it, so sizing it to
-       the viewport minus 40px puts exactly 20px on every edge. 100dvh
-       rather than 100vh so a phone's collapsing address bar does not
-       push the bottom edge off screen.
-       ------------------------------------------------------------------ */
-    .ex-modal {
-      width: min(560px, calc(100vw - 40px));
-      max-width: none;
-      max-height: calc(100vh - 40px);
-      max-height: calc(100dvh - 40px);
-      padding: 0;
-      border: 1px solid var(--line);
-      border-radius: var(--card-radius);
-      box-shadow: var(--card-shadow);
-      overflow: auto;
-      overscroll-behavior: contain;
-    }
-    .ex-modal::backdrop { background: rgba(0, 0, 0, 0.45); }
-    .ex-modal-img {
-      display: block;
-      width: 100%;
-      /* `height: auto` is load-bearing. The img carries honest
-         width/height attributes for its real file (1000x1000), and that
-         height attribute maps to a presentational `height: 1000px`,
-         which BEATS aspect-ratio -- aspect-ratio only applies when one
-         axis is auto. Without this line the stand-in rendered a
-         thousand pixels tall and the modal became a scroll tube. */
-      height: auto;
-      aspect-ratio: 3 / 2;
-      object-fit: contain;          /* contain, not cover: the stand-in is
-                                       square art and cropping it to 3:2
-                                       beheads the drawing */
-      background: #f3f3f3;
-      border-bottom: 1px solid var(--line);
-    }
-    .ex-modal-body { padding: 24px; }
-    .ex-modal-body h3 { font-size: 1.25rem; }
-    .ex-modal-body p { margin: 0 0 14px; }
-    .ex-close {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.92);
-      font-size: 1.1rem;
-      line-height: 1;
-      cursor: pointer;
-    }
-    .ex-close:hover { background: #ffffff; }
-    /* Each card keeps its own modal copy next to it in the markup, so
-       editing a card and editing its modal are the same trip. The script
-       clones it in. Hidden by default -- `hidden` alone loses to the
-       card's display rules, hence the belt-and-braces. */
-    .ex-modal-src { display: none; }
 
     /* --- hero: two columns ---------------------------------------------
        Asymmetric on purpose. The left column is the page's argument and
@@ -1009,14 +944,6 @@ permalink: /welcome/
       .hero { padding-top: 44px; }
       .bio-card { max-width: none; }
       .book-card { max-width: none; }
-      /* Shep's spec: the modal fills the phone but for a 20px margin on
-         every edge. See the .ex-modal note above for why this is sized
-         off the viewport rather than set to 100%. */
-      .ex-modal {
-        width: calc(100vw - 40px);
-        height: calc(100vh - 40px);
-        height: calc(100dvh - 40px);
-      }
       /* Tender Loving Empire's wordmark is nearly 11:1, so at 34px it
          is 370px wide and fills a phone on its own. Smaller here, with
          a tighter gap, so more than one brand is on screen at a time. */
@@ -1116,11 +1043,16 @@ permalink: /welcome/
   </section>
 
   <!-- Added 2026-12-09 (Shep's call): one card left, two right, split
-       60/40. The LEFT card is real now -- Shep's newsletter copy and a
-       live Substack embed in place of the "Find out more" link, so it
-       subscribes people here rather than sending them off. The two on
-       the right are still placeholder ipsum with inert buttons, by
-       instruction: there, the shape is the deliverable, not the copy. -->
+       60/40. All three cards are real as of the same day. The left one
+       carries the Substack embed, so it subscribes people here rather
+       than sending them off; the two on the right carry Shep's copy and
+       link out to each app's Shopify App Store listing.
+
+       The "Find out more" modals this section shipped with are gone --
+       Shep's call: the cards link straight out instead. That took the
+       <dialog>, its script and all the .ex-modal rules with it. If a
+       card ever needs a modal again, it is in git, not commented out
+       here. -->
   <section class="explore wrap">
     <h2>L'entrée</h2>
     <p class="lede">Here are the big projects we got going...</p>
@@ -1156,21 +1088,7 @@ permalink: /welcome/
                throughout, matching the newsletter card he wrote rather
                than the curly punctuation in the hero. -->
           <p>I needed to track behavioral engagement at a granular level, and there were no other CRO tools out there that could do it page by page. So we built this.</p>
-          <button class="ex-link" type="button" data-modal="ex2">Find out more</button>
-
-          <!-- This card's modal copy, cloned into the dialog on click.
-               Placeholder throughout: the image is /hero-booth.png, an older
-               piece of Shep's art that nothing else uses, standing in until
-               there is a real one. The button is inert on purpose. -->
-          <div class="ex-modal-src" id="ex2" hidden>
-            <img class="ex-modal-img" src="/hero-booth.png" width="1000" height="1000" alt="">
-            <div class="ex-modal-body">
-              <h3>Sed ut perspiciatis</h3>
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec id elit non mi porta gravida at eget metus. Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
-              <p>Vestibulum id ligula porta felis euismod semper. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p>
-              <a class="btn btn--primary">Lorem ipsum</a>
-            </div>
-          </div>
+          <a class="ex-link" href="https://apps.shopify.com/snapshot-cro">Go to Shopify App Store <span class="ex-link-arrow" aria-hidden="true">&rarr;</span></a>
         </article>
 
         <article class="ex-card">
@@ -1179,21 +1097,7 @@ permalink: /welcome/
                of "Arghh" are his -- left alone. Only a closing full stop
                was added, which the pasted copy ran out without. -->
           <p>Have you ever thought, "Arghh, I could do this better myself!!" That's what was going through our heads when we built a full email marketing platform.</p>
-          <button class="ex-link" type="button" data-modal="ex3">Find out more</button>
-
-          <!-- This card's modal copy, cloned into the dialog on click.
-               Placeholder throughout: the image is /hero-booth.png, an older
-               piece of Shep's art that nothing else uses, standing in until
-               there is a real one. The button is inert on purpose. -->
-          <div class="ex-modal-src" id="ex3" hidden>
-            <img class="ex-modal-img" src="/hero-booth.png" width="1000" height="1000" alt="">
-            <div class="ex-modal-body">
-              <h3>Nemo enim ipsam</h3>
-              <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec id elit non mi porta gravida at eget metus. Nullam id dolor id nibh ultricies vehicula ut id elit.</p>
-              <p>Vestibulum id ligula porta felis euismod semper. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus.</p>
-              <a class="btn btn--primary">Lorem ipsum</a>
-            </div>
-          </div>
+          <a class="ex-link" href="https://apps.shopify.com/idiosync">Go to Shopify App Store <span class="ex-link-arrow" aria-hidden="true">&rarr;</span></a>
         </article>
       </div>
 
@@ -1496,52 +1400,6 @@ permalink: /welcome/
      Snapshot's privacy policy. -->
 {% include site-footer.html %}
 
-<!-- One dialog, filled from whichever card was clicked, rather than
-     three dialogs in the markup. Keeps the page to a single focus trap
-     and a single close button. -->
-<dialog class="ex-modal" id="ex-modal" aria-label="More detail">
-  <button class="ex-close" type="button" data-close aria-label="Close">&times;</button>
-  <div id="ex-modal-slot"></div>
-</dialog>
-
-<script>
-  (function () {
-    var dlg  = document.getElementById('ex-modal');
-    var slot = document.getElementById('ex-modal-slot');
-    if (!dlg || !slot || typeof dlg.showModal !== 'function') return;
-
-    document.addEventListener('click', function (e) {
-      var open = e.target.closest('[data-modal]');
-      if (open) {
-        var src = document.getElementById(open.getAttribute('data-modal'));
-        if (!src) return;
-        /* Clone, so the card keeps its own copy and the dialog can be
-           refilled as often as you like. */
-        var copy = src.cloneNode(true);
-        copy.removeAttribute('id');
-        copy.removeAttribute('hidden');
-        copy.classList.remove('ex-modal-src');
-        slot.replaceChildren(copy);
-        dlg.showModal();
-        return;
-      }
-      if (e.target.closest('[data-close]')) { dlg.close(); return; }
-      /* Backdrop click. The dialog fills its own box, so a click on the
-         dialog element whose coordinates land outside that box is the
-         backdrop. */
-      if (e.target === dlg) {
-        var r = dlg.getBoundingClientRect();
-        var inside = e.clientX >= r.left && e.clientX <= r.right &&
-                     e.clientY >= r.top  && e.clientY <= r.bottom;
-        if (!inside) dlg.close();
-      }
-    });
-
-    /* Esc is the browser's. This only clears the slot afterwards so the
-       next open does not flash the previous card's content. */
-    dlg.addEventListener('close', function () { slot.replaceChildren(); });
-  })();
-</script>
 
 </body>
 </html>

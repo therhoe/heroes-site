@@ -132,23 +132,25 @@ being redone later — don't rebuild it from history without asking.
   - **A 60/40 `.explore` section** ("L'entrée") under the hero (Shep's
     call, 2026-12-09): one tall card left, two stacked right, same shape
     as Data Analytics but `3fr`/`2fr` — fractions, not percentages, or
-    the 24px gap overflows. The two right-hand cards are **titled by a
-    product wordmark** — Snapshot CRO and Idiosync, 2026-12-09 — and
-    carry Shep's copy as of the same day. What is **still placeholder**
-    in them is the "Find out more" buttons and the modals behind them:
-    lorem ipsum, inert, by instruction. Each title is an `<img>` inside its `<h3>`, not a bare image:
-    the heading carries the card in the document outline, and the alt
-    text is the title for anyone who cannot see the mark. Both are
-    sized by WIDTH (140px), not height — the two marks share a canvas
-    but not their proportions, so matching heights would leave the two
-    titles different lengths. Note the **modal headings still say "Sed
-    ut perspiciatis" and "Nemo enim ipsam"**: the modals were not part
-    of the retitle, so they no longer echo their cards. Each has a "Find out
-    more" `<button>` opening ONE shared `<dialog>`, filled by cloning
-    that card's own `.ex-modal-src` block, so a card and its modal copy
-    are edited in the same place; `showModal()` gives the focus trap,
-    Esc and the backdrop, and the modal art is `hero-booth.png` standing
-    in. The **left card is real**: Shep's newsletter copy, and since
+    the 24px gap overflows. All three cards are real; nothing in this
+    section is placeholder any more. The two on the right are **titled
+    by a product wordmark**, Snapshot CRO and Idiosync, each an `<img>`
+    inside its `<h3>` rather than a bare image — the heading carries the
+    card in the document outline and the alt text is the title for
+    anyone who cannot see the mark. Both are sized by WIDTH (140px), not
+    height: the two marks share a canvas but not their proportions, so
+    matching heights would leave the titles visibly different lengths.
+    Each ends in an `.ex-link` out to that app's Shopify App Store
+    listing (`/snapshot-cro`, `/idiosync`). Its `&rarr;` is wrapped in
+    `.ex-link-arrow` and pinned to `--font` — same trap as the bio
+    card's arrow, since `.ex-link` is in the `--font-display` list and
+    U+2192 is outside the Bryndan subset.
+    **The modals are gone** (Shep's call, 2026-12-09): the cards link
+    straight out instead, which took the `<dialog>`, its script and
+    every `.ex-modal` rule with it. The page now runs **no JavaScript at
+    all**. If a card needs a modal again it is in git, not commented out
+    in the file.
+    The **left card is real**: Shep's newsletter copy, and since
     2026-12-09 a live **Substack embed** (`.ex-embed`) in place of its
     link, so people subscribe on the page instead of being sent away.
     Its button and its `ex1` modal block are gone — don't re-add them.
@@ -207,9 +209,9 @@ being redone later — don't rebuild it from history without asking.
   optimization" sign and white panels. Was the homepage drawing
   2026-10-26 → 2026-12-06. Unused now but kept.
 - `hero-booth.png` — the earlier booth, yellow panels and an "ANALYTICS /
-  Help 5¢" sign. **In use again since 2026-12-09** as the stand-in art
-  in all three of `/welcome/`'s `.explore` modals, until there is real
-  art for them. Don't consolidate the three booths.
+  Help 5¢" sign. Was the stand-in art in `/welcome/`'s `.explore`
+  modals for part of 2026-12-09; **unused again** since those modals
+  were deleted the same day. Kept. Don't consolidate the three booths.
 - `heroes-lineup.png` — the old hero band, unused but kept.
 
 Not art, but it lives with it: `assets/fonts/bryndan-write.woff2`, 23KB,
