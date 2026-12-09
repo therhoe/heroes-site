@@ -124,9 +124,13 @@ being redone later — don't rebuild it from history without asking.
   on from the copy in four places:
   - **The hero.** The RHOE wordmark (`logo.png`) instead of Snapshot's,
     the "Welcome to The RHOE" h1, Shep's scope-creep paragraph, and two
-    **hrefless** buttons ("Skip to the apps", "Contact Shep") waiting on
-    destinations — no `href` rather than `#`, so they are honestly
-    inert; add the href and they work. Because the mark is the two-line
+    buttons, wired up 2026-12-09: "Skip to the apps" jumps to `#apps`,
+    the `.explore` section (which also holds the newsletter card, so the
+    jump lands a little above what the label promises), and "Contact
+    Shep" goes to the same LinkedIn profile the homepage uses — there is
+    no contact address on the site by design. `#apps` carries
+    `scroll-margin-top`, like `#what-we-cover`, or the heading lands
+    flush against the top of the viewport. Because the mark is the two-line
     `logo.png`, this page does NOT carry `/cro-strategy/`'s 190px
     `.brand img` override — it takes site.css's 240px, and 170px on a
     phone. Don't copy that override back in.

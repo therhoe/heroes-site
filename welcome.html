@@ -592,6 +592,11 @@ permalink: /welcome/
        section full-bleed on a phone. */
     .cover { padding-block: 76px 96px; }
     #what-we-cover { scroll-margin-top: 28px; }
+    /* Same reason as #what-we-cover above: without it the heading lands
+       flush against the top of the viewport. .explore's own 72px of top
+       padding already sits inside the section, so this only needs to
+       clear the gap, not repeat it. */
+    #apps { scroll-margin-top: 28px; }
     .cover h2 {
       margin: 0 0 14px;
       font-size: clamp(1.55rem, 2.6vw, 2.05rem);
@@ -1002,16 +1007,16 @@ permalink: /welcome/
         <p class="sub">The project is a great example of scope-creep. The RHOE started out as a newsletter and then a podcast. But podcasting is harder than coding, so I started learning that. Now there are three Shopify apps and a lot of conversion rate optimization work on the side. The newsletter is still lettering, and more to check out if you do the whole Shopify thing&hellip;</p>
 
         <div class="btn-row">
-          <!-- Deliberately hrefless, 2026-12-09: Shep has not said where
-               either one goes. Without href these are not links -- not
-               clickable, not focusable, not announced as links -- which
-               is the honest state for a button with no destination, and
-               better than "#", which scrolls to the top and looks like
-               a bug. Add the href and they work; nothing else to
-               change. "Skip to the apps" reads like a same-page jump to
-               a section this page does not have yet. -->
-          <a class="btn btn--primary">Skip to the apps</a>
-          <a class="btn btn--ghost">Contact Shep</a>
+          <!-- Wired up 2026-12-09 (Shep's call); both were hrefless
+               until then. "Skip to the apps" is a same-page jump to
+               #apps, the L'entree section -- note that section holds
+               the newsletter card as well as the two apps, so the jump
+               lands slightly above what the label promises. "Contact
+               Shep" goes to the same LinkedIn profile the homepage's
+               "Contact me" uses; there is no contact address on the
+               site by design. -->
+          <a class="btn btn--primary" href="#apps">Skip to the apps</a>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/jasonsdshepherd/">Contact Shep</a>
         </div>
       </div>
 
@@ -1053,7 +1058,7 @@ permalink: /welcome/
        <dialog>, its script and all the .ex-modal rules with it. If a
        card ever needs a modal again, it is in git, not commented out
        here. -->
-  <section class="explore wrap">
+  <section class="explore wrap" id="apps">
     <h2>L'entrée</h2>
     <p class="lede">Here are the big projects we got going...</p>
 
