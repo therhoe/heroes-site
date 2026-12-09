@@ -50,6 +50,12 @@ being redone later — don't rebuild it from history without asking.
 - App: **Snapshot CRO**, `https://apps.shopify.com/snapshot-cro` (old
   `/mousewhisperer` handle is dead). Pricing: starter (free) + advanced
   $199/mo with a 30-day trial. No middle tier.
+- App: **Idiosync**, an email marketing platform,
+  `https://apps.shopify.com/idiosync`. Its App Store listing is titled
+  **"CT Email"**, not Idiosync — confirmed by Shep 2026-12-09 as the
+  right listing. `/welcome/` titles that card with the Idiosync mark and
+  links here, so the name change across the click is expected. Not a
+  broken link; don't "fix" it.
 - CRO service: pricing is "based on scope" — the public $3,000/mo
   reference price was removed 2026-09-12 (Shep's call). Don't reintroduce
   a number without asking.
