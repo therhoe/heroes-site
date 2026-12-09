@@ -216,14 +216,29 @@ being redone later — don't rebuild it from history without asking.
     `/cro-strategy/` does not get**, so the two pages have genuinely
     started to diverge here.
 
-  Everything else under the hero — the four-step timeline, the PACE
-  cards, Data Analytics, the $150 booking card — and the header's
-  cal.com pill are still the CRO page's, on purpose. The marquee's
-  *markup* is still the CRO page's too, but it sits somewhere else on
-  this page now. So **the two files still share most of their markup**:
-  a fix below the hero that isn't in the five areas above almost
-  certainly belongs in both — for the marquee, the contents yes, the
-  placement no.
+  - **The PACE section is a linear run, not cards** (Shep's call,
+    2026-12-09). It was a 2x2 of four bordered cards, each with a 56px
+    letter tile beside the text; it is now an `<ol class="pace-grid">`
+    built on the same geometry as the `.steps` timeline directly above
+    it, which is the point — the two sections are read one after the
+    other and were saying the same thing in two voices. The letter tile
+    IS the node (40px, so four columns leave room for the copy), and
+    the connector runs tile to tile. Stacked, it becomes a rail drawn on
+    the item rather than the node, exactly as `.steps` does, and for the
+    same reason: a 40px tile cannot reach a neighbour that is however
+    tall the copy is. One deliberate difference from `.steps`: **every
+    tile stays amber.** `.steps` darkens its last dot because that run
+    ends somewhere ("you leave with"); P, A, C and E are four aspects of
+    one journey, not four stops with a destination. The copy is
+    unchanged from the card version. `/cro-strategy/` keeps the cards.
+
+  Everything else under the hero — the four-step timeline, Data
+  Analytics, the $150 booking card — and the header's cal.com pill are
+  still the CRO page's, on purpose. The marquee's *markup* is still the
+  CRO page's too, but it sits somewhere else on this page now. So **the
+  two files still share most of their markup**: a fix below the hero
+  that isn't in the six areas above almost certainly belongs in both —
+  for the marquee, the contents yes, the placement no.
   The page's own `<style>` block carries long notes on each of these
   decisions; read them before editing it.
 

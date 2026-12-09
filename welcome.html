@@ -785,19 +785,30 @@ permalink: /welcome/
     }
     .step p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
 
-    /* --- the PACE cards -------------------------------------------------
-       Shep's call, 2026-11-25: the heading sits on the page, and each
-       of the four aspects is its OWN card rather than four cells in one
-       panel. Four cards say "four separate things to think about",
-       which is what they are; one panel said "one topic, subdivided".
+    /* --- the PACE row ---------------------------------------------------
+       Shep's call, 2026-12-09: the four aspects were four cards in a
+       2x2; they are now a single linear run, the same shape as the
+       "Pick a product" timeline above. The two sections are read one
+       after the other and were saying the same thing in two different
+       voices.
 
-       Card styling is the bio card's -- white, same border, radius and
-       shadow -- so the page has exactly one kind of card on it.
+       It borrows .steps' geometry rather than its classes, because the
+       node here is not a dot: it is the letter tile, which is the whole
+       point of a section about an acronym. So the tile IS the node, and
+       the connector runs between tiles.
 
-       The glyph is the accent used the only way it may be used: as a
-       fill with dark text on it. Its radius is 12 -- between the
-       card's 16 and the buttons' 8, which is where a 56px tile wants
-       to sit between the two.
+       Two deliberate differences from .steps:
+
+       - The tile is 40px, not the 56px it was in the cards and not the
+         18px of a dot. 56 across four columns left no room for the
+         copy; 18 would have thrown the letters away.
+       - EVERY tile stays amber. .steps darkens its last dot, because
+         that run ends somewhere -- "you leave with". P, A, C and E are
+         four aspects of one journey, not four stops with a destination,
+         so there is nothing for a dark final node to mean here.
+
+       The glyph is still the accent used the only way it may be used:
+       a fill with dark text on it.
        ------------------------------------------------------------------ */
     .pace { padding-block: 0 96px; }
     .pace h2 {
@@ -808,49 +819,47 @@ permalink: /welcome/
       letter-spacing: -0.025em;
     }
     .pace-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0 24px;
     }
-    .pace-item {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: var(--card-radius);
-      box-shadow: var(--card-shadow);
-      padding: 28px;
-      /* Shep's call 2026-11-25: the tile sits BESIDE the text, not above
-         it. flex-start keeps it level with the heading instead of
-         centring itself against a paragraph that is now five lines
-         long. */
-      display: flex;
-      align-items: flex-start;
-      gap: 20px;
-    }
+    .pace-node { position: relative; height: 40px; margin: 0 0 18px; }
     .glyph {
+      position: absolute;
+      left: 0; top: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 56px; height: 56px;
-      flex: none;           /* or the tile squashes as the copy grows */
-      margin: 0;
-      border-radius: 12px;
+      width: 40px; height: 40px;
+      box-sizing: border-box;
+      border-radius: 10px;
       background: var(--accent);
       color: var(--fg);
-      font-size: 1.5rem;
+      font-size: 1.15rem;
       font-weight: 700;
       line-height: 1;
     }
-    .pace-body { min-width: 0; }
+    /* right: -24px == the grid gap, so this lands on the next tile.
+       top: 19px == half of 40 less half the rule's 2px. */
+    .pace-node::after {
+      content: "";
+      position: absolute;
+      left: 40px; right: -24px; top: 19px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .pace-item:last-child .pace-node::after { display: none; }
     .pace-item h3 {
       margin: 0 0 8px;
       font-size: 1.05rem;
       font-weight: 700;
+      line-height: 1.3;
       letter-spacing: -0.01em;
-      /* The tile is 56px tall and the heading one line, so nudge the
-         heading down a hair to optically centre it against the letter. */
-      padding-top: 2px;
     }
-    .pace-item p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+    .pace-item p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
     .pace-item em { font-style: italic; }
 
     /* --- the data analytics cards ---------------------------------------
@@ -1091,7 +1100,23 @@ permalink: /welcome/
       .marquee img { height: 24px; }
       .marquee img.is-square { height: 36px; }
       .marquee-track { gap: 40px; padding-right: 40px; }
-      .pace-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+      /* Stacked exactly like .steps: the run between tiles stops being
+         the node's ::after -- a 40px tile cannot reach a neighbour that
+         is however tall this item's copy is -- and becomes a rail drawn
+         on the item, which does reach. */
+      .pace-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .pace-item { position: relative; padding: 0 0 30px 56px; }
+      .pace-node { position: absolute; left: 0; top: 0; width: 40px; margin: 0; }
+      .pace-node::after { display: none; }
+      .pace-item::before {
+        content: "";
+        position: absolute;
+        left: 19px; top: 48px; bottom: -3px;
+        width: 2px;
+        background: var(--accent);
+      }
+      .pace-item:last-child::before { display: none; }
+      .pace-item:last-child { padding-bottom: 0; }
       .says-grid { grid-template-columns: minmax(0, 1fr); }
       .svc-grid { grid-template-columns: minmax(0, 1fr); }
       /* Shep's spec: the modal fills the phone but for a 20px margin on
@@ -1106,10 +1131,6 @@ permalink: /welcome/
          undo the join and split the page into two blocks. */
     }
     @media (max-width: 420px) {
-      /* Side-by-side still works on a phone, but a 56px tile plus a 20px
-         gap takes a third of the text column -- step both down. */
-      .pace-item { padding: 22px; gap: 14px; }
-      .glyph { width: 44px; height: 44px; font-size: 1.25rem; border-radius: 10px; }
       /* site.css already narrows the bar and the pill here. This page
          still overrides the mark, but for the opposite reason it used to:
          it wears the site's own two-line wordmark, which wants 170px on
@@ -1457,36 +1478,36 @@ permalink: /welcome/
     <p class="eyebrow">Part 1, up close</p>
     <h2>PACE Framework: Four Aspects of the Customer Journey</h2>
 
-    <div class="pace-grid">
-      <div class="pace-item">
-        <span class="glyph" aria-hidden="true">P</span>
-        <div class="pace-body">
-          <h3>Prognosis</h3>
-          <p>What is the <strong><em>prognosis</em></strong> a customer imagines? Will they solve a problem or pain-point? Are they attracted by the promise a product offers? What do they see happening after they buy it?</p>
-        </div>
-      </div>
-      <div class="pace-item">
-        <span class="glyph" aria-hidden="true">A</span>
-        <div class="pace-body">
-          <h3>Activities</h3>
-          <p>What actions do they take once they have decided to purchase an item? Are they researching benefits, comparing price, looking for reviews, or just slowly browsing until something catches their eye.</p>
-        </div>
-      </div>
-      <div class="pace-item">
-        <span class="glyph" aria-hidden="true">C</span>
-        <div class="pace-body">
-          <h3>Criteria</h3>
-          <p>What are the criteria which qualifies or disqualifies your product in their minds? Are they finding that info on your site or off of your site. Is it clear and getting the point across?</p>
-        </div>
-      </div>
-      <div class="pace-item">
-        <span class="glyph" aria-hidden="true">E</span>
-        <div class="pace-body">
-          <h3>Event</h3>
-          <p>Is there an event that drives conversions, whether it is a landing page, email, or a sale? Does the triggering event get interrupted anywhere in the conversion funnel? What opportunities are there to nudge more events.</p>
-        </div>
-      </div>
-    </div>
+    <!-- An <ol>, like the timeline above, and for the same reason: the
+         order is not ours to shuffle. P, A, C, E spells the thing.
+
+         The copy is Shep's and is unchanged from the card version --
+         including "catches their eye." and "nudge more events."
+         ending in full stops where they read as questions, which are
+         his. The letters stay aria-hidden: the heading beside each one
+         already says the word it stands for. -->
+    <ol class="pace-grid">
+      <li class="pace-item">
+        <div class="pace-node"><span class="glyph" aria-hidden="true">P</span></div>
+        <h3>Prognosis</h3>
+        <p>What is the <strong><em>prognosis</em></strong> a customer imagines? Will they solve a problem or pain-point? Are they attracted by the promise a product offers? What do they see happening after they buy it?</p>
+      </li>
+      <li class="pace-item">
+        <div class="pace-node"><span class="glyph" aria-hidden="true">A</span></div>
+        <h3>Activities</h3>
+        <p>What actions do they take once they have decided to purchase an item? Are they researching benefits, comparing price, looking for reviews, or just slowly browsing until something catches their eye.</p>
+      </li>
+      <li class="pace-item">
+        <div class="pace-node"><span class="glyph" aria-hidden="true">C</span></div>
+        <h3>Criteria</h3>
+        <p>What are the criteria which qualifies or disqualifies your product in their minds? Are they finding that info on your site or off of your site. Is it clear and getting the point across?</p>
+      </li>
+      <li class="pace-item">
+        <div class="pace-node"><span class="glyph" aria-hidden="true">E</span></div>
+        <h3>Event</h3>
+        <p>Is there an event that drives conversions, whether it is a landing page, email, or a sale? Does the triggering event get interrupted anywhere in the conversion funnel? What opportunities are there to nudge more events.</p>
+      </li>
+    </ol>
   </section>
 
   <!-- Shep's segue, 2026-11-25, verbatim. It carries the reader from
