@@ -657,6 +657,11 @@ permalink: /welcome/
        which left the band stuck to the hero -- most visible once the
        hero stacks and the bio card is the thing it was stuck to. */
     .logos { padding-block: 120px 44px; }
+    /* The marquee moved inside .says on 2026-12-09, where 120px of air
+       above it would be a hole between the buttons and the logos. The
+       band is no longer separating two sections -- it is a step inside
+       one -- so it gets a step's worth of space. */
+    .says .logos { padding-block: 48px 36px; }
     .logos-label {
       margin: 0 0 20px;
       font-size: 0.7rem;
@@ -1242,46 +1247,6 @@ permalink: /welcome/
     </div>
   </section>
 
-  <!-- The client strip. Placement is my call, not the screenshots':
-       straight under the hero, which is where social proof usually
-       earns its keep, and it pushes the timeline down by one band. The
-       other natural slot is between the PACE cards and "What you get".
-
-       Copies two and three are aria-hidden and carry empty alt, so a
-       screen reader hears the seven names once rather than 21 times. -->
-  <section class="logos wrap">
-    <p class="logos-label">Brands I&rsquo;ve worked with</p>
-    <div class="marquee">
-      <ul class="marquee-track">
-        <li><img class="logo" src="/assets/logos/ativafit.png" alt="Ativafit"></li>
-        <li><img class="logo is-light" src="/assets/logos/tender-loving-empire.png" alt="Tender Loving Empire"></li>
-        <li><img class="logo is-light" src="/assets/logos/correct-toes.png" alt="Correct Toes"></li>
-        <li><img class="logo" src="/assets/logos/firmabs.png" alt="FIRMABS"></li>
-        <li><img class="logo" src="/assets/logos/hulalahome.png" alt="Hulala Home"></li>
-        <li><img class="logo is-square" src="/assets/logos/loudpuff.png" alt="LoudPuff"></li>
-        <li><img class="logo" src="/assets/logos/hempcollect.png" alt="The Hemp Collect"></li>
-      </ul>
-      <ul class="marquee-track" aria-hidden="true">
-        <li><img class="logo" src="/assets/logos/ativafit.png" alt=""></li>
-        <li><img class="logo is-light" src="/assets/logos/tender-loving-empire.png" alt=""></li>
-        <li><img class="logo is-light" src="/assets/logos/correct-toes.png" alt=""></li>
-        <li><img class="logo" src="/assets/logos/firmabs.png" alt=""></li>
-        <li><img class="logo" src="/assets/logos/hulalahome.png" alt=""></li>
-        <li><img class="logo is-square" src="/assets/logos/loudpuff.png" alt=""></li>
-        <li><img class="logo" src="/assets/logos/hempcollect.png" alt=""></li>
-      </ul>
-      <ul class="marquee-track" aria-hidden="true">
-        <li><img class="logo" src="/assets/logos/ativafit.png" alt=""></li>
-        <li><img class="logo is-light" src="/assets/logos/tender-loving-empire.png" alt=""></li>
-        <li><img class="logo is-light" src="/assets/logos/correct-toes.png" alt=""></li>
-        <li><img class="logo" src="/assets/logos/firmabs.png" alt=""></li>
-        <li><img class="logo" src="/assets/logos/hulalahome.png" alt=""></li>
-        <li><img class="logo is-square" src="/assets/logos/loudpuff.png" alt=""></li>
-        <li><img class="logo" src="/assets/logos/hempcollect.png" alt=""></li>
-      </ul>
-    </div>
-  </section>
-
   <!-- Client quotes. Shep's content, 2026-11-25, transcribed from the
        mock-up he sent -- the wording is the clients' own and is
        verbatim, including "it's ever been". Do not tidy it.
@@ -1374,6 +1339,53 @@ permalink: /welcome/
         <p class="ex-fineprint">Pick a time on the next screen. Bring one product.</p>
       </div>
     </div>
+
+
+    <!-- The client strip. Moved here 2026-12-09 (Shep's call) from
+         straight under the hero, where it had been since 2026-11-25; it
+         now sits between the CRO Services buttons and the client
+         quotes, so the logos introduce the people quoted below them.
+
+         It is NOT .wrap any more -- the .says section it now lives in
+         already is one, and nesting two would have halved its width.
+         Spacing is scoped in .says .logos for the same reason: the
+         120px top it carried was measured for standing between the
+         hero and the timeline.
+
+         Copies two and three are aria-hidden and carry empty alt, so a
+         screen reader hears the seven names once rather than 21 times. -->
+    <section class="logos">
+    <p class="logos-label">Brands I&rsquo;ve worked with</p>
+    <div class="marquee">
+      <ul class="marquee-track">
+        <li><img class="logo" src="/assets/logos/ativafit.png" alt="Ativafit"></li>
+        <li><img class="logo is-light" src="/assets/logos/tender-loving-empire.png" alt="Tender Loving Empire"></li>
+        <li><img class="logo is-light" src="/assets/logos/correct-toes.png" alt="Correct Toes"></li>
+        <li><img class="logo" src="/assets/logos/firmabs.png" alt="FIRMABS"></li>
+        <li><img class="logo" src="/assets/logos/hulalahome.png" alt="Hulala Home"></li>
+        <li><img class="logo is-square" src="/assets/logos/loudpuff.png" alt="LoudPuff"></li>
+        <li><img class="logo" src="/assets/logos/hempcollect.png" alt="The Hemp Collect"></li>
+      </ul>
+      <ul class="marquee-track" aria-hidden="true">
+        <li><img class="logo" src="/assets/logos/ativafit.png" alt=""></li>
+        <li><img class="logo is-light" src="/assets/logos/tender-loving-empire.png" alt=""></li>
+        <li><img class="logo is-light" src="/assets/logos/correct-toes.png" alt=""></li>
+        <li><img class="logo" src="/assets/logos/firmabs.png" alt=""></li>
+        <li><img class="logo" src="/assets/logos/hulalahome.png" alt=""></li>
+        <li><img class="logo is-square" src="/assets/logos/loudpuff.png" alt=""></li>
+        <li><img class="logo" src="/assets/logos/hempcollect.png" alt=""></li>
+      </ul>
+      <ul class="marquee-track" aria-hidden="true">
+        <li><img class="logo" src="/assets/logos/ativafit.png" alt=""></li>
+        <li><img class="logo is-light" src="/assets/logos/tender-loving-empire.png" alt=""></li>
+        <li><img class="logo is-light" src="/assets/logos/correct-toes.png" alt=""></li>
+        <li><img class="logo" src="/assets/logos/firmabs.png" alt=""></li>
+        <li><img class="logo" src="/assets/logos/hulalahome.png" alt=""></li>
+        <li><img class="logo is-square" src="/assets/logos/loudpuff.png" alt=""></li>
+        <li><img class="logo" src="/assets/logos/hempcollect.png" alt=""></li>
+      </ul>
+    </div>
+    </section>
 
     <div class="says-grid">
 

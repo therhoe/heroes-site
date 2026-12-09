@@ -206,15 +206,24 @@ being redone later — don't rebuild it from history without asking.
     close button. The session modal's copy is the booking section at the
     foot of the page, said once — that section is unchanged, and its
     shorter "Live 1:1 session gets you" list is deliberately not
-    repeated in the modal. **This is the first change below the hero that
+    repeated in the modal. **The logo marquee now lives inside this
+    section too** (Shep's call, 2026-12-09), between those buttons and
+    the quotes, having sat under `.explore` since the page was copied.
+    It lost its `.wrap` in the move — `.says` already is one, and
+    nesting two would have narrowed it — and its spacing is scoped in
+    `.says .logos`, because the 120px of air above it was measured for
+    standing between two sections rather than stepping through one. **This is the first change below the hero that
     `/cro-strategy/` does not get**, so the two pages have genuinely
     started to diverge here.
 
-  Everything else under the hero — the marquee, the four-step timeline,
-  the PACE cards, Data Analytics, the $150 booking card — and the
-  header's cal.com pill are still the CRO page's, on purpose. So **the
-  two files still share most of their markup**: a fix below the hero
-  that isn't in the five areas above almost certainly belongs in both.
+  Everything else under the hero — the four-step timeline, the PACE
+  cards, Data Analytics, the $150 booking card — and the header's
+  cal.com pill are still the CRO page's, on purpose. The marquee's
+  *markup* is still the CRO page's too, but it sits somewhere else on
+  this page now. So **the two files still share most of their markup**:
+  a fix below the hero that isn't in the five areas above almost
+  certainly belongs in both — for the marquee, the contents yes, the
+  placement no.
   The page's own `<style>` block carries long notes on each of these
   decisions; read them before editing it.
 
