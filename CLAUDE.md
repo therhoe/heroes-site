@@ -132,9 +132,18 @@ being redone later — don't rebuild it from history without asking.
   - **A 60/40 `.explore` section** ("L'entrée") under the hero (Shep's
     call, 2026-12-09): one tall card left, two stacked right, same shape
     as Data Analytics but `3fr`/`2fr` — fractions, not percentages, or
-    the 24px gap overflows. The **two right-hand cards are still
-    placeholder** — lorem ipsum, inert buttons, by instruction: there
-    the shape is the deliverable, not the copy. Each has a "Find out
+    the 24px gap overflows. The two right-hand cards are **titled by a
+    product wordmark** — Snapshot CRO and Idiosync, 2026-12-09 — but
+    their body copy, buttons and modals are **still placeholder** lorem
+    ipsum, by instruction: there the shape is the deliverable, not the
+    copy. Each title is an `<img>` inside its `<h3>`, not a bare image:
+    the heading carries the card in the document outline, and the alt
+    text is the title for anyone who cannot see the mark. Both are
+    sized by WIDTH (140px), not height — the two marks share a canvas
+    but not their proportions, so matching heights would leave the two
+    titles different lengths. Note the **modal headings still say "Sed
+    ut perspiciatis" and "Nemo enim ipsam"**: the modals were not part
+    of the retitle, so they no longer echo their cards. Each has a "Find out
     more" `<button>` opening ONE shared `<dialog>`, filled by cloning
     that card's own `.ex-modal-src` block, so a card and its modal copy
     are edited in the same place; `showModal()` gives the focus trap,
@@ -183,7 +192,13 @@ being redone later — don't rebuild it from history without asking.
   `filter: brightness(0)` — it flattens knockout text into the badge.
 - `assets/logos/tools/` — `snapshot.png`, `ga4.svg`, `clarity.png`, the
   Data Analytics cards' marks. In use again since `/cro-strategy/` came
-  back 2026-12-09. `snapshot.png` is also that page's header wordmark.
+  back 2026-12-09. `snapshot.png` does the most work of any file here:
+  `/cro-strategy/`'s header wordmark, a Data Analytics card mark, and
+  `/welcome/`'s second card title. **`idiosync.png`** (920x270, added
+  2026-12-09) is `/welcome/`'s third card title and nothing else. The
+  folder name is a little wrong now — it holds Shep's own product
+  wordmarks as well as third-party tool marks — but a rename would
+  touch several pages for no gain, so it stays.
 - `comic-optimize-it-later.png` — 1200x900. **The homepage.** The whole
   page is this image plus two buttons. Shep's art; the lettering is
   hand-drawn and has a typo in it ("otpimize") that is his and stays.

@@ -228,6 +228,29 @@ permalink: /welcome/
       padding: 24px;
     }
     .ex-card h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+
+    /* --- wordmark card titles -------------------------------------------
+       Shep's call, 2026-12-09: the two right-hand cards are titled by a
+       product wordmark instead of set text.
+
+       It stays an <h3> with the <img> inside it, not a bare image. The
+       heading is what puts the card in the document outline, and the
+       alt text is the title for anyone who cannot see the mark -- a
+       loose <img> would quietly drop the card out of both.
+
+       Sized by WIDTH, with height auto. Both marks are 920x270, but
+       matching them on height would set them to different lengths and
+       the two cards' titles would not line up. 140px is the h3's
+       optical weight at 1.05rem; the max-width keeps it from eating a
+       narrow card. display:block kills the inline descender gap that
+       would otherwise fight the 8px margin.
+       ------------------------------------------------------------------ */
+    .ex-card h3 img {
+      display: block;
+      width: 140px;
+      max-width: 60%;
+      height: auto;
+    }
     .ex-card p { margin: 0 0 14px; }
     /* Looks like a text link, IS a button. It opens a dialog rather than
        going anywhere, and an <a> with no href is not focusable or
@@ -1122,7 +1145,11 @@ permalink: /welcome/
 
       <div class="explore-right">
         <article class="ex-card">
-          <h3>Sed ut perspiciatis</h3>
+          <!-- Reuses the Snapshot mark already in the repo for
+               /cro-strategy/'s header, rather than adding a second copy
+               of the same artwork. The alt is the product's full name,
+               "Snapshot CRO", not the word the mark draws. -->
+          <h3><img src="/assets/logos/tools/snapshot.png" alt="Snapshot CRO" width="920" height="270"></h3>
           <p>Nullam quis risus eget urna mollis ornare vel eu leo. Cras mattis consectetur purus sit amet fermentum.</p>
           <button class="ex-link" type="button" data-modal="ex2">Find out more</button>
 
@@ -1142,7 +1169,7 @@ permalink: /welcome/
         </article>
 
         <article class="ex-card">
-          <h3>Nemo enim ipsam</h3>
+          <h3><img src="/assets/logos/tools/idiosync.png" alt="Idiosync" width="920" height="270"></h3>
           <p>Maecenas sed diam eget risus varius blandit sit amet non magna. Donec ullamcorper nulla non metus auctor fringilla.</p>
           <button class="ex-link" type="button" data-modal="ex3">Find out more</button>
 
