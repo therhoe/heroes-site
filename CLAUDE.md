@@ -104,6 +104,16 @@ being redone later — don't rebuild it from history without asking.
 - `cro-strategy.html` → `/cro-strategy/` — the CRO session page. Live
   but unlisted, see above. On `site.css`, which it donated; keeps its
   own `<style>` block for what only it needs.
+- `welcome.html` → `/welcome/` — **a copy of `cro-strategy.html`**,
+  taken 2026-12-09 (Shep's call) to be changed over gradually. Only the
+  hero differs so far: the RHOE wordmark instead of Snapshot's, the
+  "Welcome to The RHOE" h1, Shep's scope-creep paragraph, and two
+  hrefless buttons ("Skip to the apps", "Contact Shep") waiting on
+  destinations. Everything under the hero — marquee, four-step
+  timeline, PACE cards, Data Analytics, the $150 booking card — and the
+  header's cal.com pill are still the CRO page's, on purpose. **The two
+  files are near-identical**: a fix to one almost certainly belongs in
+  the other until they genuinely diverge. Also live and unlisted.
 
 ## Assets (root, all transparent PNG, Shep's own art)
 
