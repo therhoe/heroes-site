@@ -506,6 +506,97 @@ permalink: /welcome/
       border-radius: 2px;
     }
 
+    /* --- the modal ------------------------------------------------------
+       Brought back 2026-12-09, hours after being deleted with the app
+       cards' "Find out more": the CRO Services buttons use it now. Same
+       machinery as before -- a real <dialog> opened with showModal(),
+       so the focus trap, the Esc key, the inert background and the
+       ::backdrop come from the browser rather than from script here.
+
+       Mobile is Shep's spec: full width and height less a 20px margin
+       all round. `margin: auto` on a dialog centres it, so sizing it to
+       the viewport minus 40px puts exactly 20px on every edge. 100dvh
+       rather than 100vh so a phone's collapsing address bar does not
+       push the bottom edge off screen.
+       ------------------------------------------------------------------ */
+    .ex-modal {
+      width: min(560px, calc(100vw - 40px));
+      max-width: none;
+      max-height: calc(100vh - 40px);
+      max-height: calc(100dvh - 40px);
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .ex-modal::backdrop { background: rgba(0, 0, 0, 0.45); }
+    .ex-modal-img {
+      display: block;
+      width: 100%;
+      /* `height: auto` is load-bearing. The img carries honest
+         width/height attributes for its real file (1000x1000), and that
+         height attribute maps to a presentational `height: 1000px`,
+         which BEATS aspect-ratio -- aspect-ratio only applies when one
+         axis is auto. Without this line the stand-in rendered a
+         thousand pixels tall and the modal became a scroll tube. */
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: contain;          /* contain, not cover: the stand-in is
+                                       square art and cropping it to 3:2
+                                       beheads the drawing */
+      background: #f3f3f3;
+      border-bottom: 1px solid var(--line);
+    }
+    .ex-modal-body { padding: 24px; }
+    /* The right padding is NEW. One of the two modals has no image, so
+       its heading sits where the close button floats; without this they
+       collide. Harmless on the modal that does have an image, where the
+       heading starts below it. */
+    .ex-modal-body h3 { font-size: 1.25rem; padding-right: 40px; }
+    .ex-modal-body p { margin: 0 0 14px; }
+    .ex-modal-body p:last-child { margin-bottom: 0; }
+    .ex-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .ex-close:hover { background: #ffffff; }
+    /* Each trigger keeps its own modal copy next to it in the markup, so
+       editing a button and editing its modal are the same trip. The
+       script clones it in. Hidden by default -- `hidden` alone loses to
+       the surrounding display rules, hence the belt-and-braces. */
+    .ex-modal-src { display: none; }
+
+    /* --- the session modal's detail ---------------------------------------
+       The four "what you get" items, lifted from the booking section at
+       the foot of the page so the modal does not send people looking
+       for them. That section is unchanged and still carries the long
+       version; this is the same content said once, not twice.
+       ------------------------------------------------------------------ */
+    .ex-price { margin: 0 0 16px; font-size: 1.1rem; color: var(--muted); }
+    .ex-gets { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; }
+    .ex-gets strong { display: block; font-weight: 500; }
+    .ex-gets span { color: var(--muted); font-size: 0.95rem; }
+    .ex-fineprint { margin: 12px 0 0; font-size: 0.9rem; color: var(--muted); }
+
+    /* .btn is written for <a>; these two triggers are <button>, which
+       does not inherit a cursor. Everything else it needs -- the face,
+       the border, the fill -- .btn and the --font-display rule above
+       already set. */
+    button.btn { cursor: pointer; }
+
     .says-grid {
       display: grid;
       grid-template-columns: 1.5fr 1fr;
@@ -998,6 +1089,14 @@ permalink: /welcome/
       .pace-grid { grid-template-columns: minmax(0, 1fr); gap: 30px; }
       .says-grid { grid-template-columns: minmax(0, 1fr); }
       .svc-grid { grid-template-columns: minmax(0, 1fr); }
+      /* Shep's spec: the modal fills the phone but for a 20px margin on
+         every edge. See the .ex-modal note above for why this is sized
+         off the viewport rather than set to 100%. */
+      .ex-modal {
+        width: calc(100vw - 40px);
+        height: calc(100vh - 40px);
+        height: calc(100dvh - 40px);
+      }
       /* No .letter override on purpose -- more air here on a phone would
          undo the join and split the page into two blocks. */
     }
@@ -1221,6 +1320,60 @@ permalink: /welcome/
       <li>Experimentation &amp; AB testing</li>
       <li>Conversion funnel audit</li>
     </ul>
+
+    <!-- Shep's call, 2026-12-09. Both open the same dialog the app cards
+         used to; see the .ex-modal note in the style block. They are
+         <button>, not <a>: they open something on this page rather than
+         going anywhere, and a link with no destination is not a link. -->
+    <div class="btn-row">
+      <button class="btn btn--primary" type="button" data-modal="svc-contact">Contact me</button>
+      <button class="btn btn--ghost" type="button" data-modal="svc-session">CRO Session</button>
+    </div>
+
+    <!-- The "Contact me" modal. Shep's copy, 2026-12-09. Two things:
+         "Linkedin" is set as "LinkedIn", the company's own
+         capitalisation, per CLAUDE.md on proper nouns; and the address
+         is a mailto as well as being readable, which is what "email me
+         at" means in a browser.
+
+         NOTE this puts shep@therealheroesofecommerce.com on a public
+         page for the first time. CLAUDE.md records "contact is the
+         LinkedIn profile, not an email address" as the site's stance --
+         Shep asked for the address here, so the stance has moved. -->
+    <div class="ex-modal-src" id="svc-contact" hidden>
+      <div class="ex-modal-body">
+        <h3>Contact me</h3>
+        <p>If you would like to talk about a project, just email me at <a href="mailto:shep@therealheroesofecommerce.com">shep@therealheroesofecommerce.com</a> or connect with me on <a href="https://www.linkedin.com/in/jasonsdshepherd/">LinkedIn</a>.</p>
+      </div>
+    </div>
+
+    <!-- The "CRO Session" modal. The art is /hero-booth.png, the same
+         stand-in the app cards used, until there is a real one.
+
+         The copy is the booking section at the foot of this page, said
+         once: the price, the four things you get out of the call, and
+         the same cal.com link the header pill and the booking card use
+         -- change one, change all three. That section's shorter "Live
+         1:1 session gets you" list is deliberately NOT repeated here;
+         it is the same four items in fewer words, and both in one
+         modal would be saying everything twice. -->
+    <div class="ex-modal-src" id="svc-session" hidden>
+      <img class="ex-modal-img" src="/hero-booth.png" width="1000" height="1000" alt="">
+      <div class="ex-modal-body">
+        <h3>Book a Snapshot CRO Session</h3>
+        <p class="ex-price">$150 / 1 hour</p>
+
+        <ul class="ex-gets">
+          <li><strong>A PACE profile of your product&rsquo;s buyer</strong><span>What they expect, how they shop, what makes them buy or leave, and what triggers the sale.</span></li>
+          <li><strong>A read on where shoppers stall</strong><span>From real on-page behavior on that product, not from a hunch or a competitor&rsquo;s site.</span></li>
+          <li><strong>2&ndash;3 hypotheses</strong><span>Each one a reason shoppers aren&rsquo;t converting, tied to something we saw.</span></li>
+          <li><strong>2&ndash;3 tests to run after the call</strong><span>Your roadmap. Run them, keep the winners, then carry what you learn to your other pages.</span></li>
+        </ul>
+
+        <a class="btn btn--primary btn--block" href="https://cal.com/jason-shepherd-fblx2v/snapshot-cro">Book 1:1 CRO Session</a>
+        <p class="ex-fineprint">Pick a time on the next screen. Bring one product.</p>
+      </div>
+    </div>
 
     <div class="says-grid">
 
@@ -1458,6 +1611,62 @@ permalink: /welcome/
 <!-- The privacy link stays on every page: it is the address registered as
      Snapshot's privacy policy. -->
 {% include site-footer.html %}
+
+<!-- One dialog, filled from whichever button was clicked, rather than
+     one per trigger. Keeps the page to a single focus trap and a single
+     close button. -->
+<dialog class="ex-modal" id="ex-modal" aria-label="More detail">
+  <button class="ex-close" type="button" data-close aria-label="Close">&times;</button>
+  <div id="ex-modal-slot"></div>
+</dialog>
+
+<script>
+  (function () {
+    var dlg  = document.getElementById('ex-modal');
+    var slot = document.getElementById('ex-modal-slot');
+    if (!dlg || !slot || typeof dlg.showModal !== 'function') return;
+
+    document.addEventListener('click', function (e) {
+      var open = e.target.closest('[data-modal]');
+      if (open) {
+        var src = document.getElementById(open.getAttribute('data-modal'));
+        if (!src) return;
+        /* Clone, so the trigger keeps its own copy and the dialog can be
+           refilled as often as you like. */
+        var copy = src.cloneNode(true);
+        copy.removeAttribute('id');
+        copy.removeAttribute('hidden');
+        copy.classList.remove('ex-modal-src');
+        slot.replaceChildren(copy);
+        dlg.showModal();
+        return;
+      }
+      if (e.target.closest('[data-close]')) { dlg.close(); return; }
+      /* Backdrop click. The dialog fills its own box, so a click on the
+         dialog element whose coordinates land outside that box is the
+         backdrop. */
+      if (e.target === dlg) {
+        var r = dlg.getBoundingClientRect();
+        var inside = e.clientX >= r.left && e.clientX <= r.right &&
+                     e.clientY >= r.top  && e.clientY <= r.bottom;
+        if (!inside) dlg.close();
+      }
+    });
+
+    /* Esc is the browser's. This only clears the slot afterwards so the
+       next open does not flash the previous one's content.
+
+       The `dlg.open` guard is load-bearing: `close` is dispatched
+       ASYNCHRONOUSLY, so closing one modal and opening another before
+       that queued task runs would have this wipe the slot the new open
+       had just filled -- an empty dialog over a dimmed page. Caught in
+       the preview doing exactly that. If it has been reopened by the
+       time we get here, leave the content alone. */
+    dlg.addEventListener('close', function () {
+      if (!dlg.open) slot.replaceChildren();
+    });
+  })();
+</script>
 
 
 </body>

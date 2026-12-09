@@ -61,6 +61,13 @@ being redone later — don't rebuild it from history without asking.
   a number without asking.
 - Substack (`heroesofecommerce.substack.com`) is the email delivery channel
   only; this site is the canonical content home.
+- Contact: the site pointed only at the **LinkedIn profile**
+  (`https://www.linkedin.com/in/jasonsdshepherd/`) until 2026-12-09,
+  when Shep asked for **shep@therealheroesofecommerce.com** in
+  `/welcome/`'s "Contact me" modal. That is the first email address
+  published on the site, and it is there deliberately. `privacy.html`
+  still says contact is the LinkedIn profile — stale, and flagged under
+  that page below.
 
 ## Pages
 
@@ -155,11 +162,10 @@ being redone later — don't rebuild it from history without asking.
     `.ex-link-arrow` and pinned to `--font` — same trap as the bio
     card's arrow, since `.ex-link` is in the `--font-display` list and
     U+2192 is outside the Bryndan subset.
-    **The modals are gone** (Shep's call, 2026-12-09): the cards link
-    straight out instead, which took the `<dialog>`, its script and
-    every `.ex-modal` rule with it. The page now runs **no JavaScript at
-    all**. If a card needs a modal again it is in git, not commented out
-    in the file.
+    These cards' own modals are **gone** (Shep's call, 2026-12-09): they
+    link straight out instead. The `<dialog>` itself came back hours
+    later for the CRO Services buttons — see that bullet — so the page
+    does run script again, but nothing in `.explore` uses it.
     The **left card is real**: Shep's newsletter copy, and since
     2026-12-09 a live **Substack embed** (`.ex-embed`) in place of its
     link, so people subscribe on the page instead of being sent away.
@@ -185,7 +191,22 @@ being redone later — don't rebuild it from history without asking.
     and the marker drawn as an amber `::before` square — `--accent`
     cannot carry text, but it is fine as a block of colour. The two
     client quotes are unchanged and now close the section instead of
-    being all of it. **This is the first change below the hero that
+    being all of it. Under the grid are **two buttons that open a
+    modal**, "Contact me" and "CRO Session" (Shep's call, 2026-12-09).
+    They are `<button>`, not `<a>`: they open something on this page
+    rather than going anywhere. They share ONE `<dialog>`, filled by
+    cloning the trigger's own `.ex-modal-src` block — the same machinery
+    the app cards used before it was deleted that morning and restored
+    for these. Two things to know about it: the `close` handler's
+    `dlg.open` guard is load-bearing (`close` is dispatched
+    asynchronously, so closing one modal and opening another would
+    otherwise wipe the slot the new open had just filled), and
+    `.ex-modal-body h3` carries a right padding because the contact
+    modal has no image and its heading would otherwise sit under the
+    close button. The session modal's copy is the booking section at the
+    foot of the page, said once — that section is unchanged, and its
+    shorter "Live 1:1 session gets you" list is deliberately not
+    repeated in the modal. **This is the first change below the hero that
     `/cro-strategy/` does not get**, so the two pages have genuinely
     started to diverge here.
 
@@ -230,9 +251,10 @@ being redone later — don't rebuild it from history without asking.
   optimization" sign and white panels. Was the homepage drawing
   2026-10-26 → 2026-12-06. Unused now but kept.
 - `hero-booth.png` — the earlier booth, yellow panels and an "ANALYTICS /
-  Help 5¢" sign. Was the stand-in art in `/welcome/`'s `.explore`
-  modals for part of 2026-12-09; **unused again** since those modals
-  were deleted the same day. Kept. Don't consolidate the three booths.
+  Help 5¢" sign. **In use** as the stand-in art in `/welcome/`'s "CRO
+  Session" modal, until there is a real one. (It was the `.explore`
+  modals' art earlier on 2026-12-09, was briefly unused when those were
+  deleted, and came back the same day.) Don't consolidate the booths.
 - `heroes-lineup.png` — the old hero band, unused but kept.
 
 Not art, but it lives with it: `assets/fonts/bryndan-write.woff2`, 23KB,
