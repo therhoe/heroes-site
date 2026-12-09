@@ -133,10 +133,10 @@ being redone later — don't rebuild it from history without asking.
     call, 2026-12-09): one tall card left, two stacked right, same shape
     as Data Analytics but `3fr`/`2fr` — fractions, not percentages, or
     the 24px gap overflows. The two right-hand cards are **titled by a
-    product wordmark** — Snapshot CRO and Idiosync, 2026-12-09 — but
-    their body copy, buttons and modals are **still placeholder** lorem
-    ipsum, by instruction: there the shape is the deliverable, not the
-    copy. Each title is an `<img>` inside its `<h3>`, not a bare image:
+    product wordmark** — Snapshot CRO and Idiosync, 2026-12-09 — and
+    carry Shep's copy as of the same day. What is **still placeholder**
+    in them is the "Find out more" buttons and the modals behind them:
+    lorem ipsum, inert, by instruction. Each title is an `<img>` inside its `<h3>`, not a bare image:
     the heading carries the card in the document outline, and the alt
     text is the title for anyone who cannot see the mark. Both are
     sized by WIDTH (140px), not height — the two marks share a canvas
