@@ -190,8 +190,9 @@ being redone later — don't rebuild it from history without asking.
     work covers. That grid is a real `<ul>` with `list-style` dropped
     and the marker drawn as an amber `::before` square — `--accent`
     cannot carry text, but it is fine as a block of colour. The two
-    client quotes are unchanged and now close the section instead of
-    being all of it. Under the grid are **two buttons that open a
+    client quotes that used to be the whole section were **removed
+    2026-12-09** (Shep's call) along with the timeline and the booking
+    section below — see the last bullet. Under the grid are **two buttons that open a
     modal**, "Contact me" and "CRO Session" (Shep's call, 2026-12-09).
     They are `<button>`, not `<a>`: they open something on this page
     rather than going anywhere. They share ONE `<dialog>`, filled by
@@ -203,41 +204,59 @@ being redone later — don't rebuild it from history without asking.
     otherwise wipe the slot the new open had just filled), and
     `.ex-modal-body h3` carries a right padding because the contact
     modal has no image and its heading would otherwise sit under the
-    close button. The session modal's copy is the booking section at the
-    foot of the page, said once — that section is unchanged, and its
-    shorter "Live 1:1 session gets you" list is deliberately not
-    repeated in the modal. **The logo marquee now lives inside this
-    section too** (Shep's call, 2026-12-09), between those buttons and
-    the quotes, having sat under `.explore` since the page was copied.
+    close button. The session modal's copy came from the booking
+    section at the foot of the page; now that that section is gone,
+    **the modal is the only place on `/welcome/` that states the $150
+    price** or what the hour buys. **The logo marquee now lives inside
+    this
+    section too** (Shep's call, 2026-12-09), under those buttons, having
+    sat under `.explore` since the page was copied. It introduced the
+    quotes; with those gone it closes the section.
     It lost its `.wrap` in the move — `.says` already is one, and
     nesting two would have narrowed it — and its spacing is scoped in
     `.says .logos`, because the 120px of air above it was measured for
-    standing between two sections rather than stepping through one. **This is the first change below the hero that
+    standing between two sections rather than stepping through one.
+    `.says`' bottom padding is 60 (not 44) so the marquee's own 36
+    makes up the 96 that reaches the PACE heading. **This is the first change below the hero that
     `/cro-strategy/` does not get**, so the two pages have genuinely
     started to diverge here.
 
   - **The PACE section is a linear run, not cards** (Shep's call,
     2026-12-09). It was a 2x2 of four bordered cards, each with a 56px
     letter tile beside the text; it is now an `<ol class="pace-grid">`
-    built on the same geometry as the `.steps` timeline directly above
-    it, which is the point — the two sections are read one after the
-    other and were saying the same thing in two voices. The letter tile
+    built on the same geometry as the `.steps` timeline that sat
+    directly above it, which was the point — the two sections were read
+    one after the other and were saying the same thing in two voices.
+    (That timeline has since been removed, see below; the run keeps its
+    shape, which was the better of the two.) The letter tile
     IS the node (40px, so four columns leave room for the copy), and
     the connector runs tile to tile. Stacked, it becomes a rail drawn on
-    the item rather than the node, exactly as `.steps` does, and for the
+    the item rather than the node, exactly as `.steps` did, and for the
     same reason: a 40px tile cannot reach a neighbour that is however
     tall the copy is. One deliberate difference from `.steps`: **every
     tile stays amber.** `.steps` darkens its last dot because that run
     ends somewhere ("you leave with"); P, A, C and E are four aspects of
     one journey, not four stops with a destination. The copy is
-    unchanged from the card version. `/cro-strategy/` keeps the cards.
+    unchanged from the card version. `/cro-strategy/` keeps the cards,
+    and the `.steps` rules are gone from this file.
 
-  Everything else under the hero — the four-step timeline, Data
-  Analytics, the $150 booking card — and the header's cal.com pill are
+  - **Three sections were cut, 2026-12-09** (Shep's call): the two
+    client quotes that closed `.says`, the whole "Pick a product, pick
+    an hour" four-step timeline (`.cover` / `.steps`, and the
+    `#what-we-cover` anchor with it), and the "What you get out of the
+    call" + $150 booking section (`.outcome`) at the foot. Their CSS
+    went with them; `.btn--block` survived because the session modal's
+    booking button uses it. All of it is in git, and all of it is still
+    on `/cro-strategy/` — don't "restore" it here from that page.
+    `.analytics` is the last section now and carries 100px of bottom
+    padding, which is what `.outcome` used to give the footer.
+
+  Everything else under the hero — Data Analytics — and the header's
+  cal.com pill are
   still the CRO page's, on purpose. The marquee's *markup* is still the
   CRO page's too, but it sits somewhere else on this page now. So **the
-  two files still share most of their markup**: a fix below the hero
-  that isn't in the six areas above almost certainly belongs in both —
+  two files still share markup below the hero**: a fix there
+  that isn't in the areas above almost certainly belongs in both —
   for the marquee, the contents yes, the placement no.
   The page's own `<style>` block carries long notes on each of these
   decisions; read them before editing it.

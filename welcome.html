@@ -30,9 +30,11 @@ permalink: /welcome/
     /* ====================================================================
        /welcome/ -- a copy of /cro-strategy/, taken 2026-12-09 (Shep's
        call), to be changed over gradually. Everything below the hero is
-       still the CRO session page's: the marquee, the four-step
-       timeline, the PACE cards, Data Analytics and the $150 booking
-       card, plus the header's cal.com pill. That is deliberate -- "leave
+       still the CRO session page's: the marquee, the PACE run and
+       Data Analytics, plus the header's cal.com pill. The four-step
+       timeline, the two client quotes and the $150 booking section
+       were removed here 2026-12-09 (Shep's call) and are still on
+       that page. That is deliberate -- "leave
        the rest as is, and we will slowly change things" -- not an
        oversight, and it means the two pages share almost all of their
        markup. A fix to one probably belongs in the other until they
@@ -440,20 +442,19 @@ permalink: /welcome/
       font-weight: 500;
     }
 
-    /* --- client quotes --------------------------------------------------
-       Under the marquee: the logos say who, these say what it was like.
-       Uses the shared .card, so nothing here styles the box itself.
+    /* --- CRO Services ---------------------------------------------------
+       The section opens on the intro and the services grid, runs
+       through the two modal buttons, and ends on the logo marquee. The
+       two client quotes that used to close it came out 2026-12-09
+       (Shep's call), with the "Pick a product" timeline and the
+       booking section below it -- all three are in git.
 
-       The columns are 1.5fr / 1fr rather than even, because the two
-       quotes are very different lengths -- Shep's mock-up had the same
-       asymmetry and it is what keeps the short one from floating in a
-       half-empty card.
-
-       The photos are SMALL on purpose (Shep's call): 52px circles in
-       the caption row, not portraits the card is built around. Files
-       are 160px square so they stay sharp on a 3x screen.
+       Bottom padding is 60, not the old 44: the marquee is the last
+       thing in here now and carries 36 of its own, so 96 reaches the
+       PACE heading -- the same air the removed timeline used to give
+       it.
        ------------------------------------------------------------------ */
-    .says { padding-block: 76px 44px; }
+    .says { padding-block: 76px 60px; }
     /* 10px, not 24px: the section grew a lede under its heading on
        2026-12-09 and the two belong together. The old 24px now sits
        below the lede instead. */
@@ -468,7 +469,7 @@ permalink: /welcome/
 
     /* --- the services grid ----------------------------------------------
        Shep's call, 2026-12-09: a 2x2 of what the CRO work covers, under
-       the intro and above the client quotes.
+       the intro and above the two modal buttons.
 
        A real <ul>. It is a list of four things, and a screen reader
        saying "list, four items" is the whole point -- a grid of <div>s
@@ -580,42 +581,26 @@ permalink: /welcome/
     .ex-modal-src { display: none; }
 
     /* --- the session modal's detail ---------------------------------------
-       The four "what you get" items, lifted from the booking section at
-       the foot of the page so the modal does not send people looking
-       for them. That section is unchanged and still carries the long
-       version; this is the same content said once, not twice.
+       The four "what you get" items. They came from the booking
+       section at the foot of the page; that section was removed
+       2026-12-09 (Shep's call), so this modal is now the only place on
+       the page carrying the price and what the hour buys.
        ------------------------------------------------------------------ */
     .ex-price { margin: 0 0 16px; font-size: 1.1rem; color: var(--muted); }
     .ex-gets { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; }
     .ex-gets strong { display: block; font-weight: 500; }
     .ex-gets span { color: var(--muted); font-size: 0.95rem; }
     .ex-fineprint { margin: 12px 0 0; font-size: 0.9rem; color: var(--muted); }
+    /* The modal's booking button. It lived with the booking card at the
+       foot of the page until that section came out 2026-12-09; this
+       modal is its only user now. */
+    .btn--block { display: flex; width: 100%; height: 56px; }
 
     /* .btn is written for <a>; these two triggers are <button>, which
        does not inherit a cursor. Everything else it needs -- the face,
        the border, the fill -- .btn and the --font-display rule above
        already set. */
     button.btn { cursor: pointer; }
-
-    .says-grid {
-      display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 24px;
-      align-items: start;
-    }
-    .say { margin: 0; display: flex; flex-direction: column; gap: 20px; }
-    .say blockquote { margin: 0; }
-    .say blockquote p { margin: 0; font-size: 1.05rem; line-height: 1.6; }
-    .say-who { display: flex; align-items: center; gap: 12px; margin-top: auto; }
-    .say-photo {
-      flex: none;
-      width: 52px; height: 52px;
-      border-radius: 50%;
-      object-fit: cover;
-      display: block;
-    }
-    .say-name { display: flex; flex-direction: column; font-weight: 500; font-size: 0.95rem; }
-    .say-meta { font-weight: 400; font-size: 0.9rem; color: var(--muted); }
 
     /* --- the client logo marquee ----------------------------------------
        The seven brands Shep has worked on, pulled from each store's own
@@ -651,16 +636,16 @@ permalink: /welcome/
        repeated run is wider than the viewport, and seven logos come to
        roughly 1400px.
        ------------------------------------------------------------------ */
-    /* Shep's call 2026-11-25: the air ABOVE this band has to match the
-       air below it. Below is 44 here + .cover's 76 = 120px to the
-       "Pick a product" heading, so the top is 120 too. It was 8px,
-       which left the band stuck to the hero -- most visible once the
-       hero stacks and the bio card is the thing it was stuck to. */
+    /* The unscoped rule, from when the band stood between two sections
+       (Shep's call 2026-11-25: the air above it had to match the air
+       below). Nothing on this page uses it any more -- the band lives
+       inside .says and takes the scoped spacing below. */
     .logos { padding-block: 120px 44px; }
     /* The marquee moved inside .says on 2026-12-09, where 120px of air
        above it would be a hole between the buttons and the logos. The
        band is no longer separating two sections -- it is a step inside
-       one -- so it gets a step's worth of space. */
+       one -- so it gets a step's worth of space. Since 2026-12-09 its
+       36px bottom is the last thing in the section; see .says above. */
     .says .logos { padding-block: 48px 36px; }
     .logos-label {
       margin: 0 0 20px;
@@ -709,103 +694,32 @@ permalink: /welcome/
       .marquee-track + .marquee-track { display: none; }
     }
 
-    /* --- "here's what we'll cover": the four-step timeline ----------
-       From the redesign screenshots, 2026-11-25. The opening "Before
-       the call / Pick one product" step came out later the same day --
-       the row read as busy, and the heading now says "Pick a product,
-       pick an hour", which does that step's job in the title.
-
-       It replaced the offer
-       block that used to sit in the hero's left column (the "30 min
-       PACE Review + 30 min Data Analysis" heading, its paragraph and
-       the three promise bullets) -- that block said the same things
-       this timeline says, and having both would have said them twice.
-       It is in git if it is wanted back.
-
-       The line is drawn per step, not as one element behind the row:
-       each dot's ::after reaches from its own right edge to the next
-       column's left edge, which is exactly the grid gap. That means
-       the line cannot fall out of step with the dots at any width, and
-       the last step simply does not draw one.
-       ------------------------------------------------------------------ */
-    /* padding-BLOCK, not the shorthand: .wrap supplies the side
-       gutters, and a shorthand here would reset them to 0 and run the
-       section full-bleed on a phone. */
-    .cover { padding-block: 76px 96px; }
-    #what-we-cover { scroll-margin-top: 28px; }
-    .cover h2 {
-      margin: 0 0 14px;
-      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-    }
-    .cover .lede {
-      max-width: 58ch;
-      margin: 0 0 52px;
-      color: var(--muted);
-      font-size: 1.0625rem;
-      line-height: 1.6;
-    }
-    .steps {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0 24px;
-    }
-    .step .dot { position: relative; height: 18px; margin: 0 0 18px; }
-    .step .dot::before {
-      content: "";
-      position: absolute;
-      left: 0; top: 0;
-      width: 18px; height: 18px;
-      box-sizing: border-box;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 2px solid var(--fg);
-    }
-    /* right: -24px == the grid gap, so this lands on the next dot. */
-    .step .dot::after {
-      content: "";
-      position: absolute;
-      left: 18px; right: -24px; top: 8px;
-      height: 2px;
-      background: var(--accent);
-    }
-    .step:last-child .dot::after { display: none; }
-    .step:last-child .dot::before { background: var(--fg); }
-    .step h3 {
-      margin: 0 0 8px;
-      font-size: 1.05rem;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.01em;
-    }
-    .step p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
-
     /* --- the PACE row ---------------------------------------------------
        Shep's call, 2026-12-09: the four aspects were four cards in a
        2x2; they are now a single linear run, the same shape as the
-       "Pick a product" timeline above. The two sections are read one
-       after the other and were saying the same thing in two different
-       voices.
+       "Pick a product" timeline that used to sit directly above. The
+       two sections were read one after the other and were saying the
+       same thing in two different voices. (That timeline came out
+       2026-12-09, so this run is now the only one on the page; it
+       keeps the shape, which is the better of the two.)
 
-       It borrows .steps' geometry rather than its classes, because the
-       node here is not a dot: it is the letter tile, which is the whole
-       point of a section about an acronym. So the tile IS the node, and
-       the connector runs between tiles.
+       It borrows that timeline's geometry rather than its classes,
+       because the node here is not a dot: it is the letter tile, which
+       is the whole point of a section about an acronym. So the tile IS
+       the node, and the connector runs between tiles. The .steps rules
+       it was copied from are gone from this file -- /cro-strategy/
+       still has them.
 
-       Two deliberate differences from .steps:
+       Two deliberate differences from that timeline:
 
        - The tile is 40px, not the 56px it was in the cards and not the
          18px of a dot. 56 across four columns left no room for the
          copy; 18 would have thrown the letters away.
-       - EVERY tile stays amber. .steps darkens its last dot, because
-         that run ends somewhere -- "you leave with". P, A, C and E are
-         four aspects of one journey, not four stops with a destination,
-         so there is nothing for a dark final node to mean here.
+       - EVERY tile stays amber. The timeline darkened its last dot,
+         because that run ended somewhere -- "you leave with". P, A, C
+         and E are four aspects of one journey, not four stops with a
+         destination, so there is nothing for a dark final node to mean
+         here.
 
        The glyph is still the accent used the only way it may be used:
        a fill with dark text on it.
@@ -892,7 +806,10 @@ permalink: /welcome/
       line-height: 1.6;
       color: var(--muted);
     }
-    .analytics { padding-block: 0 96px; }
+    /* 100, not the 96 the sections above carry: this is the last
+       section on the page since 2026-12-09, and 100 is the air the
+       removed booking section gave the footer. */
+    .analytics { padding-block: 0 100px; }
     .analytics h2 {
       margin: 0 0 34px;
       font-size: clamp(1.4rem, 2.4vw, 1.8rem);
@@ -962,73 +879,6 @@ permalink: /welcome/
       color: var(--muted);
     }
 
-    /* --- what you get, and the booking card ----------------------------
-       The card keeps the design's flat grey and no shadow, which is the
-       one place it disagrees with the PACE panel above now that that
-       one has been moved to the bio card's styling. Worth settling in
-       one direction or the other.
-       ------------------------------------------------------------------ */
-    .outcome { padding-block: 0 100px; }
-    .outcome-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(320px, 400px);
-      gap: 56px;
-      align-items: start;
-    }
-    .gets-col h2 {
-      margin: 0 0 26px;
-      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-    }
-    .gets { list-style: none; margin: 0; padding: 0; }
-    .gets li { padding: 20px 0; border-top: 1px solid var(--line); }
-    .gets li:first-child { border-top: 0; padding-top: 0; }
-    .gets h3 { margin: 0 0 6px; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
-    .gets p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.6; }
-
-    .book-card { background: #f1f1f1; border-radius: var(--card-radius); padding: 28px; }
-    .book-title { margin: 0 0 2px; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
-    .price {
-      margin: 0;
-      font-size: clamp(1.75rem, 3vw, 2.15rem);
-      font-weight: 700;
-      line-height: 1.1;
-      letter-spacing: -0.03em;
-    }
-    .incl-label {
-      margin: 22px 0 14px;
-      padding-top: 22px;
-      border-top: 1px solid #dcdcdc;
-      font-size: 0.95rem;
-    }
-    .checks { list-style: none; margin: 0 0 24px; padding: 0; }
-    .checks li {
-      position: relative;
-      margin: 0 0 12px;
-      padding-left: 28px;
-      font-size: 0.98rem;
-      line-height: 1.5;
-    }
-    .checks li:last-child { margin-bottom: 0; }
-    .checks li::before {
-      content: "✓";
-      position: absolute;
-      left: 0; top: 0;
-      font-weight: 700;
-    }
-    .btn--block { display: flex; width: 100%; height: 56px; }
-    /* Decorative: the card already names Shep in words, so alt="". */
-    .btn-avatar {
-      flex: none;
-      width: 26px; height: 26px;
-      margin-right: 10px;
-      border-radius: 50%;
-      object-fit: cover;
-    }
-    .fineprint { margin: 14px 0 0; text-align: center; color: var(--muted); font-size: 0.85rem; }
-
     /* --- the button ----------------------------------------------------
        The homepage allows itself exactly one pill, in the header, and
        ends on plain text links instead. This page is a different job: it
@@ -1058,26 +908,6 @@ permalink: /welcome/
       .hero .sub { max-width: 60ch; }   /* no card beside it any more, so
                                            it gets the homepage's measure
                                            back */
-      /* Four columns stop being readable well before they stop fitting.
-         Stacked, the same ::after becomes the vertical run between dots. */
-      .steps { grid-template-columns: minmax(0, 1fr); gap: 0; }
-      .step { position: relative; padding: 0 0 30px 34px; }
-      .step .dot { position: absolute; left: 0; top: 3px; width: 18px; margin: 0; }
-      /* Stacked, the run between dots is drawn on the STEP, not the
-         dot: a dot is 18px tall and the gap to the next one is however
-         tall this step's text is, so a line hung off the dot can only
-         ever be a stub. The step box reaches the next step exactly. */
-      .step .dot::after { display: none; }
-      .step::before {
-        content: "";
-        position: absolute;
-        left: 8px; top: 23px; bottom: -3px;
-        width: 2px;
-        background: var(--accent);
-      }
-      .step:last-child::before { display: none; }
-      .step:last-child { padding-bottom: 0; }
-      .outcome-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
       /* Stacked, the two columns are no longer beside each other, so
          the equal-height trick has nothing to equalise -- the rows
          just size to their own copy. */
@@ -1085,7 +915,6 @@ permalink: /welcome/
       .explore-right { grid-template-rows: auto auto; }
       .analytics-grid { grid-template-columns: minmax(0, 1fr); }
       .analytics-right { grid-template-rows: auto auto; }
-      .book-card { max-width: 420px; }
     }
     @media (max-width: 600px) {
       /* "Install - Shopify App Store" is a long label in a narrow card,
@@ -1093,17 +922,16 @@ permalink: /welcome/
       .tool-card .btn { display: flex; width: 100%; padding-inline: 12px; font-size: 1rem; }
       .hero { padding-top: 44px; }
       .bio-card { max-width: none; }
-      .book-card { max-width: none; }
       /* Tender Loving Empire's wordmark is nearly 11:1, so at 34px it
          is 370px wide and fills a phone on its own. Smaller here, with
          a tighter gap, so more than one brand is on screen at a time. */
       .marquee img { height: 24px; }
       .marquee img.is-square { height: 36px; }
       .marquee-track { gap: 40px; padding-right: 40px; }
-      /* Stacked exactly like .steps: the run between tiles stops being
-         the node's ::after -- a 40px tile cannot reach a neighbour that
-         is however tall this item's copy is -- and becomes a rail drawn
-         on the item, which does reach. */
+      /* Stacked like the timeline this run was built on: the line
+         between tiles stops being the node's ::after -- a 40px tile
+         cannot reach a neighbour that is however tall this item's copy
+         is -- and becomes a rail drawn on the item, which does reach. */
       .pace-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .pace-item { position: relative; padding: 0 0 30px 56px; }
       .pace-node { position: absolute; left: 0; top: 0; width: 40px; margin: 0; }
@@ -1117,7 +945,6 @@ permalink: /welcome/
       }
       .pace-item:last-child::before { display: none; }
       .pace-item:last-child { padding-bottom: 0; }
-      .says-grid { grid-template-columns: minmax(0, 1fr); }
       .svc-grid { grid-template-columns: minmax(0, 1fr); }
       /* Shep's spec: the modal fills the phone but for a 20px margin on
          every edge. See the .ex-modal note above for why this is sized
@@ -1268,29 +1095,13 @@ permalink: /welcome/
     </div>
   </section>
 
-  <!-- Client quotes. Shep's content, 2026-11-25, transcribed from the
-       mock-up he sent -- the wording is the clients' own and is
-       verbatim, including "it's ever been". Do not tidy it.
-
-       These are real named people at real companies, so two rules:
-       don't edit a quote, and don't add one that was not given.
-
-       PHOTO MAPPING IS AN INFERENCE, worth checking: Shep sent two
-       photos without saying which was whose. The outdoor portrait is
-       on Dr. Ray (NWFA is Northwest Foot & Ankle in Portland) and the
-       studio portrait on Leo (AT Fitness, Shanghai). If that is the
-       wrong way round the fix is swapping two src attributes.
-
-       The mock also had a logo chip in each card. Left out: there is
-       no NWFA mark in assets/logos/, and inventing one for a real
-       company is not on. -->
   <section class="says wrap">
     <!-- Retitled from "What clients say..." 2026-12-09 (Shep's call) and
          given an intro and a services grid. The client quotes below are
-         unchanged and now close the section rather than being all of
-         it: services, then the proof. NOTE this is the first change in
-         this section that /cro-strategy/ does NOT get -- the two pages
-         have genuinely diverged here. -->
+         closed the section until they were removed 2026-12-09 (Shep's
+         call), leaving the intro, the services grid, the two buttons
+         and the marquee. NOTE /cro-strategy/ gets none of this -- the
+         two pages have genuinely diverged here. -->
     <h2>CRO Services</h2>
     <!-- Shep's copy, 2026-12-09, verbatim but for the casing of the
          list items below. -->
@@ -1336,13 +1147,11 @@ permalink: /welcome/
     <!-- The "CRO Session" modal. The art is /hero-booth.png, the same
          stand-in the app cards used, until there is a real one.
 
-         The copy is the booking section at the foot of this page, said
-         once: the price, the four things you get out of the call, and
-         the same cal.com link the header pill and the booking card use
-         -- change one, change all three. That section's shorter "Live
-         1:1 session gets you" list is deliberately NOT repeated here;
-         it is the same four items in fewer words, and both in one
-         modal would be saying everything twice. -->
+         The copy was the booking section at the foot of this page,
+         said once. That section came out 2026-12-09, so this modal is
+         the only place the price and the four outcomes are stated now
+         -- and the cal.com link here and the header pill's are the
+         only two on the page: change one, change both. -->
     <div class="ex-modal-src" id="svc-session" hidden>
       <img class="ex-modal-img" src="/hero-booth.png" width="1000" height="1000" alt="">
       <div class="ex-modal-body">
@@ -1364,8 +1173,9 @@ permalink: /welcome/
 
     <!-- The client strip. Moved here 2026-12-09 (Shep's call) from
          straight under the hero, where it had been since 2026-11-25; it
-         now sits between the CRO Services buttons and the client
-         quotes, so the logos introduce the people quoted below them.
+         now sits under the CRO Services buttons and closes the
+         section -- the client quotes it used to introduce were
+         removed 2026-12-09.
 
          It is NOT .wrap any more -- the .says section it now lives in
          already is one, and nesting two would have halved its width.
@@ -1408,65 +1218,6 @@ permalink: /welcome/
     </div>
     </section>
 
-    <div class="says-grid">
-
-      <figure class="say card">
-        <blockquote>
-          <p>&ldquo;We were very excited and eager to see the results we could achieve from CRO. But we were surprised at how much our sales improved. Deeply appreciate the detail and help Shep brought to this experience.&rdquo;</p>
-        </blockquote>
-        <figcaption class="say-who">
-          <img class="say-photo" src="/assets/testimonials/dr-ray.jpg" alt="" width="160" height="160" loading="lazy">
-          <span class="say-name">Dr. Ray<span class="say-meta">NWFA &middot; Portland, OR</span></span>
-        </figcaption>
-      </figure>
-
-      <figure class="say card">
-        <blockquote>
-          <p>&ldquo;Our site is the best it&rsquo;s ever been. Thanks for the hard work!&rdquo;</p>
-        </blockquote>
-        <figcaption class="say-who">
-          <img class="say-photo" src="/assets/testimonials/leo.jpg" alt="" width="160" height="160" loading="lazy">
-          <span class="say-name">Leo<span class="say-meta">AT Fitness &middot; Shanghai, CN</span></span>
-        </figcaption>
-      </figure>
-
-    </div>
-  </section>
-
-  <!-- Section 2. Copy transcribed from the redesign screenshots,
-       2026-11-25, verbatim. The two middle steps share one eyebrow
-       ("Part 2 / Analytics") because they are both part two -- that
-       repeat is in the design, not a copy-paste slip here. -->
-  <section class="cover wrap" id="what-we-cover">
-    <h2>Pick a product, pick an hour. Here&rsquo;s what we&rsquo;ll cover</h2>
-    <p class="lede">A whole store is too much for one call. One product is enough to find the pattern, and what we learn there carries to the rest of your pages.</p>
-
-    <ol class="steps">
-      <li class="step">
-        <div class="dot"></div>
-        <p class="eyebrow">Part 1 &middot; PACE review</p>
-        <h3>Map how its buyer decides</h3>
-        <p>Four questions about the customer, answered for this one product.</p>
-      </li>
-      <li class="step">
-        <div class="dot"></div>
-        <p class="eyebrow">Part 2 &middot; Analytics</p>
-        <h3>Read on-page behavior</h3>
-        <p>What shoppers actually look at and click on the page, and where they stall.</p>
-      </li>
-      <li class="step">
-        <div class="dot"></div>
-        <p class="eyebrow">Part 2 &middot; Analytics</p>
-        <h3>Form 2&ndash;3 hypotheses</h3>
-        <p>Why they stall, based on the PACE answers and the behavior data together.</p>
-      </li>
-      <li class="step">
-        <div class="dot"></div>
-        <p class="eyebrow">You leave with</p>
-        <h3>2&ndash;3 test ideas</h3>
-        <p>Specific experiments to run on that product first.</p>
-      </li>
-    </ol>
   </section>
 
   <!-- Section 3. The design had these four across inside a flat grey
@@ -1580,63 +1331,6 @@ permalink: /welcome/
       </div>
       <figcaption>A walkthrough of Snapshot, the view we work from on the call.</figcaption>
     </figure>
-  </section>
-
-  <!-- Section 4. The price -- $150 for the hour -- comes straight from
-       Shep's screenshot, so it is his number. Noting it because
-       CLAUDE.md says not to put a price on this site without asking:
-       the rule is about the CRO retainer, whose public figure was
-       pulled in 2026-09, and this is a different thing being sold. -->
-  <section class="outcome wrap">
-    <div class="outcome-grid">
-
-      <div class="gets-col">
-        <h2>What you get out of the call</h2>
-        <ul class="gets">
-          <li>
-            <h3>A PACE profile of your product&rsquo;s buyer</h3>
-            <p>What they expect, how they shop, what makes them buy or leave, and what triggers the sale.</p>
-          </li>
-          <li>
-            <h3>A read on where shoppers stall</h3>
-            <p>From real on-page behavior on that product, not from a hunch or a competitor&rsquo;s site.</p>
-          </li>
-          <li>
-            <h3>2&ndash;3 hypotheses</h3>
-            <p>Each one a reason shoppers aren&rsquo;t converting, tied to something we saw.</p>
-          </li>
-          <li>
-            <h3>2&ndash;3 tests to run after the call</h3>
-            <p>Your roadmap. Run them, keep the winners, then carry what you learn to your other pages.</p>
-          </li>
-        </ul>
-      </div>
-
-      <aside class="book-card">
-        <p class="book-title">Book a Snapshot CRO Session</p>
-        <p class="price">$150 / 1 hour</p>
-
-        <p class="incl-label">Live 1:1 session gets you:</p>
-        <ul class="checks">
-          <li>PACE review of one product</li>
-          <li>On-page behavior analysis</li>
-          <li>2&ndash;3 hypotheses on what&rsquo;s holding it back</li>
-          <li>2&ndash;3 tests to run after the call</li>
-        </ul>
-
-        <!-- Same cal.com booking link as the hero and the header pill;
-             the fine print's "pick a time on the next screen" is true
-             now. The photo rides inside the button rather than heading
-             the card: Shep's call 2026-11-25, to make it less
-             prominent. -->
-        <a class="btn btn--primary btn--block" href="https://cal.com/jason-shepherd-fblx2v/snapshot-cro">
-          <img class="btn-avatar" src="/shep.jpg" width="200" height="200" alt="">
-          Book 1:1 CRO Session
-        </a>
-        <p class="fineprint">Pick a time on the next screen. Bring one product.</p>
-      </aside>
-
-    </div>
   </section>
 
 </main>
