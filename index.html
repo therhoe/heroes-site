@@ -5,48 +5,175 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- Light only. Also stops the browser darkening controls and
-       scrollbars on a dark-mode machine. -->
+  <!-- Light only, like every page here: also stops the browser darkening
+       form controls and scrollbars on a dark-mode machine. -->
   <meta name="color-scheme" content="light">
   <title>The Real Heroes of Ecommerce</title>
-  <meta name="description" content="Comics, CRO tips, insights on customer psychology, and a lot of rambling. The Real Heroes of Ecommerce newsletter.">
+  <meta name="description" content="The Real Heroes of Ecommerce started out as a newsletter and then a podcast. Now there are two Shopify apps and a lot of conversion rate optimization work on the side.">
   <link rel="canonical" href="https://therealheroesofecommerce.com/">
   <link rel="icon" href="/favicon.png" type="image/png">
-  <!-- The page is set entirely in this one face, so it is worth fetching
-       before the stylesheet asks for it. Self-hosted and same-origin, but
-       fonts are always fetched in CORS mode -- without `crossorigin` the
-       browser downloads it twice. -->
+  <!-- Space Grotesk, the marketing pages' face -- /snapshot/ loads the
+       same three weights from the same URL, so a reader crossing between
+       them gets a cache hit rather than a second download. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Bryndan Write now carries this page's headings and buttons, so it
+       is worth fetching before the stylesheet asks for it. Self-hosted
+       and same-origin, but fonts are always fetched in CORS mode --
+       without `crossorigin` the browser downloads it twice. -->
   <link rel="preload" href="/assets/fonts/bryndan-write.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <style>
     /* ====================================================================
-       HOMEPAGE, rebuilt 2026-12-06 (Shep's call). The page is a header,
-       one comic, one line of copy and one button. It replaced the
-       2026-10-26 one-pager (the booth drawing, "CRO is a test", Shep's
-       letter and three text links) wholesale; that version is in git.
+       THE HOMEPAGE, as of 2026-12-11 (Shep's call). This file was
+       /welcome/, which replaced the comic page wholesale -- that page
+       (one comic, one line of copy, one button, Bryndan Write
+       throughout) is in git, and `comic-optimize-it-later.png` is still
+       in the repo but used nowhere. /welcome/ no longer responds; the
+       content moved here rather than being copied, so there is one URL,
+       not two.
 
-       Everything the page does NOT have is still the point. No feature
-       list, no cards, no post list, no site footer. Anything added here
-       has to beat "nothing", which is a higher bar than it sounds.
+       READ THIS BEFORE THE NOTES BELOW: they were written while this
+       was /welcome/, and every "the homepage" in them means the COMIC
+       page it replaced, not this one. Where they say this page is
+       served from /welcome/ or /cro-strategy/, it is served from / now.
 
-       The rest of the site is still published but is deliberately not
-       linked from here: /newsletter/ (the hub and all 125 issues) and
-       /workshop/* stay live and unlisted, reachable by URL or from
-       search only -- Shep's call, 2026-12-06. /cro-strategy/ redirects
-       here. The only on-site link below is the privacy policy.
+       It began as a copy of /cro-strategy/, taken 2026-12-09 (Shep's
+       call), to be changed over gradually. Everything below the hero is
+       still the CRO session page's: the marquee, the PACE run and
+       Data Analytics, plus the header's cal.com pill. The four-step
+       timeline, the two client quotes and the $150 booking section
+       were removed here 2026-12-09 (Shep's call) and are still on
+       that page. That is deliberate -- "leave
+       the rest as is, and we will slowly change things" -- not an
+       oversight, and it means the two pages share almost all of their
+       markup. A fix to one probably belongs in the other until they
+       diverge for real.
 
-       Everything is flush left on one axis: the logo, the comic, the
-       copy and the button all start at the same place. That is why the
-       header's .wrap is pulled in to the stage width rather than running
-       to the shared 1120 -- otherwise the wordmark sits left of the
-       picture under it and the column has two left edges.
+       Changed so far: the wordmark (the RHOE logo, not Snapshot's), the
+       h1, the paragraph under it, and the two hero buttons, which have
+       no href yet.
 
-       Still Bryndan Write, as this page has been since 2026-10-26 --
-       which matters more now than it did: the comic's own lettering is
-       hand-drawn, and a geometric sans under it would read as two
-       different documents stacked. See CLAUDE.md on the face (one
-       weight, no italic, unresolved licence).
+       What follows is the comment this page was copied with, and still
+       describes everything under the hero:
+
+       /cro-strategy/ -- the 60-minute CRO roadmap session.
+       Shep's call, 2026-11-25.
+
+       The LAYOUT is index.html's one-pager -- one headline with the
+       yellow highlight, writing you read straight through at a ~64ch
+       measure, plain text links at the end of it, one black pill in the
+       header and nothing else raising its voice -- with ONE structural
+       change Shep asked for: the hero is two columns. Headline and intro
+       left, a card with his photo and his own copy right. Everything
+       below the hero stays single-column at the reading measure, because
+       a two-column body would turn a letter into a brochure.
+
+       The TYPE is the marketing pages' -- Space Grotesk, loaded the way
+       /snapshot/ loads it -- NOT the homepage's Bryndan Write. That is
+       the other deliberate departure, and it has consequences worth
+       knowing before editing:
+
+         - Space Grotesk ships 400/500/700, so bold is REAL here. The
+           homepage's `font-synthesis-weight: none` guard is gone and the
+           h1 is 700, because on that page a bold request would have been
+           faked and on this one it is not.
+         - It is a narrower face than Bryndan, so display sizes go back UP
+           and measures come back DOWN relative to the homepage. The h1
+           cap is 20ch here against the homepage's 24ch for the same
+           reason, in reverse.
+
+       The ink (#14171a), the highlight (#ffc42a), the 48px control
+       height, the 16px card radius and the card shadow are all the
+       site's existing tokens, unchanged -- those are what keep this page
+       on the same site as the other two looks.
+
+       The file sits at the repo root as cro-strategy.html, and the
+       front matter's `permalink: /cro-strategy/` is what puts it at the
+       slug -- the same trick newsletter.html uses, which is why it is
+       written that way rather than as cro-strategy/index.html.
+
+       That front matter is also what makes Jekyll PROCESS this file
+       instead of copying it through as a static asset, so Liquid tags
+       are live in here -- including inside comments like this one.
+       Jekyll parses the file before a browser ever sees it, and HTML
+       comments do not hide anything from it.
+
+       Do not write a Liquid delimiter here, even as an example. The
+       first draft of this comment spelled the two opening delimiters
+       out to warn about exactly this, and that alone failed the Pages
+       build and 404'd the page. If you need to talk about them, name
+       them in words: double-brace, and brace-percent. If you ever need
+       real literal ones in the markup, wrap that part in a raw tag, the
+       way the newsletter documents do.
+
+       Every asset path here is root-absolute (/logo.png, /shep.jpg).
+       That was load-bearing when this page was served from /welcome/ --
+       a relative src would have resolved against that directory and
+       404ed. Served from / the two forms agree, so it is now just
+       consistency with the rest of the site. Leave them absolute.
+
        ==================================================================== */
+    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+    /* This page's tokens, base type, .wrap, header bar, nav, buttons,
+       .eyebrow and footer were lifted into /assets/css/site.css on
+       2026-11-25 and now come from there -- this was the page Shep
+       picked as the site's look, so it is the source. What is left in
+       this block is what only this page has. */
+
+
+    /* --- header --------------------------------------------------------
+       Wordmark left, one pill right, rule on the inner row so it starts
+       and stops where the writing does. Not sticky -- the links at the
+       end of the page are the real ask.
+
+       240x54 for the mark is the homepage's sizing, tuned to the
+       two-line wordmark. See CLAUDE.md before swapping in a one-line
+       logo: it will look oversized at this width.
+       ------------------------------------------------------------------ */
+    /* Shep's call 2026-11-25: the header wears the SNAPSHOT wordmark
+       here, not the site's own -- this page sells the app's session.
+       Sized differently from the rest of the site on purpose: that mark
+       is 920x270 (3.4:1) against logo.png's 4.4:1, so the 240px width
+       used elsewhere would stand 70px tall and burst the bar.
+
+       It is served from assets/logos/tools/, NOT from snapshot/ --
+       /snapshot/ was deleted 2026-11-25 and took its copy with it.
+       The file here is byte-identical to the one that used to live
+       there; it was already in the repo for the analytics card. */
+    /* No .brand img override here. /cro-strategy/ sets 190px because
+       Snapshot's wordmark is a wide 920x270; the RHOE mark is 1000x225
+       and sets its text on TWO lines, so it wants site.css's own 240px
+       (~54px tall) -- the size CLAUDE.md records it as tuned to. Setting
+       190px here would shrink the two lines to unreadable. */
+
+    /* --- Bryndan Write on headings and buttons -------------------------
+       Shep's call, 2026-12-09. The same face the homepage is set in,
+       self-hosted at /assets/fonts/bryndan-write.woff2, here on the
+       headings and the buttons only -- body copy stays Space Grotesk.
+
+       READ THIS BEFORE EDITING TYPE ON THIS PAGE:
+
+       - The face ships ONE weight. `font-synthesis-weight: none` is set
+         alongside it, so every `font-weight: 700` below now renders as
+         regular rather than being faked into a smear. That is the point,
+         but it does mean the headings are no longer bold -- hierarchy
+         here is carried by size, not weight. Do not "fix" a heading by
+         adding weight; it cannot take one.
+       - There is no italic either.
+       - The file is a Latin-1 + punctuation subset, so anything outside
+         that falls back mid-word. The explore cards' right arrow is
+         exactly such a character, which is why it is pinned to --font
+         further down.
+       - `.eyebrow` is deliberately NOT in this list: it is uppercase at
+         0.8rem with wide tracking, and a drawn face at that size and
+         spacing reads as a mistake.
+       - Licence: unresolved, knowingly -- see CLAUDE.md. The swap is
+         this @font-face and the --font-display line.
+       ------------------------------------------------------------------ */
     @font-face {
       font-family: "Bryndan Write";
       src: url("/assets/fonts/bryndan-write.woff2") format("woff2");
@@ -54,126 +181,807 @@
       font-style: normal;
       font-display: swap;
     }
-
-    /* The page takes site.css's tokens, 8px corners, .wrap, the header
-       bar and .btn, and re-points --font at Bryndan. That carve-out is
-       the whole of what makes this page look like itself. */
-    :root {
-      /* The face has ONE weight; the fallback list is ordered to keep the
-         reflow small rather than to look like Bryndan, which nothing in a
-         system stack does. */
-      --font: "Bryndan Write", "Space Grotesk", system-ui, sans-serif;
-      /* One number for the column, used by the header and the stage so
-         they cannot drift apart. 820 rather than the shared 1120: the
-         comic is 1200x900 line art, and past about this width the hand
-         lettering starts to look like a blown-up screenshot. */
-      --stage: 820px;
+    :root { --font-display: "Bryndan Write", var(--font); }
+    h1, h2, h3,
+    .btn, .site-nav a, .bio-name, .ex-link {
+      font-family: var(--font-display);
+      font-synthesis-weight: none;
     }
-
-    /* Without this, a browser asked for bold draws Bryndan by smearing
-       the outline. Anything bold here degrades to regular instead. It has
-       to stay in this block: site.css does not set it, because every
-       other page is set in a face that has a real bold. */
-    body { font-synthesis-weight: none; }
-
-    /* The page is one short object, so the content block is centred in
-       the viewport rather than sitting at the top of a tall empty
-       column. The privacy line stays pinned to the bottom on a tall
-       window without the comic drifting away from the button. */
-    body {
-      min-height: 100svh;
-      display: flex;
-      flex-direction: column;
-    }
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-block: 40px;
-    }
-
-    /* --- header --------------------------------------------------------
-       Wordmark left, one control right -- the structure site.css already
-       draws for every other page. Two things are local to this page: the
-       row is pulled in to the stage width so the mark lines up with the
-       comic, and the control is the outline button rather than site.css's
-       amber `.cta`, because the amber is spoken for by the newsletter
-       button below and two fills would be the page shouting twice.
-
-       240px for the mark is the sizing tuned to the two-line wordmark --
-       see CLAUDE.md before swapping in a different logo.
+    /* --- the bio card's name line --------------------------------------
+       Replaced the two-line role list, 2026-12-09. It was "<- Shep",
+       an arrow pointing at the photo beside it; the arrow came out
+       2026-12-11 when the card moved into its own section and Shep
+       rewrote the line as "It's me, Shep", which says the same thing in
+       words and survives the card stacking on a phone. The U+2190
+       pinning that went with it is gone too -- nothing on this page
+       needs it any more.
        ------------------------------------------------------------------ */
-    .site-header .wrap { max-width: var(--stage); }
-    .site-nav a.cta--ghost {
-      padding: 0 24px;
-      color: var(--fg);
+    .bio-name {
+      margin: 0 0 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    /* --- the explore section -------------------------------------------
+       Two stacked cards and one tall one, split 60/40 (Shep's call,
+       2026-12-09) and far less wordy than the Data Analytics block
+       below it.
+
+       The sides swapped 2026-12-11 (Shep's call): the two app cards are
+       the LEFT column now and the tall card is the right, where it used
+       to be the other way round. The 60/40 went with it, so the columns
+       are 2fr/3fr rather than 3fr/2fr -- the wide half still belongs to
+       the tall card, which is the one with a picture, a price and a
+       list in it. Data Analytics below is still tall-left, so the two
+       sections no longer mirror each other; that is the point, they sat
+       one above the other reading as the same block twice.
+
+       Fractions, not 60%/40%: percentages are of the grid's width and
+       the 24px gap is added on top, so a literal 60/40 overflows by the
+       gap. Fractions divide what is left AFTER the gap, which is what
+       "60/40" actually means to the eye.
+       ------------------------------------------------------------------ */
+    .explore { padding-block: 72px 0; }
+    .explore h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .explore .lede { max-width: 60ch; margin: 0 0 28px; color: var(--muted); }
+    .explore-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      gap: 24px;
+      align-items: start;
+    }
+    /* The pair of app cards. Named for what it holds rather than for
+       which side it is on -- it was .explore-right until the columns
+       swapped, and a class called "right" sitting in the left column is
+       the kind of thing that gets "fixed" back. */
+    .explore-stack { display: grid; grid-template-rows: auto auto; gap: 24px; min-width: 0; }
+    .ex-card {
       background: #ffffff;
       border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      padding: 24px;
     }
-    .site-nav a.cta--ghost:hover { border-color: var(--fg); color: var(--fg); }
+    .ex-card h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
 
-    .stage { max-width: var(--stage); }
+    /* --- wordmark card titles -------------------------------------------
+       Shep's call, 2026-12-09: the two app cards are titled by a
+       product wordmark instead of set text. (They were the right-hand
+       pair until 2026-12-11; they are the left column now.)
 
-    /* The comic is a transparent PNG, so the radius and the shadow have
-       nothing to hold on to on their own -- hence the white fill and the
-       hairline. 12px is Shep's call and the one thing on the site that
-       is not the shared 8px; the shadow is deliberately lighter than
-       --card-shadow, which is built to lift a card off a section
-       background and would read as a drop shadow under a drawing. */
-    .comic {
+       It stays an <h3> with the <img> inside it, not a bare image. The
+       heading is what puts the card in the document outline, and the
+       alt text is the title for anyone who cannot see the mark -- a
+       loose <img> would quietly drop the card out of both.
+
+       Sized by WIDTH, with height auto. Both marks are 920x270, but
+       matching them on height would set them to different lengths and
+       the two cards' titles would not line up. 140px is the h3's
+       optical weight at 1.05rem; the max-width keeps it from eating a
+       narrow card. display:block kills the inline descender gap that
+       would otherwise fight the 8px margin.
+       ------------------------------------------------------------------ */
+    .ex-card h3 img {
+      display: block;
+      width: 140px;
+      max-width: 60%;
+      height: auto;
+    }
+    .ex-card p { margin: 0 0 14px; }
+    /* A real link again as of 2026-12-09: these go to the Shopify App
+       Store rather than opening a dialog, so the <button> and all the
+       resets that made one look like a link are gone with the modals.
+       It keeps its own font-size and underline offset -- site.css's
+       link styling is tuned for body copy, not for a card's one
+       action. */
+    .ex-link {
+      font-size: 0.95rem;
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+    .ex-link:hover { text-decoration-thickness: 2px; }
+    /* Same trap as the bio card's arrow: U+2192 is outside the Bryndan
+       subset, and .ex-link is in the --font-display list above, so
+       without this the arrow alone falls back mid-link. */
+    .ex-link-arrow { font-family: var(--font); }
+
+    /* --- the session card's headline -------------------------------------
+       Shep's call, 2026-12-11 (second pass): the tall card is titled by
+       SET TEXT, "CRO Sessions", where the two app cards beside it are
+       titled by their wordmarks. The service has no mark of its own,
+       and a card titled in the same 1.05rem as its body copy next to
+       two 140px wordmarks reads as the one that forgot its title.
+
+       Shep asked for bold. It cannot be: --font-display ships one
+       weight and `font-synthesis-weight: none` is set with it, so the
+       700 below renders regular (see the note at the top of this
+       block). SIZE is the whole of the hierarchy here -- 1.6rem is
+       about the optical weight of the wordmarks across the gap. Don't
+       "fix" this by adding weight; add or remove size.
+
+       It is selected as `.ex-card h3.ex-card-head`, not as the bare
+       class: `.ex-card h3` above sets 1.05rem and 8px, and a lone
+       class loses to it on specificity whatever the source order.
+
+       (This slot held a 3:2 crop of /hero-booth.png for a few hours on
+       2026-12-11, and the Substack embed before that from 2026-12-09.
+       Both are in git, with their rules. NOTE the embed was the site's
+       only third-party load and the page's only subscribe box -- both
+       went with it.)
+       ------------------------------------------------------------------ */
+    .ex-card h3.ex-card-head {
+      font-size: 1.6rem;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+    }
+
+
+    /* --- hero: two columns ---------------------------------------------
+       Asymmetric on purpose. The left column is the page's argument and
+       gets the room; the right is one drawing.
+
+       Shep's call, 2026-12-11: the bio card that used to sit here moved
+       down into a section of its own and the "Get psyched" pixel hero
+       took its place. It is deliberately NOT in a card -- flat on the
+       page background, no border, no shadow, no white fill. The PNG is
+       opaque white already, which is the page's own background, so a
+       frame would be drawing a box around nothing. (The homepage comic
+       does carry a fill and a hairline, but that file is transparent
+       and has a radius to bite on; this one is not that case.)
+
+       `center`, not `start`: the art is a tall square beside four lines
+       of copy, and hanging it from the headline's top edge leaves the
+       figure sitting in the page's lower half on its own.
+
+       The breakpoint is 880px rather than the usual 768: below that the
+       art is under 300px wide beside the copy and the lettering starts
+       to close up.
+       ------------------------------------------------------------------ */
+    .hero { padding-block: 64px 0; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
+      gap: 48px;
+      align-items: center;
+    }
+    /* Sized by its column, capped so the stacked layout does not blow a
+       1000px drawing up to the width of a tablet. */
+    .hero-art {
       display: block;
       width: 100%;
+      max-width: 380px;
       height: auto;
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 20px rgba(0, 0, 0, 0.07);
+      margin: 0 auto;
     }
 
-    /* The one line of copy. A notch above body size so it reads as the
-       page's sentence rather than a caption, and held to a measure --
-       Bryndan is wide, and across the full 820 this runs past the point
-       where the eye can find the next line. */
-    .pitch {
-      max-width: 58ch;
-      margin: 32px 0 0;
-      font-size: clamp(1.05rem, 1.7vw, 1.22rem);
+    /* The headline is the promise and the time it takes, in one line:
+       "Get Your CRO Roadmap for 1 Product in 60 Minutes" (Shep,
+       2026-11-25). It replaced "Workshop 1 Product Page to Maximize
+       Conversions", which had to be read carefully to parse -- workshop
+       as a verb, 1 as a count of pages -- and was read wrong at a glance
+       as "session one of a series".
+
+       2026-11-25, second pass: the headline lost its yellow highlight.
+       The accent now does its work in the primary button and the
+       timeline below, and a highlight as well as those made three
+       yellow things compete in one screen. .hero h1 .mark is kept
+       BELOW, unused, because the redesign is still arriving in pieces
+       and the highlight may come back; delete it if it does not.
+
+       If a marked phrase ever returns, keep it unbreakable with an
+       nbsp -- a highlight split across two lines reads as two
+       highlights rather than one phrase. */
+    .hero h1 {
+      max-width: 20ch;      /* Space Grotesk is narrower than the
+                               homepage's face, so the same line breaks
+                               later and needs less room, not more */
+      margin: 0 0 20px;
+      font-size: clamp(2.3rem, 4.6vw, 3.4rem);
+      font-weight: 700;     /* real bold here -- see the note up top */
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+    /* The yellow sits behind the type rather than in it -- a marker-pen
+       highlight. Sized in em, not percentages: with the line-height this
+       tight a percentage stop lands under the glyphs and reads as an
+       underline. Same values as the homepage and the service page. */
+    .hero h1 .mark {
+      background-image: linear-gradient(var(--accent), var(--accent));
+      background-repeat: no-repeat;
+      background-size: 100% 0.32em;
+      background-position: 0 0.6em;
+      padding-inline: 3px;
+    }
+    /* The intro. Not a deck: same ink and a measure close to the body's,
+       so it reads as the first paragraph rather than as a caption. A
+       notch larger is the only thing marking it as the opening. */
+    .hero .sub {
+      max-width: 46ch;      /* narrower than the homepage's 60ch -- this
+                               one shares its row with the card */
+      margin: 0;
+      font-size: clamp(1.05rem, 1.5vw, 1.18rem);
       line-height: 1.6;
     }
 
-    /* .btn-row from site.css is already flex-start, so the button sits
-       on the same left edge as everything above it. */
-    .ask { margin-top: 20px; }
-    .ask .btn { font-size: 1.0625rem; }
+    /* --- the bio card -------------------------------------------------
+       The page's one box, and the only thing on it with a shadow. It
+       earns that by being a different kind of content from everything
+       else here: a person, not an argument.
 
-    /* Not the shared site-footer include: this page links to one thing on
-       this site and that is deliberate. Left with the rest of the column,
-       not centred under it. */
-    .legal {
-      /* body is a flex column, so without this the <p> shrinks to its
-         own text and `margin-inline: auto` centres that box -- the link
-         ends up in the middle of the window instead of on the column's
-         left edge with everything else. */
+       Shep's call, 2026-12-11: it is the page's SECOND section now,
+       between the hero and The Goods, rather than a sidebar in the
+       hero. That changes its shape rather than its styling -- it was a
+       narrow column with the photo on top of the copy, and it is now a
+       full-measure row with the photo on the left and the copy beside
+       it. The .bio-head wrapper went with the move: with the photo
+       outside it, the name line and the paragraph are just the card's
+       copy and need no box of their own.
+
+       The portrait is still a small avatar, NOT a full-bleed header.
+       That is forced by the file: shep.jpg is 200x200, a LinkedIn-sized
+       crop, so anything over ~110px is an upscale and a visibly soft
+       face. 104px is the most it will take.
+
+       Shep's call, 2026-11-25: square with rounded corners. The radius
+       is deliberately SMALLER than the card's own --card-radius -- a
+       box inside a box sharing one radius reads as a mistake, and the
+       photo should sit in the card, not echo it.
+       ------------------------------------------------------------------ */
+    .bio { padding-block: 72px 0; }
+    .bio-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      background: #ffffff;
+      padding: 24px;
+    }
+    .bio-card .avatar {
+      display: block;
+      flex: none;             /* the copy wraps; the photo never shrinks */
+      width: 104px;
+      height: 104px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin: 0;
+      background: #f3f3f3;    /* shows for the moment before it loads */
+    }
+    /* A step down from the 1.0625rem body copy: the card is an aside,
+       and matching the body's size would make it compete with the
+       sections either side of it. The measure is capped because the
+       card now runs the full 1120 -- one short paragraph set across all
+       of that is a line a reader loses their place in. */
+    .bio-body { min-width: 0; max-width: 70ch; }
+    .bio-card p {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+    .bio-card p:last-child { margin-bottom: 0; }
+    .bio-card a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 500;
+    }
+
+    /* --- "The Customers Are The Real Heroes" ------------------------------
+       Shep's title, 2026-12-11, verbatim and in his capitalisation. It
+       was "CRO Services" from 2026-12-09 and "What clients say..."
+       before that; the section is still the CRO work, said as the
+       site's own joke rather than as a service list.
+
+       It opens on the intro and the services grid and ends on the two
+       modal buttons. The two client quotes that used to close it came
+       out 2026-12-09 (Shep's call), with the "Pick a product" timeline
+       and the booking section below it -- all three are in git.
+
+       Bottom padding is back to 44: the marquee closed this section
+       from 2026-12-09 until 2026-12-11, when Shep moved it to the foot
+       of the page, so the 60 that allowed for the marquee's own 36 is
+       over-generous again.
+       ------------------------------------------------------------------ */
+    .says { padding-block: 76px 44px; }
+    /* 10px, not 24px: the section grew a lede under its heading on
+       2026-12-09 and the two belong together. The old 24px now sits
+       below the lede instead. */
+    .says h2 {
+      margin: 0 0 10px;
+      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .says .lede { max-width: 68ch; margin: 0 0 28px; color: var(--muted); }
+
+    /* --- the services grid ----------------------------------------------
+       Shep's call, 2026-12-09: a 2x2 of what the CRO work covers, under
+       the intro and above the two modal buttons.
+
+       A real <ul>. It is a list of four things, and a screen reader
+       saying "list, four items" is the whole point -- a grid of <div>s
+       would say nothing. list-style is dropped and the marker drawn as
+       a ::before square, because the accent cannot carry text (see
+       CLAUDE.md) but is fine as a block of colour beside it.
+
+       2x2 by `repeat(2, minmax(0, 1fr))`, collapsing to one column with
+       the rest of the page at the 760px breakpoint below.
+       ------------------------------------------------------------------ */
+    .svc-grid {
+      list-style: none;
+      margin: 0 0 40px;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 24px;
+    }
+    .svc-grid li {
+      position: relative;
+      padding-left: 22px;
+      font-size: 1.05rem;
+      line-height: 1.5;
+    }
+    .svc-grid li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      /* 0.75em down from the text's own top, so the square sits on the
+         first line's optical centre and stays there if an item wraps. */
+      top: 0.55em;
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    /* --- the modal ------------------------------------------------------
+       Brought back 2026-12-09, hours after being deleted with the app
+       cards' "Find out more": the CRO Services buttons use it now. Same
+       machinery as before -- a real <dialog> opened with showModal(),
+       so the focus trap, the Esc key, the inert background and the
+       ::backdrop come from the browser rather than from script here.
+
+       Mobile is Shep's spec: full width and height less a 20px margin
+       all round. `margin: auto` on a dialog centres it, so sizing it to
+       the viewport minus 40px puts exactly 20px on every edge. 100dvh
+       rather than 100vh so a phone's collapsing address bar does not
+       push the bottom edge off screen.
+       ------------------------------------------------------------------ */
+    .ex-modal {
+      width: min(560px, calc(100vw - 40px));
+      max-width: none;
+      max-height: calc(100vh - 40px);
+      max-height: calc(100dvh - 40px);
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+    .ex-modal::backdrop { background: rgba(0, 0, 0, 0.45); }
+    .ex-modal-img {
+      display: block;
       width: 100%;
-      max-width: var(--stage);
-      margin-inline: auto;
-      padding: 0 var(--gutter) 28px;
-      font-size: 0.875rem;
+      /* `height: auto` is load-bearing. The img carries honest
+         width/height attributes for its real file (1000x1000), and that
+         height attribute maps to a presentational `height: 1000px`,
+         which BEATS aspect-ratio -- aspect-ratio only applies when one
+         axis is auto. Without this line the stand-in rendered a
+         thousand pixels tall and the modal became a scroll tube. */
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: contain;          /* contain, not cover: the stand-in is
+                                       square art and cropping it to 3:2
+                                       beheads the drawing */
+      background: #f3f3f3;
+      border-bottom: 1px solid var(--line);
+    }
+    .ex-modal-body { padding: 24px; }
+    /* The right padding is NEW. One of the two modals has no image, so
+       its heading sits where the close button floats; without this they
+       collide. Harmless on the modal that does have an image, where the
+       heading starts below it. */
+    .ex-modal-body h3 { font-size: 1.25rem; padding-right: 40px; }
+    .ex-modal-body p { margin: 0 0 14px; }
+    .ex-modal-body p:last-child { margin-bottom: 0; }
+    .ex-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.92);
+      font-size: 1.1rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .ex-close:hover { background: #ffffff; }
+    /* Each trigger keeps its own modal copy next to it in the markup, so
+       editing a button and editing its modal are the same trip. The
+       script clones it in. Hidden by default -- `hidden` alone loses to
+       the surrounding display rules, hence the belt-and-braces. */
+    .ex-modal-src { display: none; }
+
+    /* --- the session detail ----------------------------------------------
+       The price, the four "what you get" items and the fine print.
+       They came from the booking section at the foot of the page, which
+       was removed 2026-12-09 (Shep's call).
+
+       Shared since 2026-12-11 with the tall card in "The Goods", which
+       carries the same four outcomes -- these rules are not scoped to
+       .ex-modal-body, which is why the card can reuse them as they
+       stand. .ex-price is the modal's alone again: the card dropped
+       the price later the same day.
+       ------------------------------------------------------------------ */
+    .ex-price { margin: 0 0 16px; font-size: 1.1rem; color: var(--muted); }
+    .ex-gets { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; }
+    .ex-gets strong { display: block; font-weight: 500; }
+    .ex-gets span { color: var(--muted); font-size: 0.95rem; }
+    .ex-fineprint { margin: 12px 0 0; font-size: 0.9rem; color: var(--muted); }
+    /* The modal's booking button. It lived with the booking card at the
+       foot of the page until that section came out 2026-12-09; this
+       modal is its only user now. */
+    .btn--block { display: flex; width: 100%; height: 56px; }
+
+    /* .btn is written for <a>; these two triggers are <button>, which
+       does not inherit a cursor. Everything else it needs -- the face,
+       the border, the fill -- .btn and the --font-display rule above
+       already set. */
+    button.btn { cursor: pointer; }
+
+    /* --- the client logo marquee ----------------------------------------
+       The seven brands Shep has worked on, pulled from each store's own
+       header (assets/logos/, 2026-11-25).
+
+       They are rendered MONOCHROME, and that is not a style
+       preference: the source artwork is irreconcilable. Mean luminance
+       of the opaque pixels, measured rather than guessed --
+
+         Correct Toes        254   light artwork, for a dark header
+         Tender Loving E.    249   light artwork, for a dark header
+         LoudPuff            142   a dark badge with knockout text
+         Hulala Home          60   dark artwork, for a white header
+         Ativafit             41   dark artwork, for a white header
+         The Hemp Collect     25   dark artwork, for a white header
+         FIRMABS              23   dark artwork, for a white header
+
+       -- so on any single background colour about a third of them
+       vanish. The two light ones are inverted; everything else is only
+       desaturated. Do NOT reach for brightness(0) to flatten the lot:
+       it turns LoudPuff into a solid black blob, because its text is
+       knocked out of the badge rather than drawn on it.
+
+       FIRMABS shipped as a JPEG on a flat white field; the PNG here was
+       made by knocking out every pixel above 238 on all three channels.
+
+       If a brand ever supplies a proper dark-on-transparent mark, drop
+       it in and leave the classes off.
+
+       The track is repeated THREE times and each copy translates by
+       -100% of its own width. Two copies is the usual recipe and it
+       tears on a wide monitor: the loop is only seamless while the
+       repeated run is wider than the viewport, and seven logos come to
+       roughly 1400px.
+       ------------------------------------------------------------------ */
+    /* The band is a section of its own again, and the LAST thing on the
+       page (Shep's call, 2026-12-11) -- it stood inside .says from
+       2026-12-09 on a scoped 48/36, which is in git.
+
+       96 above, not the 120 it carried when it separated the hero from
+       the timeline: it closes the page now rather than dividing two
+       sections. The 100 below is what .analytics used to carry -- it is
+       the air that reaches the footer, and it moved down here with the
+       band. */
+    .logos { padding-block: 96px 100px; }
+    .logos-label {
+      margin: 0 0 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--muted);
     }
-    .legal a { color: inherit; }
+    .marquee {
+      display: flex;
+      overflow: hidden;
+      /* fade the ends so logos enter and leave rather than being cut */
+      mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      flex: none;
+      align-items: center;
+      gap: 64px;
+      padding-right: 64px;
+      margin: 0;
+      list-style: none;
+      animation: marquee-scroll 42s linear infinite;
+    }
+    @keyframes marquee-scroll { to { transform: translateX(-100%); } }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+    .marquee img {
+      display: block;
+      height: 34px;
+      width: auto;
+      filter: grayscale(1);
+      opacity: 0.5;
+    }
+    /* Light artwork, drawn for a dark header: inverted so it reads on
+       white. Only these two -- see the table above. */
+    .marquee img.is-light { filter: grayscale(1) invert(1); }
+    /* LoudPuff's mark is nearly square where the rest are wide, so a
+       shared height leaves it looking half the size of its neighbours.
+       Matched by eye, not by maths. */
+    .marquee img.is-square { height: 50px; }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+      .marquee { overflow-x: auto; }
+      .marquee-track + .marquee-track { display: none; }
+    }
 
+    /* --- the PACE row ---------------------------------------------------
+       Shep's call, 2026-12-09: the four aspects were four cards in a
+       2x2; they are now a single linear run, the same shape as the
+       "Pick a product" timeline that used to sit directly above. The
+       two sections were read one after the other and were saying the
+       same thing in two different voices. (That timeline came out
+       2026-12-09, so this run is now the only one on the page; it
+       keeps the shape, which is the better of the two.)
+
+       It borrows that timeline's geometry rather than its classes,
+       because the node here is not a dot: it is the letter tile, which
+       is the whole point of a section about an acronym. So the tile IS
+       the node, and the connector runs between tiles. The .steps rules
+       it was copied from are gone from this file -- /cro-strategy/
+       still has them.
+
+       Two deliberate differences from that timeline:
+
+       - The tile is 40px, not the 56px it was in the cards and not the
+         18px of a dot. 56 across four columns left no room for the
+         copy; 18 would have thrown the letters away.
+       - EVERY tile stays amber. The timeline darkened its last dot,
+         because that run ended somewhere -- "you leave with". P, A, C
+         and E are four aspects of one journey, not four stops with a
+         destination, so there is nothing for a dark final node to mean
+         here.
+
+       The glyph is still the accent used the only way it may be used:
+       a fill with dark text on it.
+       ------------------------------------------------------------------ */
+    .pace { padding-block: 0 96px; }
+    .pace h2 {
+      margin: 0 0 34px;
+      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .pace-grid {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0 24px;
+    }
+    .pace-node { position: relative; height: 40px; margin: 0 0 18px; }
+    .glyph {
+      position: absolute;
+      left: 0; top: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px; height: 40px;
+      box-sizing: border-box;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--fg);
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    /* right: -24px == the grid gap, so this lands on the next tile.
+       top: 19px == half of 40 less half the rule's 2px. */
+    .pace-node::after {
+      content: "";
+      position: absolute;
+      left: 40px; right: -24px; top: 19px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .pace-item:last-child .pace-node::after { display: none; }
+    .pace-item h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .pace-item p { margin: 0; font-size: 0.95rem; line-height: 1.6; color: var(--muted); }
+    .pace-item em { font-style: italic; }
+
+    /* --- the data analytics cards ---------------------------------------
+       Shep's layout, 2026-11-25: one tall card on the left for his own
+       app, two stacked on the right for the tools. The two columns are
+       the SAME HEIGHT by construction -- the right column is a grid of
+       two equal rows, and align-items defaults to stretch -- so the
+       left card gains whatever height the two on the right come to,
+       and that extra room is where Snapshot gets explained at length.
+       That is the point of the arrangement, so if the left card's copy
+       ever shrinks back to a paragraph, use a plain three-up instead.
+
+       The three logos do not match: Snapshot is a wide wordmark, GA4
+       and Clarity are square app icons. They are sized to equal
+       optical weight rather than equal height -- the icons at 34px,
+       the wordmark at 26px, which is roughly where a 3.4:1 lockup
+       stops shouting next to a square.
+       ------------------------------------------------------------------ */
+    /* The bridge between the two halves. Wider measure than the body
+       and no heading of its own: it is a hinge, not a section. The
+       top margin is negative against .pace's bottom padding so it
+       reads as attached to what it follows. */
+    /* Inside a .wrap, NOT carrying .wrap itself: a max-width on the
+       wrapper would beat .wrap's own and drop the paragraph out of the
+       content column, which is exactly what happened the first time. */
+    .segue {
+      max-width: 62ch;
+      margin: -52px 0 44px;
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--muted);
+    }
+    /* 100, not the 96 the sections above carry: this is the last
+       section on the page since 2026-12-09, and 100 is the air the
+       removed booking section gave the footer. */
+    /* No bottom padding since 2026-12-11: .analytics stopped being the
+       last section when the marquee moved under it, and the 100 that
+       used to reach the footer went with the band. */
+    .analytics { padding-block: 0; }
+    .analytics h2 {
+      margin: 0 0 34px;
+      font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+    }
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .analytics-right {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 24px;
+      min-width: 0;
+    }
+    .tool-card {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: var(--card-radius);
+      box-shadow: var(--card-shadow);
+      padding: 28px;
+    }
+    .tool-logo { display: flex; align-items: center; height: 34px; margin: 0 0 18px; }
+    .tool-logo img { display: block; width: auto; height: 34px; }
+    .tool-logo img.is-wordmark { height: 26px; }
+    .tool-card h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+    .tool-card p { margin: 0 0 12px; color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+    .tool-card p:last-child { margin-bottom: 0; }
+    /* The button at the foot of the Snapshot card. The paragraph above
+       it keeps its 12px, so this only adds a little. */
+    .tool-card .btn { margin-top: 10px; }
+
+    /* The Loom walkthrough that used to close .analytics was removed
+       2026-12-11 (Shep's call: "no use here"). It and its .video rules
+       are in git; the recording itself is untouched and still embedded
+       on /cro-strategy/, which keeps this section as it was. With it
+       goes the page's only remaining third-party frame -- the Substack
+       embed, the other one, went the same day. */
+
+    /* --- the button ----------------------------------------------------
+       The homepage allows itself exactly one pill, in the header, and
+       ends on plain text links instead. This page is a different job: it
+       is asking for a booking, so the ask gets a button.
+
+       2026-11-25, second pass: the hero now carries TWO buttons, a
+       filled primary and an outlined secondary, as rounded rectangles
+       rather than the header's pill. That is the design Shep is
+       working from. It does mean the page holds two button shapes --
+       the header pill and these -- which is the one place the new
+       hero and the old chrome disagree. Settle it by moving the header
+       to the same radius, not by re-pilling these.
+
+       The primary is the accent as a FILL with dark text on it, which
+       is the only way --accent is allowed to be used: it cannot carry
+       text itself on white. See the token.
+       ------------------------------------------------------------------ */
+
+
+    /* Stacked: the drawing under the intro. It keeps its source order,
+       so nothing has to be reordered for a phone, and .hero-art's own
+       max-width keeps it from being run up to the width of a tablet. */
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+      .hero .sub { max-width: 60ch; }   /* no art beside it any more, so
+                                           it gets the homepage's measure
+                                           back */
+      /* Stacked, the two columns are no longer beside each other, so
+         the equal-height trick has nothing to equalise -- the rows
+         just size to their own copy. */
+      .explore-grid { grid-template-columns: minmax(0, 1fr); }
+      .explore-stack { grid-template-rows: auto auto; }
+      .analytics-grid { grid-template-columns: minmax(0, 1fr); }
+      .analytics-right { grid-template-rows: auto auto; }
+    }
     @media (max-width: 600px) {
-      main { padding-block: 24px; }
-      /* Full-width button: a single pill floating at phone width looks
-         like it came loose from something. */
-      .ask .btn { width: 100%; }
+      /* "Install - Shopify App Store" is a long label in a narrow card,
+         and .btn never wraps. Full width rather than overflowing. */
+      .tool-card .btn { display: flex; width: 100%; padding-inline: 12px; font-size: 1rem; }
+      .hero { padding-top: 44px; }
+      /* Under ~600 the photo and the copy beside it leave the paragraph
+         about twenty characters wide, so the row becomes a stack. */
+      .bio-card { flex-direction: column; align-items: flex-start; gap: 18px; }
+      /* Tender Loving Empire's wordmark is nearly 11:1, so at 34px it
+         is 370px wide and fills a phone on its own. Smaller here, with
+         a tighter gap, so more than one brand is on screen at a time. */
+      .marquee img { height: 24px; }
+      .marquee img.is-square { height: 36px; }
+      .marquee-track { gap: 40px; padding-right: 40px; }
+      /* Stacked like the timeline this run was built on: the line
+         between tiles stops being the node's ::after -- a 40px tile
+         cannot reach a neighbour that is however tall this item's copy
+         is -- and becomes a rail drawn on the item, which does reach. */
+      .pace-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
+      .pace-item { position: relative; padding: 0 0 30px 56px; }
+      .pace-node { position: absolute; left: 0; top: 0; width: 40px; margin: 0; }
+      .pace-node::after { display: none; }
+      .pace-item::before {
+        content: "";
+        position: absolute;
+        left: 19px; top: 48px; bottom: -3px;
+        width: 2px;
+        background: var(--accent);
+      }
+      .pace-item:last-child::before { display: none; }
+      .pace-item:last-child { padding-bottom: 0; }
+      .svc-grid { grid-template-columns: minmax(0, 1fr); }
+      /* Shep's spec: the modal fills the phone but for a 20px margin on
+         every edge. See the .ex-modal note above for why this is sized
+         off the viewport rather than set to 100%. */
+      .ex-modal {
+        width: calc(100vw - 40px);
+        height: calc(100vh - 40px);
+        height: calc(100dvh - 40px);
+      }
+      /* No .letter override on purpose -- more air here on a phone would
+         undo the join and split the page into two blocks. */
     }
     @media (max-width: 420px) {
-      .site-header .bar { gap: 12px; }
-      .brand img { width: 170px; }
-      .site-nav a.cta--ghost { height: 40px; padding: 0 14px; font-size: 0.9rem; }
+      /* site.css already narrows the bar and the pill here. This page
+         still overrides the mark, but for the opposite reason it used to:
+         it wears the site's own two-line wordmark, which wants 170px on
+         a phone rather than site.css's 180px. */
+      .brand img { width: 170px; }   /* the RHOE mark's phone size, as index.html sets it */
+      .site-nav a.cta { height: 40px; }
     }
   </style>
 </head>
@@ -183,34 +991,432 @@
   <div class="wrap">
     <div class="bar">
       <a class="brand" href="/" aria-label="The Real Heroes of Ecommerce home">
-        <img src="logo.png" alt="The Real Heroes of Ecommerce" width="1000" height="225">
+        <img src="/logo.png" alt="The Real Heroes of Ecommerce" width="1000" height="225">
       </a>
       <nav class="site-nav">
-        <a class="cta cta--ghost" href="https://www.linkedin.com/in/jasonsdshepherd/">Contact me</a>
+        <a class="cta" href="https://cal.com/jason-shepherd-fblx2v/snapshot-cro">Book 1:1 CRO Session</a>
       </nav>
     </div>
   </div>
 </header>
 
 <main>
-  <div class="stage wrap">
-    <!-- Shep's art. The alt text carries the joke, because the joke IS
-         the page -- a reader who cannot see the image should get the
-         same thing a reader who can gets, not "comic". -->
-    <img class="comic" src="comic-optimize-it-later.png" width="1200" height="900"
-         alt="Three pixel-art figures. The boss says: &quot;Ok team, let's just get this page up now, we can otpimize it later.&quot; An employee asks: &quot;uh…. when's later, boss?&quot; The boss answers: &quot;After we blew through our ad budget.&quot;">
 
-    <!-- Shep's copy, 2026-12-06, verbatim. "The RHOE newsletter" is his
-         abbreviation and stays. -->
-    <p class="pitch">Sign up for The RHOE newsletter and get comics, tips for CRO, insights on customer psychology, and a lot of rambling.</p>
+  <section class="hero wrap">
+    <div class="hero-grid">
 
-    <div class="btn-row ask">
-      <a class="btn btn--primary" href="https://heroesofecommerce.substack.com">Go to newsletter</a>
+      <div class="hero-main">
+        <!-- Shep's copy, rewritten by him 2026-12-11, verbatim bar the
+             punctuation: his "..." is set as an ellipsis and his
+             apostrophes are curled, to match the rest of the page.
+
+             It replaced the 2026-12-09 copy wholesale, which takes the
+             "still lettering" line with it -- that was flagged here as
+             possibly a slip and is now moot. Note the app count is TWO
+             public Shopify apps in this version; the old copy said
+             three. His number, his call. -->
+        <h1>Welcome Heroes!</h1>
+        <p class="sub">Talk about scope-creep&hellip; this project is out of hand. It started out as a newsletter and then a podcast, then I started coding, which is strangely easier than talking at a screen. Now I&rsquo;ve got 2 public Shopify apps and help out brands with conversion rate optimization. And I guess I want to distill some of that here into a sort of playground of ecommerce resources. Ok, let&rsquo;s go!</p>
+
+        <!-- The hero's two buttons ("Skip to the apps", "Contact Shep")
+             were removed 2026-12-09 at Shep's request, a few hours after
+             being wired up. The .btn-row goes with them rather than
+             being left empty: an empty flex row still contributes its
+             gap and margin. Both are in git if they come back. -->
+      </div>
+
+      <!-- Shep's art, added 2026-12-11, and the only thing in this
+           column. Flat on the background on purpose -- see the CSS. The
+           lettering is part of the drawing, so the alt carries it. -->
+      <img class="hero-art" src="/get-psyched.png" width="1000" height="1000"
+           alt="Pixel-art superhero in a cape, over hand-lettered text: Get psyched">
+
     </div>
-  </div>
+  </section>
+
+  <!-- The bio card. It sat in the hero as a sidebar from 2026-11-25
+       until 2026-12-11, when Shep moved it down here to make room for
+       the drawing: second section, photo on the left, copy beside it.
+
+       Shep's copy, rewritten by him 2026-11-25. Verbatim: the earlier
+       garbled last sentence is gone, resolved by his own rewrite rather
+       than by a guess here. It does not mention the newsletter, and is
+       left unlinked on purpose; ask before adding a link back. -->
+  <section class="bio wrap">
+    <aside class="bio-card">
+      <img class="avatar" src="/shep.jpg" width="200" height="200"
+           alt="Shep">
+      <div class="bio-body">
+        <!-- Shep's words, 2026-12-11. It replaced "<- Shep": the arrow
+             pointed at the photo beside it, which only worked while the
+             two were side by side. -->
+        <p class="bio-name">It&rsquo;s me, Shep</p>
+        <p>Stumbling through ecommerce since 2014. Not sure why I stick with an industry that changes every thirty seconds, but probably because, just like you, I enjoy the pain. Cheers fellow operator!</p>
+      </div>
+    </aside>
+  </section>
+
+  <!-- Added 2026-12-09 (Shep's call): one card left, two right, split
+       60/40. All three cards are real as of the same day. The left one
+       carries the Substack embed, so it subscribes people here rather
+       than sending them off; the two on the right carry Shep's copy and
+       link out to each app's Shopify App Store listing.
+
+       The "Find out more" modals this section shipped with are gone --
+       Shep's call: the cards link straight out instead. That took the
+       <dialog>, its script and all the .ex-modal rules with it. If a
+       card ever needs a modal again, it is in git, not commented out
+       here. -->
+  <section class="explore wrap">
+    <h2>The Goods</h2>
+    <p class="lede">Here are the big things we got going on...</p>
+
+    <div class="explore-grid">
+
+      <div class="explore-stack">
+        <article class="ex-card">
+          <!-- Reuses the Snapshot mark already in the repo for
+               /cro-strategy/'s header, rather than adding a second copy
+               of the same artwork. The alt is the product's full name,
+               "Snapshot CRO", not the word the mark draws. -->
+          <h3><img src="/assets/logos/tools/snapshot.png" alt="Snapshot CRO" width="920" height="270"></h3>
+          <!-- Shep's copy, 2026-12-09. One fix: "So we build this" ->
+               "So we built this", a tense slip in an otherwise
+               past-tense sentence. Straight apostrophes and hyphens
+               throughout, matching the newsletter card he wrote rather
+               than the curly punctuation in the hero. -->
+          <p>I needed to track behavioral engagement at a granular level, and there were no other CRO tools out there that could do it page by page. So we built this.</p>
+          <a class="ex-link" href="https://apps.shopify.com/snapshot-cro">Go to Shopify App Store <span class="ex-link-arrow" aria-hidden="true">&rarr;</span></a>
+        </article>
+
+        <article class="ex-card">
+          <h3><img src="/assets/logos/tools/idiosync.png" alt="Idiosync" width="920" height="270"></h3>
+          <!-- Shep's copy, 2026-12-09. The doubled "!!" and the spelling
+               of "Arghh" are his -- left alone. Only a closing full stop
+               was added, which the pasted copy ran out without. -->
+          <p>Have you ever thought, "Arghh, I could do this better myself!!" That's what was going through our heads when we built a full email marketing platform.</p>
+          <a class="ex-link" href="https://apps.shopify.com/idiosync">Go to Shopify App Store <span class="ex-link-arrow" aria-hidden="true">&rarr;</span></a>
+        </article>
+      </div>
+
+      <!-- The tall card. Shep's call, 2026-12-11: it carries the CRO
+           session -- the four outcomes the "CRO Session" modal in the
+           section below opens with, so the offer is on the page rather
+           than one click behind a button. The modal is still wired to
+           its button and still carries the price and the picture this
+           card dropped; the four outcomes are the part said TWICE. If
+           one copy is edited, edit both.
+
+           It replaced the newsletter card and its Substack embed,
+           which are in git -- that was the page's only subscribe box
+           and the site's only third-party load.
+
+           Shep's call, 2026-12-11 (second pass): the card is its
+           headline, what the hour buys, the cal.com button and the
+           fine print, and nothing else. The booth picture and the
+           "$150 / 1 hour" line came out -- the modal still carries the
+           price, so it is stated once on the page again, one click
+           behind the "CRO Session" button below. Both are in git. -->
+      <article class="ex-card">
+        <h3 class="ex-card-head">CRO Sessions</h3>
+        <ul class="ex-gets">
+          <li><strong>A PACE profile of your product&rsquo;s buyer</strong><span>What they expect, how they shop, what makes them buy or leave, and what triggers the sale.</span></li>
+          <li><strong>A read on where shoppers stall</strong><span>From real on-page behavior on that product, not from a hunch or a competitor&rsquo;s site.</span></li>
+          <li><strong>2&ndash;3 hypotheses</strong><span>Each one a reason shoppers aren&rsquo;t converting, tied to something we saw.</span></li>
+          <li><strong>2&ndash;3 tests to run after the call</strong><span>Your roadmap. Run them, keep the winners, then carry what you learn to your other pages.</span></li>
+        </ul>
+
+        <a class="btn btn--primary btn--block" href="https://cal.com/jason-shepherd-fblx2v/snapshot-cro">Book 1:1 CRO Session</a>
+        <p class="ex-fineprint">Pick a time on the next screen. Bring one product.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="says wrap">
+    <!-- Retitled twice: "What clients say..." -> "CRO Services"
+         2026-12-09, and to Shep's line here 2026-12-11, both his call.
+         The quotes that closed the section went 2026-12-09 and the
+         marquee that replaced them moved to the foot of the page
+         2026-12-11, so what is left is the intro, the services grid
+         and the two buttons. NOTE /cro-strategy/ gets none of this --
+         the two pages have genuinely diverged here. -->
+    <h2>The Customers Are The Real Heroes</h2>
+    <!-- Shep's copy, 2026-12-09, verbatim but for the casing of the
+         list items below. -->
+    <p class="lede">I approach conversion rate optimization using the PACE framework, something I developed from working in qualitative research. It is specifically geared towards ecommerce and digital marketing. And it gets great results. You can read more about it below, or I would be happy to walk you through it.</p>
+
+    <!-- "Experimentation &amp; AB testing" came in as "AB Testing".
+         Lowercased to match the other three, per CLAUDE.md's rule about
+         normalising pasted copy to the page's pattern. The "AB" itself
+         is left as Shep wrote it, not changed to "A/B". -->
+    <ul class="svc-grid">
+      <li>On-page analysis</li>
+      <li>Traffic &amp; channel audit</li>
+      <li>Experimentation &amp; AB testing</li>
+      <li>Conversion funnel audit</li>
+    </ul>
+
+    <!-- Shep's call, 2026-12-09. Both open the same dialog the app cards
+         used to; see the .ex-modal note in the style block. They are
+         <button>, not <a>: they open something on this page rather than
+         going anywhere, and a link with no destination is not a link. -->
+    <div class="btn-row">
+      <button class="btn btn--primary" type="button" data-modal="svc-contact">Contact me</button>
+      <button class="btn btn--ghost" type="button" data-modal="svc-session">CRO Session</button>
+    </div>
+
+    <!-- The "Contact me" modal. Shep's copy, 2026-12-09. Two things:
+         "Linkedin" is set as "LinkedIn", the company's own
+         capitalisation, per CLAUDE.md on proper nouns; and the address
+         is a mailto as well as being readable, which is what "email me
+         at" means in a browser.
+
+         NOTE this puts shep@therealheroesofecommerce.com on a public
+         page for the first time. CLAUDE.md records "contact is the
+         LinkedIn profile, not an email address" as the site's stance --
+         Shep asked for the address here, so the stance has moved. -->
+    <div class="ex-modal-src" id="svc-contact" hidden>
+      <div class="ex-modal-body">
+        <h3>Contact me</h3>
+        <p>If you would like to talk about a project, just email me at <a href="mailto:shep@therealheroesofecommerce.com">shep@therealheroesofecommerce.com</a> or connect with me on <a href="https://www.linkedin.com/in/jasonsdshepherd/">LinkedIn</a>.</p>
+      </div>
+    </div>
+
+    <!-- The "CRO Session" modal. The art is /hero-booth.png, the same
+         stand-in the app cards used, until there is a real one.
+
+         The copy was the booking section at the foot of this page,
+         said once. That section came out 2026-12-09, and on 2026-12-11
+         the four outcomes also went into the tall "The Goods" card
+         above, which is where most people will read them -- so that
+         list is said twice and an edit to one belongs in both. The
+         PRICE is only here: the card dropped it the same day. Three
+         cal.com links on the page: here, that card, and the header
+         pill. Change one, change all three. -->
+    <div class="ex-modal-src" id="svc-session" hidden>
+      <img class="ex-modal-img" src="/hero-booth.png" width="1000" height="1000" alt="">
+      <div class="ex-modal-body">
+        <h3>Book a Snapshot CRO Session</h3>
+        <p class="ex-price">$150 / 1 hour</p>
+
+        <ul class="ex-gets">
+          <li><strong>A PACE profile of your product&rsquo;s buyer</strong><span>What they expect, how they shop, what makes them buy or leave, and what triggers the sale.</span></li>
+          <li><strong>A read on where shoppers stall</strong><span>From real on-page behavior on that product, not from a hunch or a competitor&rsquo;s site.</span></li>
+          <li><strong>2&ndash;3 hypotheses</strong><span>Each one a reason shoppers aren&rsquo;t converting, tied to something we saw.</span></li>
+          <li><strong>2&ndash;3 tests to run after the call</strong><span>Your roadmap. Run them, keep the winners, then carry what you learn to your other pages.</span></li>
+        </ul>
+
+        <a class="btn btn--primary btn--block" href="https://cal.com/jason-shepherd-fblx2v/snapshot-cro">Book 1:1 CRO Session</a>
+        <p class="ex-fineprint">Pick a time on the next screen. Bring one product.</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Section 3. The design had these four across inside a flat grey
+       panel; Shep's call 2026-11-25 is a 2x2 in the bio card's styling
+       instead -- white, same border, same radius, same shadow. Four
+       across made each question a column barely wider than its own
+       heading, and the four are read as a set, not a sequence. -->
+  <section class="pace wrap">
+    <p class="eyebrow">Part 1, up close</p>
+    <h2>PACE Framework: Four Aspects of the Customer Journey</h2>
+
+    <!-- An <ol>, like the timeline above, and for the same reason: the
+         order is not ours to shuffle. P, A, C, E spells the thing.
+
+         The copy is Shep's and is unchanged from the card version --
+         including "catches their eye." and "nudge more events."
+         ending in full stops where they read as questions, which are
+         his. The letters stay aria-hidden: the heading beside each one
+         already says the word it stands for. -->
+    <ol class="pace-grid">
+      <li class="pace-item">
+        <div class="pace-node"><span class="glyph" aria-hidden="true">P</span></div>
+        <h3>Prognosis</h3>
+        <p>What is the <strong><em>prognosis</em></strong> a customer imagines? Will they solve a problem or pain-point? Are they attracted by the promise a product offers? What do they see happening after they buy it?</p>
+      </li>
+      <li class="pace-item">
+        <div class="pace-node"><span class="glyph" aria-hidden="true">A</span></div>
+        <h3>Activities</h3>
+        <p>What actions do they take once they have decided to purchase an item? Are they researching benefits, comparing price, looking for reviews, or just slowly browsing until something catches their eye.</p>
+      </li>
+      <li class="pace-item">
+        <div class="pace-node"><span class="glyph" aria-hidden="true">C</span></div>
+        <h3>Criteria</h3>
+        <p>What are the criteria which qualifies or disqualifies your product in their minds? Are they finding that info on your site or off of your site. Is it clear and getting the point across?</p>
+      </li>
+      <li class="pace-item">
+        <div class="pace-node"><span class="glyph" aria-hidden="true">E</span></div>
+        <h3>Event</h3>
+        <p>Is there an event that drives conversions, whether it is a landing page, email, or a sale? Does the triggering event get interrupted anywhere in the conversion funnel? What opportunities are there to nudge more events.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Shep's segue, 2026-11-25, verbatim. It carries the reader from
+       the PACE questions into the analytics half of the call, so it
+       sits between the two sections rather than inside either. -->
+  <div class="wrap"><p class="segue">The PACE framework gives us the perspective and psychology of the customer before we dive into the data and view their on-page behavior.</p></div>
+
+  <!-- Section: the analytics half. Card copy below is MINE, not
+       Shep's -- drafted from the Snapshot landing page's own wording
+       so it does not claim anything the app does not do. Replace it
+       freely.
+
+       The GA4 mark is Google's and the Clarity mark is Microsoft's,
+       used here to name the tools. Snapshot's is the black wordmark
+       copied from snapshot/assets/img/logo-black.png. -->
+  <section class="analytics wrap">
+    <p class="eyebrow">Part 2, up close</p>
+    <h2>Data Analytics</h2>
+
+    <div class="analytics-grid">
+
+      <div class="tool-card">
+        <div class="tool-logo">
+          <img class="is-wordmark" src="/assets/logos/tools/snapshot.png" alt="Snapshot CRO" width="920" height="270">
+        </div>
+        <h3>The one I built</h3>
+        <p>There is nothing worse than too much data. Most analytics drown a store in numbers that never point anywhere, so Snapshot captures the behavioural data that actually bears on conversion and leaves the rest alone.</p>
+        <p>A site snapshot shows the conversion rate and revenue coming from each page&rsquo;s visitors, so we can tell which page is worth the hour before we spend it. A page snapshot then shows where those visitors came from and what they do once they land.</p>
+        <p>On the call this is usually what settles the argument: it turns &ldquo;this page feels wrong&rdquo; into a specific thing that happens to real shoppers, at a specific point on the page.</p>
+        <!-- A full button since 2026-11-25 (Shep's call); it was an
+             underlined text link reading "See how Snapshot works".
+             Deliberately the plain dark .btn, NOT .btn--primary: the
+             amber on this page means "book the session", and there are
+             three of those already. Installing the app is the other
+             thing a reader might do, so it gets a button but not that
+             button. -->
+        <a class="btn" href="https://apps.shopify.com/snapshot-cro">Install - Shopify App Store</a>
+      </div>
+
+      <div class="analytics-right">
+        <div class="tool-card">
+          <div class="tool-logo">
+            <img src="/assets/logos/tools/ga4.svg" alt="Google Analytics 4" width="192" height="192">
+          </div>
+          <h3>Google Analytics 4</h3>
+          <p>The baseline your store already has, read properly: where the traffic came from, what it did across the session, and which routes actually end in an order.</p>
+        </div>
+
+        <div class="tool-card">
+          <div class="tool-logo">
+            <img src="/assets/logos/tools/clarity.png" alt="Microsoft Clarity" width="256" height="256">
+          </div>
+          <h3>Microsoft Clarity</h3>
+          <p>Heatmaps and session recordings. Watching a real shopper hesitate, scroll past the thing they needed, and leave tells you what no funnel chart will.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- The client strip. It has moved twice: from under the hero into
+       the CRO section 2026-12-09, and down here 2026-12-11 (Shep's
+       call) to close the page. It is .wrap again -- it spent those two
+       days inside a .wrap section, where nesting two would have
+       halved its width.
+
+       Copies two and three are aria-hidden and carry empty alt, so a
+       screen reader hears the seven names once rather than 21 times. -->
+  <section class="logos wrap">
+    <p class="logos-label">Brands I&rsquo;ve worked with</p>
+    <div class="marquee">
+      <ul class="marquee-track">
+        <li><img class="logo" src="/assets/logos/ativafit.png" alt="Ativafit"></li>
+        <li><img class="logo is-light" src="/assets/logos/tender-loving-empire.png" alt="Tender Loving Empire"></li>
+        <li><img class="logo is-light" src="/assets/logos/correct-toes.png" alt="Correct Toes"></li>
+        <li><img class="logo" src="/assets/logos/firmabs.png" alt="FIRMABS"></li>
+        <li><img class="logo" src="/assets/logos/hulalahome.png" alt="Hulala Home"></li>
+        <li><img class="logo is-square" src="/assets/logos/loudpuff.png" alt="LoudPuff"></li>
+        <li><img class="logo" src="/assets/logos/hempcollect.png" alt="The Hemp Collect"></li>
+      </ul>
+      <ul class="marquee-track" aria-hidden="true">
+        <li><img class="logo" src="/assets/logos/ativafit.png" alt=""></li>
+        <li><img class="logo is-light" src="/assets/logos/tender-loving-empire.png" alt=""></li>
+        <li><img class="logo is-light" src="/assets/logos/correct-toes.png" alt=""></li>
+        <li><img class="logo" src="/assets/logos/firmabs.png" alt=""></li>
+        <li><img class="logo" src="/assets/logos/hulalahome.png" alt=""></li>
+        <li><img class="logo is-square" src="/assets/logos/loudpuff.png" alt=""></li>
+        <li><img class="logo" src="/assets/logos/hempcollect.png" alt=""></li>
+      </ul>
+      <ul class="marquee-track" aria-hidden="true">
+        <li><img class="logo" src="/assets/logos/ativafit.png" alt=""></li>
+        <li><img class="logo is-light" src="/assets/logos/tender-loving-empire.png" alt=""></li>
+        <li><img class="logo is-light" src="/assets/logos/correct-toes.png" alt=""></li>
+        <li><img class="logo" src="/assets/logos/firmabs.png" alt=""></li>
+        <li><img class="logo" src="/assets/logos/hulalahome.png" alt=""></li>
+        <li><img class="logo is-square" src="/assets/logos/loudpuff.png" alt=""></li>
+        <li><img class="logo" src="/assets/logos/hempcollect.png" alt=""></li>
+      </ul>
+    </div>
+  </section>
+
 </main>
 
-<p class="legal"><a href="/privacy.html">Privacy policy</a></p>
+<!-- The privacy link stays on every page: it is the address registered as
+     Snapshot's privacy policy. -->
+{% include site-footer.html %}
+
+<!-- One dialog, filled from whichever button was clicked, rather than
+     one per trigger. Keeps the page to a single focus trap and a single
+     close button. -->
+<dialog class="ex-modal" id="ex-modal" aria-label="More detail">
+  <button class="ex-close" type="button" data-close aria-label="Close">&times;</button>
+  <div id="ex-modal-slot"></div>
+</dialog>
+
+<script>
+  (function () {
+    var dlg  = document.getElementById('ex-modal');
+    var slot = document.getElementById('ex-modal-slot');
+    if (!dlg || !slot || typeof dlg.showModal !== 'function') return;
+
+    document.addEventListener('click', function (e) {
+      var open = e.target.closest('[data-modal]');
+      if (open) {
+        var src = document.getElementById(open.getAttribute('data-modal'));
+        if (!src) return;
+        /* Clone, so the trigger keeps its own copy and the dialog can be
+           refilled as often as you like. */
+        var copy = src.cloneNode(true);
+        copy.removeAttribute('id');
+        copy.removeAttribute('hidden');
+        copy.classList.remove('ex-modal-src');
+        slot.replaceChildren(copy);
+        dlg.showModal();
+        return;
+      }
+      if (e.target.closest('[data-close]')) { dlg.close(); return; }
+      /* Backdrop click. The dialog fills its own box, so a click on the
+         dialog element whose coordinates land outside that box is the
+         backdrop. */
+      if (e.target === dlg) {
+        var r = dlg.getBoundingClientRect();
+        var inside = e.clientX >= r.left && e.clientX <= r.right &&
+                     e.clientY >= r.top  && e.clientY <= r.bottom;
+        if (!inside) dlg.close();
+      }
+    });
+
+    /* Esc is the browser's. This only clears the slot afterwards so the
+       next open does not flash the previous one's content.
+
+       The `dlg.open` guard is load-bearing: `close` is dispatched
+       ASYNCHRONOUSLY, so closing one modal and opening another before
+       that queued task runs would have this wipe the slot the new open
+       had just filled -- an empty dialog over a dimmed page. Caught in
+       the preview doing exactly that. If it has been reopened by the
+       time we get here, leave the content alone. */
+    dlg.addEventListener('close', function () {
+      if (!dlg.open) slot.replaceChildren();
+    });
+  })();
+</script>
+
 
 </body>
 </html>
