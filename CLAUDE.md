@@ -130,8 +130,19 @@ being redone later — don't rebuild it from history without asking.
   over gradually. Live and unlisted like the rest. It has already moved
   on from the copy in four places:
   - **The hero.** The RHOE wordmark (`logo.png`) instead of Snapshot's,
-    the "Welcome to The RHOE" h1, Shep's scope-creep paragraph, and **no
-    buttons**. It had two, "Skip to the apps" and "Contact Shep"; they
+    the "Welcome Heroes!" h1, Shep's scope-creep paragraph, and **no
+    buttons**. The copy was rewritten by Shep 2026-12-11 (the earlier
+    "Welcome to The RHOE" / "still lettering" version is in git; note
+    this one says **two** public Shopify apps where that said three —
+    his number). The right-hand column is **`get-psyched.png`, flat on
+    the page**: Shep's call, 2026-12-11, it took the place of the bio
+    card, which moved down into a section of its own (next bullet). No
+    card, no border, no shadow, no white fill — the PNG is opaque white
+    already, so a frame would box nothing. Don't copy the homepage
+    comic's fill-and-hairline treatment onto it; that file is
+    transparent and this one isn't. The grid is centred, not
+    `start`-aligned.
+    It had two buttons, "Skip to the apps" and "Contact Shep"; they
     were hrefless, wired up on 2026-12-09, and removed a few hours later
     the same day at Shep's request. The `.btn-row` went with them rather
     than being left empty, and so did the `#apps` id and its
@@ -140,11 +151,19 @@ being redone later — don't rebuild it from history without asking.
     `logo.png`, this page does NOT carry `/cro-strategy/`'s 190px
     `.brand img` override — it takes site.css's 240px, and 170px on a
     phone. Don't copy that override back in.
-  - **The bio card's name line.** The two-line role list
-    (`.bio-titles`) is replaced by `.bio-name` — "← Shep", the arrow
-    `aria-hidden` and pinned to `--font` because U+2190 is outside the
-    font subset. The bio paragraph is Shep's newer "stumbling through
-    ecommerce since 2014" copy, not the CRO page's.
+  - **The bio card is the page's SECOND section** (Shep's call,
+    2026-12-11), between the hero and Big Projects, where it used to be
+    a sidebar in the hero. Same styling, different shape: a
+    full-measure row, photo on the left (104px) and the copy beside it
+    in `.bio-body`, capped at 70ch so one short paragraph doesn't run
+    the whole 1120. It stacks under 600px. `.bio-head` is gone with the
+    move. Its name line is `.bio-name` — **"It's me, Shep"** as of
+    2026-12-11, replacing the "← Shep" that pointed at the photo beside
+    it; the `.bio-arrow` span and its `--font` pinning went with it, so
+    nothing on this page needs the U+2190 fallback any more. (The
+    two-line role list `.bio-titles` it all replaced went 2026-12-09;
+    its dead CSS came out 2026-12-11.) The bio paragraph is Shep's
+    "stumbling through ecommerce since 2014" copy, not the CRO page's.
   - **A 60/40 `.explore` section** ("Big Projects", renamed from
     "L'entrée" 2026-12-09) under the hero (Shep's
     call, 2026-12-09): one tall card left, two stacked right, same shape
@@ -293,6 +312,11 @@ being redone later — don't rebuild it from history without asking.
 - `hero-booth-cro.png` — 1000x1000, the booth with a "Conversion rate
   optimization" sign and white panels. Was the homepage drawing
   2026-10-26 → 2026-12-06. Unused now but kept.
+- `get-psyched.png` — 1000x1000, pixel-art superhero under hand-lettered
+  "Get psyched". **`/welcome/`'s hero art**, added 2026-12-11. The one
+  art file here that is **opaque, not transparent** (24-bit, white
+  background) — which is why it sits flat on the page with no frame.
+  The lettering is in the drawing, so the alt text carries it.
 - `hero-booth.png` — the earlier booth, yellow panels and an "ANALYTICS /
   Help 5¢" sign. **In use** as the stand-in art in `/welcome/`'s "CRO
   Session" modal, until there is a real one. (It was the `.explore`

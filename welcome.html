@@ -154,8 +154,9 @@ permalink: /welcome/
          adding weight; it cannot take one.
        - There is no italic either.
        - The file is a Latin-1 + punctuation subset, so anything outside
-         that falls back mid-word. The bio card's left arrow is exactly
-         such a character, which is why it is pinned to --font below.
+         that falls back mid-word. The explore cards' right arrow is
+         exactly such a character, which is why it is pinned to --font
+         further down.
        - `.eyebrow` is deliberately NOT in this list: it is uppercase at
          0.8rem with wide tracking, and a drawn face at that size and
          spacing reads as a mistake.
@@ -175,26 +176,21 @@ permalink: /welcome/
       font-family: var(--font-display);
       font-synthesis-weight: none;
     }
-    /* The arrow (U+2190) is outside the subset, so it would fall back
-       anyway. Pinned explicitly so that is a decision rather than an
-       accident, and so it matches the body face beside it. */
-    .bio-arrow { font-family: var(--font); }
-
     /* --- the bio card's name line --------------------------------------
-       Replaced the two-line role list, 2026-12-09. The arrow points left
-       at the photo it sits beside -- it is doing the work a caption
-       would, so it is aria-hidden: "left arrow Shep" read aloud is
-       noise, and the photo's own alt already says who this is. It stops
-       being an arrow at all once the card stacks, which is fine; it is
-       decoration, not information.
+       Replaced the two-line role list, 2026-12-09. It was "<- Shep",
+       an arrow pointing at the photo beside it; the arrow came out
+       2026-12-11 when the card moved into its own section and Shep
+       rewrote the line as "It's me, Shep", which says the same thing in
+       words and survives the card stacking on a phone. The U+2190
+       pinning that went with it is gone too -- nothing on this page
+       needs it any more.
        ------------------------------------------------------------------ */
     .bio-name {
-      margin: 0;
+      margin: 0 0 10px;
       font-size: 1.15rem;
       font-weight: 700;
       letter-spacing: -0.01em;
     }
-    .bio-arrow { margin-right: 2px; }
 
     /* --- the explore section -------------------------------------------
        Same shape as the Data Analytics block below -- one tall card
@@ -302,22 +298,40 @@ permalink: /welcome/
 
     /* --- hero: two columns ---------------------------------------------
        Asymmetric on purpose. The left column is the page's argument and
-       gets the room; the card is a sidebar, so it is sized by what a
-       portrait and a short block of copy need (~360px) rather than by
-       splitting the page down the middle. `start` alignment, not
-       `center` -- the card's top edge lines up with the top of the
-       headline, which is the only alignment a reader actually notices.
+       gets the room; the right is one drawing.
 
-       The breakpoint is 880px rather than the usual 768: the card stops
-       being a card somewhere around 300px wide, and below that the
-       portrait is doing nothing a stacked layout wouldn't do better.
+       Shep's call, 2026-12-11: the bio card that used to sit here moved
+       down into a section of its own and the "Get psyched" pixel hero
+       took its place. It is deliberately NOT in a card -- flat on the
+       page background, no border, no shadow, no white fill. The PNG is
+       opaque white already, which is the page's own background, so a
+       frame would be drawing a box around nothing. (The homepage comic
+       does carry a fill and a hairline, but that file is transparent
+       and has a radius to bite on; this one is not that case.)
+
+       `center`, not `start`: the art is a tall square beside four lines
+       of copy, and hanging it from the headline's top edge leaves the
+       figure sitting in the page's lower half on its own.
+
+       The breakpoint is 880px rather than the usual 768: below that the
+       art is under 300px wide beside the copy and the lettering starts
+       to close up.
        ------------------------------------------------------------------ */
     .hero { padding-block: 64px 0; }
     .hero-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 380px);
       gap: 48px;
-      align-items: start;
+      align-items: center;
+    }
+    /* Sized by its column, capped so the stacked layout does not blow a
+       1000px drawing up to the width of a tablet. */
+    .hero-art {
+      display: block;
+      width: 100%;
+      max-width: 380px;
+      height: auto;
+      margin: 0 auto;
     }
 
     /* The headline is the promise and the time it takes, in one line:
@@ -374,62 +388,52 @@ permalink: /welcome/
        earns that by being a different kind of content from everything
        else here: a person, not an argument.
 
-       The portrait is a small avatar, NOT a full-bleed 4:5 header. That
-       is forced by the file: shep.jpg is 200x200, a LinkedIn-sized crop.
-       Filling a 360px-wide card header with it meant a 2.25x upscale and
-       a visibly soft face. At 88px it is still sharp on a 2x screen with
-       room to spare, and the source being square means a square frame
-       crops nothing.
+       Shep's call, 2026-12-11: it is the page's SECOND section now,
+       between the hero and Big Projects, rather than a sidebar in the
+       hero. That changes its shape rather than its styling -- it was a
+       narrow column with the photo on top of the copy, and it is now a
+       full-measure row with the photo on the left and the copy beside
+       it. The .bio-head wrapper went with the move: with the photo
+       outside it, the name line and the paragraph are just the card's
+       copy and need no box of their own.
 
-       Shep's call, 2026-11-25: square with rounded corners, titles
-       beside it rather than under it. The radius is deliberately
-       SMALLER than the card's own --card-radius -- a box inside a box
-       sharing one radius reads as a mistake, and the photo should sit
-       in the card, not echo it.
+       The portrait is still a small avatar, NOT a full-bleed header.
+       That is forced by the file: shep.jpg is 200x200, a LinkedIn-sized
+       crop, so anything over ~110px is an upscale and a visibly soft
+       face. 104px is the most it will take.
 
-       The titles are the only place the roles are named, so the copy
-       below still opens with "Hi, my name is Shep" rather than
-       repeating them.
+       Shep's call, 2026-11-25: square with rounded corners. The radius
+       is deliberately SMALLER than the card's own --card-radius -- a
+       box inside a box sharing one radius reads as a mistake, and the
+       photo should sit in the card, not echo it.
        ------------------------------------------------------------------ */
+    .bio { padding-block: 72px 0; }
     .bio-card {
+      display: flex;
+      align-items: center;
+      gap: 24px;
       border: 1px solid var(--line);
       border-radius: var(--card-radius);
       box-shadow: var(--card-shadow);
       background: #ffffff;
       padding: 24px;
     }
-    .bio-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin: 0 0 18px;
-    }
     .bio-card .avatar {
       display: block;
-      flex: none;             /* the titles wrap; the photo never shrinks */
-      width: 88px;
-      height: 88px;
+      flex: none;             /* the copy wraps; the photo never shrinks */
+      width: 104px;
+      height: 104px;
       border-radius: 10px;
       object-fit: cover;
       margin: 0;
       background: #f3f3f3;    /* shows for the moment before it loads */
     }
-    /* Roles, not a sentence -- a list, set tighter and a touch smaller
-       than the card's body copy so it reads as a label block beside the
-       photo rather than a third paragraph. */
-    .bio-titles {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      font-size: 0.875rem;
-      font-weight: 500;
-      line-height: 1.35;
-    }
-    .bio-titles li { margin: 0 0 6px; }
-    .bio-titles li:last-child { margin-bottom: 0; }
-    /* A step down from the 1.0625rem body copy: the card is a sidebar,
-       and matching the body's size would make it compete with the thing
-       it sits beside. */
+    /* A step down from the 1.0625rem body copy: the card is an aside,
+       and matching the body's size would make it compete with the
+       sections either side of it. The measure is capped because the
+       card now runs the full 1120 -- one short paragraph set across all
+       of that is a line a reader loses their place in. */
+    .bio-body { min-width: 0; max-width: 70ch; }
     .bio-card p {
       margin: 0 0 12px;
       font-size: 0.95rem;
@@ -898,14 +902,12 @@ permalink: /welcome/
        ------------------------------------------------------------------ */
 
 
-    /* Stacked: card under the intro, before the body copy. It keeps its
-       source order, so nothing has to be reordered for a phone. Capped
-       and centred rather than run full-width -- a portrait the width of a
-       tablet is a lot of face. */
+    /* Stacked: the drawing under the intro. It keeps its source order,
+       so nothing has to be reordered for a phone, and .hero-art's own
+       max-width keeps it from being run up to the width of a tablet. */
     @media (max-width: 880px) {
       .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-      .bio-card { max-width: 420px; }
-      .hero .sub { max-width: 60ch; }   /* no card beside it any more, so
+      .hero .sub { max-width: 60ch; }   /* no art beside it any more, so
                                            it gets the homepage's measure
                                            back */
       /* Stacked, the two columns are no longer beside each other, so
@@ -921,7 +923,9 @@ permalink: /welcome/
          and .btn never wraps. Full width rather than overflowing. */
       .tool-card .btn { display: flex; width: 100%; padding-inline: 12px; font-size: 1rem; }
       .hero { padding-top: 44px; }
-      .bio-card { max-width: none; }
+      /* Under ~600 the photo and the copy beside it leave the paragraph
+         about twenty characters wide, so the row becomes a stack. */
+      .bio-card { flex-direction: column; align-items: flex-start; gap: 18px; }
       /* Tender Loving Empire's wordmark is nearly 11:1, so at 34px it
          is 370px wide and fills a phone on its own. Smaller here, with
          a tighter gap, so more than one brand is on screen at a time. */
@@ -988,16 +992,17 @@ permalink: /welcome/
     <div class="hero-grid">
 
       <div class="hero-main">
-        <!-- Shep's copy, 2026-12-09. One fix: "The project is great
-             example" -> "is a great example", a missing word.
+        <!-- Shep's copy, rewritten by him 2026-12-11, verbatim bar the
+             punctuation: his "..." is set as an ellipsis and his
+             apostrophes are curled, to match the rest of the page.
 
-             "The newsletter is still lettering" is HIS and is left
-             alone. It may be a slip for "still letting"/"still going",
-             or wordplay on the comic's hand lettering -- either way it
-             is not mine to decide, so it stays verbatim and is flagged
-             instead. -->
-        <h1>Welcome to The RHOE</h1>
-        <p class="sub">The project is a great example of scope-creep. The RHOE started out as a newsletter and then a podcast. But podcasting is harder than coding, so I started learning that. Now there are three Shopify apps and a lot of conversion rate optimization work on the side. The newsletter is still lettering, and more to check out if you do the whole Shopify thing&hellip;</p>
+             It replaced the 2026-12-09 copy wholesale, which takes the
+             "still lettering" line with it -- that was flagged here as
+             possibly a slip and is now moot. Note the app count is TWO
+             public Shopify apps in this version; the old copy said
+             three. His number, his call. -->
+        <h1>Welcome Heroes!</h1>
+        <p class="sub">Talk about scope-creep&hellip; this project is out of hand. It started out as a newsletter and then a podcast, then I started coding, which is strangely easier than talking at a screen. Now I&rsquo;ve got 2 public Shopify apps and help out brands with conversion rate optimization. And I guess I want to distill some of that here into a sort of playground of ecommerce resources. Ok, let&rsquo;s go!</p>
 
         <!-- The hero's two buttons ("Skip to the apps", "Contact Shep")
              were removed 2026-12-09 at Shep's request, a few hours after
@@ -1006,31 +1011,35 @@ permalink: /welcome/
              gap and margin. Both are in git if they come back. -->
       </div>
 
-      <!-- Shep's copy, rewritten by him 2026-11-25. Verbatim: the
-           earlier garbled last sentence is gone, resolved by his own
-           rewrite rather than by a guess here.
-
-           The two titles beside the photo are Shep's wording. Rewritten
-           2026-11-25: the bio is one paragraph now, about the route into
-           CRO rather than the comic, and the second title says "Author @
-           The Real Heroes" instead of "Cartoonist at The RHOE". That
-           took the only Substack link in the hero out with it -- the old
-           bio linked the newsletter in its last sentence and this one
-           does not mention it. Left unlinked on purpose; ask before
-           adding one back. -->
-      <aside class="bio-card">
-        <div class="bio-head">
-          <img class="avatar" src="/shep.jpg" width="200" height="200"
-               alt="Shep">
-          <!-- Shep's copy, 2026-12-09, verbatim. The arrow points at the
-               photo to its left; aria-hidden because the alt text
-               already names him and "left arrow Shep" is not a title. -->
-          <p class="bio-name"><span class="bio-arrow" aria-hidden="true">&larr;</span> Shep</p>
-        </div>
-        <p>Stumbling through ecommerce since 2014. Not sure why I stick with an industry that changes every thirty seconds, but probably because, just like you, I enjoy the pain. Cheers fellow operator!</p>
-      </aside>
+      <!-- Shep's art, added 2026-12-11, and the only thing in this
+           column. Flat on the background on purpose -- see the CSS. The
+           lettering is part of the drawing, so the alt carries it. -->
+      <img class="hero-art" src="/get-psyched.png" width="1000" height="1000"
+           alt="Pixel-art superhero in a cape, over hand-lettered text: Get psyched">
 
     </div>
+  </section>
+
+  <!-- The bio card. It sat in the hero as a sidebar from 2026-11-25
+       until 2026-12-11, when Shep moved it down here to make room for
+       the drawing: second section, photo on the left, copy beside it.
+
+       Shep's copy, rewritten by him 2026-11-25. Verbatim: the earlier
+       garbled last sentence is gone, resolved by his own rewrite rather
+       than by a guess here. It does not mention the newsletter, and is
+       left unlinked on purpose; ask before adding a link back. -->
+  <section class="bio wrap">
+    <aside class="bio-card">
+      <img class="avatar" src="/shep.jpg" width="200" height="200"
+           alt="Shep">
+      <div class="bio-body">
+        <!-- Shep's words, 2026-12-11. It replaced "<- Shep": the arrow
+             pointed at the photo beside it, which only worked while the
+             two were side by side. -->
+        <p class="bio-name">It&rsquo;s me, Shep</p>
+        <p>Stumbling through ecommerce since 2014. Not sure why I stick with an industry that changes every thirty seconds, but probably because, just like you, I enjoy the pain. Cheers fellow operator!</p>
+      </div>
+    </aside>
   </section>
 
   <!-- Added 2026-12-09 (Shep's call): one card left, two right, split
