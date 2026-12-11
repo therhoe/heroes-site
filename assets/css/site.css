@@ -15,15 +15,130 @@
    LOAD ORDER MATTERS: link this BEFORE the page's <style>, so a page
    can still override a token or a rule. Every page does.
 
-   The one deliberate exception is the homepage, which re-points --font
-   at Bryndan Write and keeps font-synthesis-weight: none. That was
-   Shep's explicit carve-out: same rounding, shadows, controls and
-   spacing as everywhere else, its own face. See CLAUDE.md on why that
-   face cannot be asked for bold.
+   The one deliberate exception is the homepage, which adds Bryndan
+   Write as its own --font-display and keeps font-synthesis-weight:
+   none, so its headings and buttons are set in that face while its body
+   copy stays Space Grotesk. Shep's carve-out: same rounding, shadows,
+   controls and spacing as everywhere else, its own display face. See
+   CLAUDE.md on why that face cannot be asked for bold.
+   (Until 2026-12-11 the carve-out went further -- the homepage was the
+   comic page, which re-pointed --font itself and was set in Bryndan
+   Write end to end. No page does that now.)
 
    Not loaded by: the 62 workshop decks, which are a separate terminal
    look on purpose, and privacy-policy.html, a redirect stub.
    =================================================================== */
+
+/* --- the two webfaces, self-hosted ----------------------------------
+   Shep's call, 2026-12-11. Space Grotesk and Spectral were pulled from
+   fonts.googleapis.com on every page that used them until now. They are
+   served from this domain instead, so the public site makes NO
+   third-party request at all: nothing a reader loads leaves
+   therealheroesofecommerce.com. That was the point -- Google Fonts sets
+   no cookie, but it does see the IP of everyone who opens the site, and
+   the front door had been doing that since 2026-12-11, when the page
+   that became the homepage brought Space Grotesk with it.
+
+   Both families are SIL Open Font License 1.1, which permits this.
+   The licences ship beside the files: assets/fonts/OFL-SpaceGrotesk.txt
+   and OFL-Spectral.txt. Keep them there -- the OFL requires the notice
+   to travel with the font.
+
+   Downloaded from Google's own CDN, so these are byte-identical to what
+   the site was already serving: same version (Space Grotesk v22,
+   Spectral v15), same hinting, same subsetting. Nothing about the
+   rendering changes.
+
+   SUBSETS: latin and latin-ext only. Google also offers vietnamese for
+   both families; it is not shipped, because nothing on the site is in
+   Vietnamese. A reader who hits a Vietnamese character falls through to
+   the next font in the stack rather than seeing tofu. If that ever
+   matters, the file is one curl away -- see CLAUDE.md.
+
+   SPACE GROTESK IS VARIABLE and Spectral is NOT. Google returns one
+   file per subset for Space Grotesk covering the whole 300-700 axis,
+   which is why there is a single `font-weight: 300 700` rule here and
+   not three. Spectral ships a separate static file per face, so its
+   400, 600 and 400-italic are three declarations. Don't "tidy" the
+   Space Grotesk rule into three to match: it would fetch the same file
+   three times.
+
+   Spectral is only ever used by the newsletter layout (`--font-read`,
+   the article body on the 125 issues). It is declared here anyway so
+   that all font loading lives in one file; an @font-face costs nothing
+   on a page that never matches it -- the browser downloads a face only
+   when something asks for it.
+   ------------------------------------------------------------------ */
+
+/* Space Grotesk -- the UI and body face everywhere but the issues' prose. */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;   /* one variable file, whole axis -- see above */
+  font-display: swap;
+  src: url(/assets/fonts/space-grotesk-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url(/assets/fonts/space-grotesk-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Spectral -- the newsletter issues' article body only. */
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/spectral-400-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/spectral-400-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/spectral-600-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/assets/fonts/spectral-600-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* Spectral has a REAL italic -- unlike Bryndan Write, whose slant the
+   browser synthesizes. The issues' prose uses it, so it ships. */
+@font-face {
+  font-family: "Spectral";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/spectral-400i-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Spectral";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/assets/fonts/spectral-400i-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
 :root {
   --fg: #14171a;

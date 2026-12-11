@@ -10,9 +10,12 @@ permalink: /newsletter/
   <meta name="description" content="The building-in-public archive of The Real Heroes of Ecommerce newsletter: CRO for Shopify stores, day by day. New issues go out by email.">
   <link rel="canonical" href="https://therealheroesofecommerce.com/newsletter/">
   <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Space Grotesk is self-hosted as of 2026-12-11 and declared in
+       site.css; this preloads the latin subset so the fetch starts with
+       the stylesheet rather than after it. Same-origin, but fonts are
+       always fetched in CORS mode -- without `crossorigin` the browser
+       downloads it twice. -->
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <style>
     /* ====================================================================

@@ -5,9 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   {% seo %}
   <link rel="icon" href="/favicon.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Both faces are self-hosted as of 2026-12-11 and declared in
+       site.css. Two preloads, because an issue needs both immediately:
+       Space Grotesk for the chrome and Spectral 400 for the article
+       body, which is most of the page. The 600 and the italic are not
+       preloaded -- they are a minority of the prose and arrive with the
+       stylesheet. Same-origin, but fonts are always fetched in CORS
+       mode; without `crossorigin` the browser downloads them twice. -->
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/spectral-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
   <style>
     /* ====================================================================

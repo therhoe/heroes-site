@@ -12,12 +12,12 @@
   <meta name="description" content="The Real Heroes of Ecommerce started out as a newsletter and then a podcast. Now there are two Shopify apps and a lot of conversion rate optimization work on the side.">
   <link rel="canonical" href="https://therealheroesofecommerce.com/">
   <link rel="icon" href="/favicon.png" type="image/png">
-  <!-- Space Grotesk, the marketing pages' face -- /snapshot/ loads the
-       same three weights from the same URL, so a reader crossing between
-       them gets a cache hit rather than a second download. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <!-- Space Grotesk is self-hosted as of 2026-12-11 and declared in
+       site.css; this preloads the latin subset so the fetch starts with
+       the stylesheet rather than after it. Same-origin, but fonts are
+       always fetched in CORS mode -- without `crossorigin` the browser
+       downloads it twice. -->
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Bryndan Write now carries this page's headings and buttons, so it
        is worth fetching before the stylesheet asks for it. Self-hosted
        and same-origin, but fonts are always fetched in CORS mode --

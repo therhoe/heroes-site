@@ -1,6 +1,12 @@
 # therealheroesofecommerce.com
 
 GitHub Pages + Jekyll. Push to `main` = live in ~1 min. No local build needed.
+For a quick look before pushing there is `.claude/launch.json` (`site`):
+it serves the repo root statically on :8123, which renders CSS, fonts
+and images correctly but NOT Liquid — front matter and `{% include %}`
+show up as literal text. Good for checking a stylesheet, useless for
+checking the footer. It calls `py`, not `python`, which on Windows is
+the Store stub.
 Always `git pull` before starting — Shep edits and commits from his own machine.
 
 Marketing site for a boutique CRO agency (Shep + one other person), built
@@ -116,18 +122,21 @@ being redone later — don't rebuild it from history without asking.
   the policy is accurate again on tags and frames: nothing on the site
   loads either. If an embed ever comes back, this is the page that has
   to say so, and the wording is Shep's call.
-  **Webfonts are the loose end, and the homepage swap made it more
-  visible.** `/cro-strategy/`, `/newsletter/` and the 125 issues have
-  always pulled Space Grotesk from `fonts.googleapis.com` /
-  `fonts.gstatic.com`, so the site has never been free of third-party
-  requests — but the comic-page homepage was, being self-hosted end to
-  end, and the page that replaced it on 2026-12-11 is not. Google Fonts
-  sets no cookie, so the policy's literal sentences all still hold; what
-  it does is expose the reader's IP to Google, which the policy does not
-  mention. **Flagged to Shep 2026-12-11, not yet answered.** Two ways
-  out if he wants one: self-host Space Grotesk the way Bryndan Write is
-  already self-hosted, or say so in the policy. Don't pick one without
-  asking.
+  **The webfont loose end was closed the same day.** Until 2026-12-11
+  `/cro-strategy/`, `/newsletter/` and the 125 issues pulled Space
+  Grotesk (and the issues, Spectral) from `fonts.googleapis.com` /
+  `fonts.gstatic.com`, and the homepage joined them when `/welcome/`
+  replaced the comic page. Both families are **self-hosted now** (Shep's
+  call) — see Style — so **no page of the public site makes any
+  third-party request**. The workshop decks still load IBM Plex from
+  Google; they were left out deliberately, being unlisted and a separate
+  look.
+  **The policy was deliberately NOT changed** (Shep's call, 2026-12-11).
+  Its sentences were already literally true while Google Fonts was in
+  use — no tag, no frame, no cookie — and they are still true now, so
+  there was nothing to correct. It simply does not mention fonts. If a
+  third-party load ever comes back, this is the page that has to say so,
+  and the wording is Shep's.
 - `snapshot-privacy-policy.html` — **the Snapshot CRO app's policy**, a
   different document for a different thing. Still the one registered
   with Shopify. Styled off `site.css` with a 760px measure (`.wrap` is
@@ -390,9 +399,32 @@ being redone later — don't rebuild it from history without asking.
   it.) Don't consolidate the booths.
 - `heroes-lineup.png` — the old hero band, unused but kept.
 
-Not art, but it lives with it: `assets/fonts/bryndan-write.woff2`, 23KB.
-It was the comic page's typeface end to end; since 2026-12-11 the only
-page using it is the homepage, on headings and buttons only. See Style.
+Not art, but it lives with it — `assets/fonts/`, which holds all three
+faces the public site uses. **Everything here is self-hosted; the public
+site loads no font from Google.**
+
+- `bryndan-write.woff2`, 23KB. Was the comic page's typeface end to end;
+  since 2026-12-11 the only page using it is the homepage, on headings
+  and buttons only. See Style for its many gotchas.
+- `space-grotesk-latin.woff2` + `space-grotesk-latin-ext.woff2`, ~40KB
+  the pair. The UI and body face everywhere. **One VARIABLE file per
+  subset covering the whole 300–700 axis**, which is why site.css
+  declares it once as `font-weight: 300 700` and not three times. Don't
+  split it into 400/500/700 rules: that fetches the same file thrice.
+- `spectral-*.woff2`, six files, ~125KB. The newsletter issues' article
+  body only (`--font-read` in the newsletter layout). Spectral is
+  STATIC, so each face is its own file: 400, 600 and a REAL 400 italic,
+  each in latin and latin-ext.
+- `OFL-SpaceGrotesk.txt`, `OFL-Spectral.txt`. Both families are SIL Open
+  Font License 1.1, which is what makes self-hosting fine. **The licence
+  has to travel with the font — leave these here.**
+
+Subsetting: **latin and latin-ext only.** Google also serves a
+vietnamese subset for both families; it was not taken, because nothing
+on the site is in Vietnamese. Characters outside those ranges fall
+through to the next font in the stack. The files came from Google's own
+CDN, so they are byte-identical to what the site served before (Space
+Grotesk v22, Spectral v15) — the swap changed no rendering.
 
 ## Content collections
 
@@ -549,10 +581,34 @@ Things that follow from the face, and that will bite anyone editing it:
   a claim ever arrives the swap is one `@font-face` and one `--font`
   line, and Shantell Sans (Google Fonts, OFL) is the closest match.
 
+**Self-hosted fonts, since 2026-12-11** (Shep's call). Space Grotesk and
+Spectral used to come from `fonts.googleapis.com` on every page that
+used them; both are now served from `/assets/fonts/` and declared in a
+single `-face` block at the top of `site.css`. The point was
+privacy, not speed: Google Fonts sets no cookie but sees the IP of
+everyone who opens the site, and after the homepage swap that included
+the front door. **The public site now makes no third-party request at
+all.** Three things not to undo:
+
+- The `-face` rules live in `site.css`, including Spectral, which
+  only the newsletter layout uses. That keeps all font loading in one
+  file, and costs nothing: a browser fetches a face only when something
+  matches it.
+- Each page `preload`s just the subset it needs first — Space Grotesk
+  latin, plus Spectral 400 latin on the issues. `crossorigin` is
+  required even same-origin, or the browser fetches the file twice.
+- The `/snapshot/` cache-hit comments that used to sit above the Google
+  links are gone with them. They argued a shared-CDN benefit that no
+  longer exists and named a page deleted in November.
+
 **Workshop pages** (`workshop/*`) — the rendered-markdown/terminal
 document look (IBM Plex Mono/Sans, `workshop/style.css`). They do NOT
 load `site.css` and were deliberately left out of the 2026-11-25
-unification (Shep's call, asked and answered). The casing rules there:
+unification (Shep's call, asked and answered). They also still pull IBM
+Plex Mono + Sans from `fonts.googleapis.com`, which is why "no
+third-party request" above is said of the PUBLIC site and not of
+`/workshop/*` — left out of the 2026-12-11 self-hosting for the same
+reason, and ~60 files is the other half of it. The casing rules there:
 
 - **Section headings** (`<h1>` with the `## ` prefix): all lowercase —
   "how we work with clients", "notable posts"
