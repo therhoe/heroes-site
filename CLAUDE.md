@@ -6,21 +6,41 @@ Always `git pull` before starting — Shep edits and commits from his own machin
 Marketing site for a boutique CRO agency (Shep + one other person), built
 around the Snapshot CRO Shopify app.
 
-**The homepage is one comic and two buttons** (Shep's call,
-2026-12-06). `index.html` is the live homepage: the comic
-`comic-optimize-it-later.png`, a "Go to newsletter" button to Substack,
-a "Contact me" button to LinkedIn, and a small privacy link. No header
-bar, no wordmark, no nav, no site footer, no copy. That replaced the
-2026-10-26 one-pager (the booth drawing, "CRO is a test", Shep's letter
-and three text links) wholesale; it is in git. **Anything added here has
-to beat "nothing"** — that bar is the page's whole design.
+**The homepage is what used to be `/welcome/`** (Shep's call,
+2026-12-11). `welcome.html` was `git mv`d onto `index.html`, so the
+homepage is now the full page described under `index.html` below: hero
+with the RHOE wordmark and "Get psyched" art, bio card, The Goods, The
+Customers Are The Real Heroes, PACE, Data Analytics, logo marquee,
+shared footer. **`/welcome/` no longer responds** — the content moved
+rather than being copied, so there is one URL and not two. Nothing on
+the site had linked to it.
+
+That replaced **the comic page**, which was the homepage from 2026-12-06
+to 2026-12-11: `comic-optimize-it-later.png`, one line of copy, a "Go to
+newsletter" button to Substack, a header with the wordmark and a
+"Contact me" link to LinkedIn, a small privacy link, and nothing else —
+set end to end in Bryndan Write. It is in git, the PNG is still in the
+repo, and it in turn had replaced the 2026-10-26 one-pager (the booth
+drawing, "CRO is a test", Shep's letter and three text links) the same
+way. The homepage has now been three different pages in seven weeks;
+before rebuilding it a fourth time, ask.
 
 **Live but deliberately unlisted**: `/newsletter/` (the hub and all 125
-issues) and `/workshop/*`. They keep working for anyone with a link or
-coming from search; nothing on the site links to them from the front
-door. Shep's call, 2026-12-06 — the archive was kept rather than
-redirected because it ranks, and the workshop because someone Shep knows
-uses it as reference. Don't "fix" the orphaning.
+issues), `/workshop/*` and `/cro-strategy/`. They keep working for
+anyone with a link or coming from search. Shep's call, 2026-12-06 — the
+archive was kept rather than redirected because it ranks, and the
+workshop because someone Shep knows uses it as reference. Don't "fix"
+the orphaning.
+
+**One exception opened 2026-12-11, and it was not a decision — it came
+with the homepage swap.** The new homepage includes
+`_includes/site-footer.html`, which the comic page did not, and that
+footer links `/newsletter/`. So the newsletter hub IS now linked from
+the front door, which is exactly what "unlisted" meant it was not.
+`/workshop/*` and `/cro-strategy/` are unaffected; nothing links those.
+**Flagged to Shep 2026-12-11 and not yet answered** — if he wants the
+hub orphaned again the fix is a footer that drops its Newsletter link on
+`/`, not a change to the include, which 127 other pages share.
 
 **`/cro-strategy/` is live again as of 2026-12-09** (Shep's call). It
 came down 2026-12-06 and was a `noindex` meta-refresh stub to `/` for
@@ -53,7 +73,7 @@ being redone later — don't rebuild it from history without asking.
 - App: **Idiosync**, an email marketing platform,
   `https://apps.shopify.com/idiosync`. Its App Store listing is titled
   **"CT Email"**, not Idiosync — confirmed by Shep 2026-12-09 as the
-  right listing. `/welcome/` titles that card with the Idiosync mark and
+  right listing. The homepage titles that card with the Idiosync mark and
   links here, so the name change across the click is expected. Not a
   broken link; don't "fix" it.
 - CRO service: pricing is "based on scope" — the public $3,000/mo
@@ -64,31 +84,23 @@ being redone later — don't rebuild it from history without asking.
 - Contact: the site pointed only at the **LinkedIn profile**
   (`https://www.linkedin.com/in/jasonsdshepherd/`) until 2026-12-09,
   when Shep asked for **shep@therealheroesofecommerce.com** in
-  `/welcome/`'s "Contact me" modal. That is the first email address
+  the homepage's "Contact me" modal. That is the first email address
   published on the site, and it is there deliberately. `privacy.html`
   still says contact is the LinkedIn profile — stale, and flagged under
   that page below.
 
 ## Pages
 
-- `index.html` — the homepage: header (wordmark left, "Contact me" to
-  LinkedIn right), the comic, one line of Shep's copy, a "Go to
-  newsletter" button to Substack, and a privacy link. Everything is
-  flush left on ONE axis, which is why the header's `.wrap` is pulled in
-  to the stage width (`--stage`, 820px) instead of running to the shared
-  1120 — otherwise the wordmark sits left of the picture under it. The
-  comic is the site's one 12px corner (everything else is 8px) with a
-  lighter shadow than `--card-shadow`, plus a white fill and a hairline,
-  because the PNG is transparent and a radius has nothing to bite on
-  without them. The header control is the outline style, not site.css's
-  amber `.cta`: the amber is spoken for by the newsletter button.
-  It is **set in Bryndan Write, not Space Grotesk** — see Style. That
-  matters more than it used to: the comic's own lettering is hand-drawn,
-  and a geometric sans under it reads as two documents stacked. It takes
-  `site.css` for tokens, 8px corners, `.wrap` and `.btn`, but does NOT
-  include `_includes/site-footer.html` — the one privacy link is its own
-  markup, on purpose. The stage is capped at 820px, not the shared 1120:
-  past that the hand lettering looks like a blown-up screenshot.
+- **The comic page** — the homepage from 2026-12-06 to 2026-12-11, now
+  in git only. Worth knowing it existed, because its decisions are
+  quoted all over the current `index.html`'s comments, which were
+  written while that page was the homepage and this one was `/welcome/`:
+  wherever those notes say "the homepage", they mean the comic page.
+  It was a header (wordmark left, "Contact me" to LinkedIn right), the
+  comic, one line of Shep's copy, a "Go to newsletter" button and a
+  privacy link, flush left on ONE axis at an 820px stage, set end to end
+  in Bryndan Write, with no site footer. `comic-optimize-it-later.png`
+  is still in the repo and used nowhere.
 - `privacy.html` → `/privacy.html` — **the website's own privacy policy**,
   written 2026-12-06. Covers hosting logs (GitHub Pages), the newsletter
   and workshop email forms (Apps Script → private Google Sheet, Substack
@@ -97,13 +109,25 @@ being redone later — don't rebuild it from history without asking.
   was written: nothing on the site loaded a tag. Contact is the LinkedIn
   profile, not an email address. This is what the shared footer's
   "Privacy Policy" points at now.
-  It was out of date from 2026-12-09, when `/welcome/`'s newsletter
+  It was out of date from 2026-12-09, when that page's newsletter
   card embedded Substack in an iframe — the site's first third-party
   load, which this policy's "no cookie set by this site" did not
   cover. **That embed came out 2026-12-11** with the card it sat in, so
-  the policy is accurate again: nothing on the site loads a tag or a
-  frame. If an embed ever comes back, this is the page that has to say
-  so, and the wording is Shep's call.
+  the policy is accurate again on tags and frames: nothing on the site
+  loads either. If an embed ever comes back, this is the page that has
+  to say so, and the wording is Shep's call.
+  **Webfonts are the loose end, and the homepage swap made it more
+  visible.** `/cro-strategy/`, `/newsletter/` and the 125 issues have
+  always pulled Space Grotesk from `fonts.googleapis.com` /
+  `fonts.gstatic.com`, so the site has never been free of third-party
+  requests — but the comic-page homepage was, being self-hosted end to
+  end, and the page that replaced it on 2026-12-11 is not. Google Fonts
+  sets no cookie, so the policy's literal sentences all still hold; what
+  it does is expose the reader's IP to Google, which the policy does not
+  mention. **Flagged to Shep 2026-12-11, not yet answered.** Two ways
+  out if he wants one: self-host Space Grotesk the way Bryndan Write is
+  already self-hosted, or say so in the policy. Don't pick one without
+  asking.
 - `snapshot-privacy-policy.html` — **the Snapshot CRO app's policy**, a
   different document for a different thing. Still the one registered
   with Shopify. Styled off `site.css` with a 760px measure (`.wrap` is
@@ -125,9 +149,17 @@ being redone later — don't rebuild it from history without asking.
 - `cro-strategy.html` → `/cro-strategy/` — the CRO session page. Live
   but unlisted, see above. On `site.css`, which it donated; keeps its
   own `<style>` block for what only it needs.
-- `welcome.html` → `/welcome/` — **started as a copy of
+- `index.html` → `/` — **the homepage since 2026-12-11** (Shep's call),
+  when `welcome.html` was `git mv`d onto it and `/welcome/` stopped
+  responding. Everything below is as it was written for `/welcome/`,
+  and still describes the page; only the URL changed. Its head was
+  updated in the move: empty front matter (Liquid has to run for the
+  footer include), `<title>` is the site name, canonical is `/`, and the
+  meta description's "three Shopify apps" became two, which is what
+  Shep's own hero copy on the page says.
+  It **started as a copy of
   `cro-strategy.html`**, taken 2026-12-09 (Shep's call) to be changed
-  over gradually. Live and unlisted like the rest. It has already moved
+  over gradually. It has already moved
   on from the copy in four places:
   - **The hero.** The RHOE wordmark (`logo.png`) instead of Snapshot's,
     the "Welcome Heroes!" h1, Shep's scope-creep paragraph, and **no
@@ -138,9 +170,10 @@ being redone later — don't rebuild it from history without asking.
     the page**: Shep's call, 2026-12-11, it took the place of the bio
     card, which moved down into a section of its own (next bullet). No
     card, no border, no shadow, no white fill — the PNG is opaque white
-    already, so a frame would box nothing. Don't copy the homepage
-    comic's fill-and-hairline treatment onto it; that file is
-    transparent and this one isn't. The grid is centred, not
+    already, so a frame would box nothing. Don't copy the comic page's
+    fill-and-hairline treatment onto it (that page is gone, but the
+    pattern is in git and may get cited): the comic PNG is transparent
+    and this one isn't. The grid is centred, not
     `start`-aligned.
     It had two buttons, "Skip to the apps" and "Contact Shep"; they
     were hrefless, wired up on 2026-12-09, and removed a few hours later
@@ -244,7 +277,7 @@ being redone later — don't rebuild it from history without asking.
     modal has no image and its heading would otherwise sit under the
     close button. The session modal's copy came from the booking
     section at the foot of the page; now that that section is gone,
-    **the modal is the only place on `/welcome/` that states the $150
+    **the modal is the only place on the homepage that states the $150
     price** or what the hour buys (the tall card in The Goods carries
     the four outcomes, but not the price). The section ends on those
     two buttons: `.says`' bottom padding is back to 44, the marquee
@@ -298,7 +331,7 @@ being redone later — don't rebuild it from history without asking.
     `8635dcac40f84cc8bc35df5056b1b7d1`. The figure and its CSS are in
     git, the recording is untouched, and `/cro-strategy/` still embeds
     it. It was the page's last third-party frame; the Substack embed,
-    the other one, went the same day, so `/welcome/` loads nothing
+    the other one, went the same day, so the homepage loads nothing
     off-site again.
 
   Everything else under the hero — Data Analytics, less the video — and
@@ -331,8 +364,8 @@ being redone later — don't rebuild it from history without asking.
   Data Analytics cards' marks. In use again since `/cro-strategy/` came
   back 2026-12-09. `snapshot.png` does the most work of any file here:
   `/cro-strategy/`'s header wordmark, a Data Analytics card mark, and
-  `/welcome/`'s second card title. **`idiosync.png`** (920x270, added
-  2026-12-09) is `/welcome/`'s third card title and nothing else. The
+  the homepage's second card title. **`idiosync.png`** (920x270, added
+  2026-12-09) is the homepage's third card title and nothing else. The
   folder name is a little wrong now — it holds Shep's own product
   wordmarks as well as third-party tool marks — but a rename would
   touch several pages for no gain, so it stays.
@@ -344,12 +377,12 @@ being redone later — don't rebuild it from history without asking.
   optimization" sign and white panels. Was the homepage drawing
   2026-10-26 → 2026-12-06. Unused now but kept.
 - `get-psyched.png` — 1000x1000, pixel-art superhero under hand-lettered
-  "Get psyched". **`/welcome/`'s hero art**, added 2026-12-11. The one
+  "Get psyched". **The homepage's hero art**, added 2026-12-11. The one
   art file here that is **opaque, not transparent** (24-bit, white
   background) — which is why it sits flat on the page with no frame.
   The lettering is in the drawing, so the alt text carries it.
 - `hero-booth.png` — the earlier booth, yellow panels and an "ANALYTICS /
-  Help 5¢" sign. **In use** as the stand-in art in `/welcome/`'s "CRO
+  Help 5¢" sign. **In use** as the stand-in art in the homepage's "CRO
   Session" modal, until there is a real one. (It was the `.explore`
   modals' art earlier on 2026-12-09, was briefly unused when those were
   deleted, came back the same day, and spent a few hours in the tall
@@ -357,9 +390,9 @@ being redone later — don't rebuild it from history without asking.
   it.) Don't consolidate the booths.
 - `heroes-lineup.png` — the old hero band, unused but kept.
 
-Not art, but it lives with it: `assets/fonts/bryndan-write.woff2`, 23KB,
-the homepage's typeface — and, since 2026-12-09, `/welcome/`'s headings
-and buttons. See Style.
+Not art, but it lives with it: `assets/fonts/bryndan-write.woff2`, 23KB.
+It was the comic page's typeface end to end; since 2026-12-11 the only
+page using it is the homepage, on headings and buttons only. See Style.
 
 ## Content collections
 
@@ -380,10 +413,12 @@ and buttons. See Style.
 - Migration script: `.claude/scripts/migrate_substack.py` (takes the
   Substack export zip).
 - `_includes/site-footer.html` is the shared footer: Home · Newsletter ·
-  Privacy Policy (`/privacy.html`), and nothing else. It renders on
-  `/newsletter/`, the 125 issues and the two policy pages. **The homepage
-  does NOT include it** as of 2026-12-06 — it carries one quiet privacy
-  link instead.
+  Privacy Policy (`/privacy.html`), and nothing else. It renders on `/`, `/newsletter/`,
+  the 125 issues and the two policy pages. **The homepage includes it
+  again** as of 2026-12-11, having not between 2026-12-06 and then; it
+  came back with the page that replaced the comic page, and it is what
+  now links `/newsletter/` from the front door — see the note at the
+  top of this file.
   `index.html` and `snapshot-privacy-policy.html` had no front matter
   before 2026-11-25, so Jekyll copied them verbatim and never ran
   Liquid on them; both now carry an empty front matter block so the
@@ -392,7 +427,10 @@ and buttons. See Style.
   `ab3aebc`.
 - `_includes/subscribe-email.html` is the email-capture form (posts email
   only to the same Apps Script endpoint as the CRO lead form), used on the
-  homepage, the newsletter hub, and the newsletter layout.
+  newsletter hub and the newsletter layout. **Not on the homepage** —
+  the comic page dropped it, and the page that replaced it had its only
+  subscribe box (a Substack embed) removed on 2026-12-11, hours before
+  it became the homepage. There is no email capture on `/`.
 - SEO stance: migrated newsletter pages self-canonicalize via `{% seo %}`.
   The Substack copies stay live and also self-claim (Substack can't emit
   cross-domain canonicals). This is intentional — do not "fix" it with
@@ -475,14 +513,19 @@ keeps only what that page alone needs.
 - `newsletter.html` and the newsletter layout keep a **sticky** header.
   That is behaviour their year headers need, not a style difference.
 
-**The homepage is the carve-out, and `/welcome/` is half of one.** The
-homepage takes all of `site.css` — 8px corners, the amber pill, the
-shared footer, the 1120 canvas — but re-points `--font` at **Bryndan
-Write**, self-hosted at `assets/fonts/bryndan-write.woff2`, copied from
-the idiosync repo. `/welcome/` uses the same face from 2026-12-09, but
-only on its headings and buttons, via its own `--font-display`; its body
-copy stays Space Grotesk, and `.eyebrow` is excluded. Everything below
-applies to both, except where it says "the homepage".
+**The homepage is the carve-out, and it is half of what it used to be.**
+It takes all of `site.css` — 8px corners, the amber pill, the shared
+footer, the 1120 canvas — plus Space Grotesk for body copy, and uses
+**Bryndan Write**, self-hosted at `assets/fonts/bryndan-write.woff2` and
+copied from the idiosync repo, on its headings and buttons only, via its
+own `--font-display`. `.eyebrow` is excluded.
+
+Until 2026-12-11 the carve-out was bigger: the comic page re-pointed
+`--font` at Bryndan Write and was set in it end to end. That page is
+gone, so **no page on the site is now set in Bryndan Write throughout**
+— it is a display face only. The notes below were written when it was
+both, so read "the homepage" in them as "wherever Bryndan Write is
+used".
 Things that follow from the face, and that will bite anyone editing it:
 
 - **It ships ONE weight.** `font-synthesis-weight: none` is on the body,
@@ -532,7 +575,9 @@ deliberate, or creative spellings ("secret layer", "tons of nonsense") —
 when in doubt, keep it verbatim and flag it instead.
 
 **Newsletter lists**: the homepage has carried no post list since the
-2026-10 redesign and carries nothing at all now. The hub shows the
+2026-10 redesign, and the page that is the homepage as of 2026-12-11
+does not carry one either — it links the newsletter only through the
+shared footer. The hub shows the
 latest 3 plus the full year-grouped archive, which IS uncapped
 (`newsletter.html`). Keep the archive complete — the length "shows
 commitment" (Shep).
