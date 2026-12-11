@@ -152,7 +152,7 @@ being redone later — don't rebuild it from history without asking.
     `.brand img` override — it takes site.css's 240px, and 170px on a
     phone. Don't copy that override back in.
   - **The bio card is the page's SECOND section** (Shep's call,
-    2026-12-11), between the hero and Big Projects, where it used to be
+    2026-12-11), between the hero and The Goods, where it used to be
     a sidebar in the hero. Same styling, different shape: a
     full-measure row, photo on the left (104px) and the copy beside it
     in `.bio-body`, capped at 70ch so one short paragraph doesn't run
@@ -164,8 +164,9 @@ being redone later — don't rebuild it from history without asking.
     two-line role list `.bio-titles` it all replaced went 2026-12-09;
     its dead CSS came out 2026-12-11.) The bio paragraph is Shep's
     "stumbling through ecommerce since 2014" copy, not the CRO page's.
-  - **A 60/40 `.explore` section** ("Big Projects", renamed from
-    "L'entrée" 2026-12-09) under the bio card (Shep's
+  - **A 60/40 `.explore` section** — **"The Goods"** (Shep's call,
+    2026-12-11; it was "Big Projects" from 2026-12-09 and "L'entrée"
+    before that) under the bio card (Shep's
     call, 2026-12-09): two stacked cards and one tall one.
     **The sides swapped 2026-12-11** (Shep's call): the two app cards
     are the LEFT column (`.explore-stack`, renamed from
@@ -190,14 +191,20 @@ being redone later — don't rebuild it from history without asking.
     later for the CRO Services buttons — see that bullet — so the page
     does run script again, but nothing in `.explore` uses it.
     The **tall card is the CRO session** as of 2026-12-11 (Shep's
-    call): the same copy the "CRO Session" modal below opens with —
-    `/hero-booth.png` as `.ex-card-img`, the $150 price, the four
-    `.ex-gets` outcomes, the cal.com button, the fine print. Those
-    rules were never scoped to `.ex-modal-body`, which is why the card
-    reuses them as they stand. **It is said twice on the page now**,
-    here and in the modal, which is still wired to its button: edit one,
-    edit both. There are **three cal.com links** on the page — this
-    card, the modal, the header pill.
+    call): a **"CRO Sessions" headline**, the four `.ex-gets` outcomes
+    the "CRO Session" modal below also carries, the cal.com button and
+    the fine print. The picture and the **$150 price came out** the
+    same day (Shep's call, second pass) — the price is stated once
+    again, in the modal only. The outcomes are the part said twice;
+    the modal is still wired to its button, so edit one, edit both.
+    There are **three cal.com links** on the page — this card, the
+    modal, the header pill.
+    Its headline is set TEXT where the two app cards are titled by
+    wordmarks, because the service has no mark. Shep asked for bold and
+    it cannot be bold: `--font-display` ships one weight with
+    `font-synthesis-weight: none`, so size carries it (1.6rem). It is
+    selected as `.ex-card h3.ex-card-head` — a bare class loses to
+    `.ex-card h3` on specificity, whatever the source order.
     That card held the **newsletter copy and a live Substack embed**
     (`.ex-embed`) from 2026-12-09 until 2026-12-11, when it was
     replaced wholesale. It is in git. Two things went with it: the
@@ -213,8 +220,10 @@ being redone later — don't rebuild it from history without asking.
     is deliberately excluded. See Style for the rest of the font's
     gotchas.
 
-  - **The `.says` section is now "CRO Services"** (Shep's call,
-    2026-12-09, renamed from "What clients say…"). Under the heading:
+  - **The `.says` section is now "The Customers Are The Real Heroes"**
+    (Shep's call, 2026-12-11 — his capitalisation, verbatim; it was
+    "CRO Services" from 2026-12-09 and "What clients say…" before
+    that). Under the heading:
     Shep's PACE intro paragraph, then `.svc-grid`, a 2x2 of what the
     work covers. That grid is a real `<ul>` with `list-style` dropped
     and the marker drawn as an amber `::before` square — `--accent`
@@ -236,19 +245,20 @@ being redone later — don't rebuild it from history without asking.
     close button. The session modal's copy came from the booking
     section at the foot of the page; now that that section is gone,
     **the modal is the only place on `/welcome/` that states the $150
-    price** or what the hour buys. **The logo marquee now lives inside
-    this
-    section too** (Shep's call, 2026-12-09), under those buttons, having
-    sat under `.explore` since the page was copied. It introduced the
-    quotes; with those gone it closes the section.
-    It lost its `.wrap` in the move — `.says` already is one, and
-    nesting two would have narrowed it — and its spacing is scoped in
-    `.says .logos`, because the 120px of air above it was measured for
-    standing between two sections rather than stepping through one.
-    `.says`' bottom padding is 60 (not 44) so the marquee's own 36
-    makes up the 96 that reaches the PACE heading. **This is the first change below the hero that
+    price** or what the hour buys (the tall card in The Goods carries
+    the four outcomes, but not the price). The section ends on those
+    two buttons: `.says`' bottom padding is back to 44, the marquee
+    having moved out. **This is the first change below the hero that
     `/cro-strategy/` does not get**, so the two pages have genuinely
     started to diverge here.
+
+  - **The logo marquee is the LAST thing on the page** (Shep's call,
+    2026-12-11), its own `.logos wrap` section under Data Analytics.
+    It sat under the hero from 2026-11-25, moved inside `.says` on
+    2026-12-09 (on a scoped `.says .logos` 48/36, now gone), and came
+    out here. Spacing is the unscoped `.logos` rule again, 96 above and
+    100 below — that 100 is the air that used to reach the footer from
+    `.analytics`, which now carries none.
 
   - **The PACE section is a linear run, not cards** (Shep's call,
     2026-12-09). It was a 2x2 of four bordered cards, each with a 56px
@@ -278,10 +288,21 @@ being redone later — don't rebuild it from history without asking.
     booking button uses it. All of it is in git, and all of it is still
     on `/cro-strategy/` — don't "restore" it here from that page.
     `.analytics` is the last section now and carries 100px of bottom
-    padding, which is what `.outcome` used to give the footer.
+    padding, which is what `.outcome` used to give the footer. (That
+    bottom padding moved to the marquee 2026-12-11, when the band went
+    under this section.)
 
-  Everything else under the hero — Data Analytics — and the header's
-  cal.com pill are
+  - **The Loom walkthrough is gone, 2026-12-11** (Shep's call: "no use
+    here"). It closed Data Analytics — a 16:9 `.video` figure embedding
+    the same recording the standalone snapshot site uses, share id
+    `8635dcac40f84cc8bc35df5056b1b7d1`. The figure and its CSS are in
+    git, the recording is untouched, and `/cro-strategy/` still embeds
+    it. It was the page's last third-party frame; the Substack embed,
+    the other one, went the same day, so `/welcome/` loads nothing
+    off-site again.
+
+  Everything else under the hero — Data Analytics, less the video — and
+  the header's cal.com pill are
   still the CRO page's, on purpose. The marquee's *markup* is still the
   CRO page's too, but it sits somewhere else on this page now. So **the
   two files still share markup below the hero**: a fix there
@@ -328,12 +349,12 @@ being redone later — don't rebuild it from history without asking.
   background) — which is why it sits flat on the page with no frame.
   The lettering is in the drawing, so the alt text carries it.
 - `hero-booth.png` — the earlier booth, yellow panels and an "ANALYTICS /
-  Help 5¢" sign. **In use twice on `/welcome/`**, as the stand-in art
-  in the "CRO Session" modal and, since 2026-12-11, in the tall "Big
-  Projects" card that carries the same copy — until there is a real
-  one. (It was the `.explore` modals' art earlier on 2026-12-09, was
-  briefly unused when those were deleted, and came back the same day.)
-  Don't consolidate the booths.
+  Help 5¢" sign. **In use** as the stand-in art in `/welcome/`'s "CRO
+  Session" modal, until there is a real one. (It was the `.explore`
+  modals' art earlier on 2026-12-09, was briefly unused when those were
+  deleted, came back the same day, and spent a few hours in the tall
+  "The Goods" card on 2026-12-11 before Shep took the picture out of
+  it.) Don't consolidate the booths.
 - `heroes-lineup.png` — the old hero band, unused but kept.
 
 Not art, but it lives with it: `assets/fonts/bryndan-write.woff2`, 23KB,
