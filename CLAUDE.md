@@ -97,13 +97,13 @@ being redone later — don't rebuild it from history without asking.
   was written: nothing on the site loaded a tag. Contact is the LinkedIn
   profile, not an email address. This is what the shared footer's
   "Privacy Policy" points at now.
-  **Out of date as of 2026-12-09, and Shep knows**: `/welcome/`'s
-  newsletter card embeds Substack in an iframe, the site's first
-  third-party load. The page itself still sets no cookie, but the frame
-  is Substack's and is not covered by what this policy says. Flagged,
-  not changed — the wording is Shep's call. `/welcome/` does render the
-  shared footer, so it links to this policy from the same page as the
-  embed.
+  It was out of date from 2026-12-09, when `/welcome/`'s newsletter
+  card embedded Substack in an iframe — the site's first third-party
+  load, which this policy's "no cookie set by this site" did not
+  cover. **That embed came out 2026-12-11** with the card it sat in, so
+  the policy is accurate again: nothing on the site loads a tag or a
+  frame. If an embed ever comes back, this is the page that has to say
+  so, and the wording is Shep's call.
 - `snapshot-privacy-policy.html` — **the Snapshot CRO app's policy**, a
   different document for a different thing. Still the one registered
   with Shopify. Styled off `site.css` with a 760px measure (`.wrap` is
@@ -165,11 +165,16 @@ being redone later — don't rebuild it from history without asking.
     its dead CSS came out 2026-12-11.) The bio paragraph is Shep's
     "stumbling through ecommerce since 2014" copy, not the CRO page's.
   - **A 60/40 `.explore` section** ("Big Projects", renamed from
-    "L'entrée" 2026-12-09) under the hero (Shep's
-    call, 2026-12-09): one tall card left, two stacked right, same shape
-    as Data Analytics but `3fr`/`2fr` — fractions, not percentages, or
-    the 24px gap overflows. All three cards are real; nothing in this
-    section is placeholder any more. The two on the right are **titled
+    "L'entrée" 2026-12-09) under the bio card (Shep's
+    call, 2026-12-09): two stacked cards and one tall one.
+    **The sides swapped 2026-12-11** (Shep's call): the two app cards
+    are the LEFT column (`.explore-stack`, renamed from
+    `.explore-right`) and the tall card is on the right, so the grid is
+    `2fr`/`3fr` where it was `3fr`/`2fr` — fractions, not percentages,
+    or the 24px gap overflows. Data Analytics below is still tall-left,
+    so the two no longer mirror each other, which is the point.
+    All three cards are real; nothing in this
+    section is placeholder any more. The two app cards are **titled
     by a product wordmark**, Snapshot CRO and Idiosync, each an `<img>`
     inside its `<h3>` rather than a bare image — the heading carries the
     card in the document outline and the alt text is the title for
@@ -178,22 +183,27 @@ being redone later — don't rebuild it from history without asking.
     matching heights would leave the titles visibly different lengths.
     Each ends in an `.ex-link` out to that app's Shopify App Store
     listing (`/snapshot-cro`, `/idiosync`). Its `&rarr;` is wrapped in
-    `.ex-link-arrow` and pinned to `--font` — same trap as the bio
-    card's arrow, since `.ex-link` is in the `--font-display` list and
-    U+2192 is outside the Bryndan subset.
+    `.ex-link-arrow` and pinned to `--font` — `.ex-link` is in the
+    `--font-display` list and U+2192 is outside the Bryndan subset.
     These cards' own modals are **gone** (Shep's call, 2026-12-09): they
     link straight out instead. The `<dialog>` itself came back hours
     later for the CRO Services buttons — see that bullet — so the page
     does run script again, but nothing in `.explore` uses it.
-    The **left card is real**: Shep's newsletter copy, and since
-    2026-12-09 a live **Substack embed** (`.ex-embed`) in place of its
-    link, so people subscribe on the page instead of being sent away.
-    Its button and its `ex1` modal block are gone — don't re-add them.
-    The embed is Substack's own snippet with the `src` untouched; a
-    `title` and `loading="lazy"` were added, and the snippet's fixed
-    `width="480"` is overridden in CSS (`max-width: 480px`) so it
-    shrinks on a phone. The **height stays fixed at 320** — the frame is
-    cross-origin, so nothing here can measure its content.
+    The **tall card is the CRO session** as of 2026-12-11 (Shep's
+    call): the same copy the "CRO Session" modal below opens with —
+    `/hero-booth.png` as `.ex-card-img`, the $150 price, the four
+    `.ex-gets` outcomes, the cal.com button, the fine print. Those
+    rules were never scoped to `.ex-modal-body`, which is why the card
+    reuses them as they stand. **It is said twice on the page now**,
+    here and in the modal, which is still wired to its button: edit one,
+    edit both. There are **three cal.com links** on the page — this
+    card, the modal, the header pill.
+    That card held the **newsletter copy and a live Substack embed**
+    (`.ex-embed`) from 2026-12-09 until 2026-12-11, when it was
+    replaced wholesale. It is in git. Two things went with it: the
+    page's only subscribe box, and the site's only third-party load —
+    so the `privacy.html` staleness flagged under that page below is
+    **resolved by deletion**, not by a wording change.
   - **Bryndan Write on headings and buttons** (Shep's call,
     2026-12-09), via `--font-display`, with the font preloaded. Body
     copy stays Space Grotesk. The face ships ONE weight and
@@ -318,10 +328,12 @@ being redone later — don't rebuild it from history without asking.
   background) — which is why it sits flat on the page with no frame.
   The lettering is in the drawing, so the alt text carries it.
 - `hero-booth.png` — the earlier booth, yellow panels and an "ANALYTICS /
-  Help 5¢" sign. **In use** as the stand-in art in `/welcome/`'s "CRO
-  Session" modal, until there is a real one. (It was the `.explore`
-  modals' art earlier on 2026-12-09, was briefly unused when those were
-  deleted, and came back the same day.) Don't consolidate the booths.
+  Help 5¢" sign. **In use twice on `/welcome/`**, as the stand-in art
+  in the "CRO Session" modal and, since 2026-12-11, in the tall "Big
+  Projects" card that carries the same copy — until there is a real
+  one. (It was the `.explore` modals' art earlier on 2026-12-09, was
+  briefly unused when those were deleted, and came back the same day.)
+  Don't consolidate the booths.
 - `heroes-lineup.png` — the old hero band, unused but kept.
 
 Not art, but it lives with it: `assets/fonts/bryndan-write.woff2`, 23KB,

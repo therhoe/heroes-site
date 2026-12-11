@@ -193,14 +193,23 @@ permalink: /welcome/
     }
 
     /* --- the explore section -------------------------------------------
-       Same shape as the Data Analytics block below -- one tall card
-       left, two stacked right -- but split 60/40 rather than in half
-       (Shep's call, 2026-12-09), and far less wordy.
+       Two stacked cards and one tall one, split 60/40 (Shep's call,
+       2026-12-09) and far less wordy than the Data Analytics block
+       below it.
 
-       3fr/2fr, not 60%/40%: percentages are of the grid's width and the
-       24px gap is added on top, so a literal 60/40 overflows by the gap.
-       Fractions divide what is left AFTER the gap, which is what "60/40"
-       actually means to the eye.
+       The sides swapped 2026-12-11 (Shep's call): the two app cards are
+       the LEFT column now and the tall card is the right, where it used
+       to be the other way round. The 60/40 went with it, so the columns
+       are 2fr/3fr rather than 3fr/2fr -- the wide half still belongs to
+       the tall card, which is the one with a picture, a price and a
+       list in it. Data Analytics below is still tall-left, so the two
+       sections no longer mirror each other; that is the point, they sat
+       one above the other reading as the same block twice.
+
+       Fractions, not 60%/40%: percentages are of the grid's width and
+       the 24px gap is added on top, so a literal 60/40 overflows by the
+       gap. Fractions divide what is left AFTER the gap, which is what
+       "60/40" actually means to the eye.
        ------------------------------------------------------------------ */
     .explore { padding-block: 72px 0; }
     .explore h2 {
@@ -213,11 +222,15 @@ permalink: /welcome/
     .explore .lede { max-width: 60ch; margin: 0 0 28px; color: var(--muted); }
     .explore-grid {
       display: grid;
-      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
       gap: 24px;
       align-items: start;
     }
-    .explore-right { display: grid; grid-template-rows: auto auto; gap: 24px; min-width: 0; }
+    /* The pair of app cards. Named for what it holds rather than for
+       which side it is on -- it was .explore-right until the columns
+       swapped, and a class called "right" sitting in the left column is
+       the kind of thing that gets "fixed" back. */
+    .explore-stack { display: grid; grid-template-rows: auto auto; gap: 24px; min-width: 0; }
     .ex-card {
       background: #ffffff;
       border: 1px solid var(--line);
@@ -228,8 +241,9 @@ permalink: /welcome/
     .ex-card h3 { margin: 0 0 8px; font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
 
     /* --- wordmark card titles -------------------------------------------
-       Shep's call, 2026-12-09: the two right-hand cards are titled by a
-       product wordmark instead of set text.
+       Shep's call, 2026-12-09: the two app cards are titled by a
+       product wordmark instead of set text. (They were the right-hand
+       pair until 2026-12-11; they are the left column now.)
 
        It stays an <h3> with the <img> inside it, not a bare image. The
        heading is what puts the card in the document outline, and the
@@ -269,30 +283,36 @@ permalink: /welcome/
        without this the arrow alone falls back mid-link. */
     .ex-link-arrow { font-family: var(--font); }
 
-    /* --- the newsletter card's Substack embed ---------------------------
-       Shep's call, 2026-12-09. The left card subscribes people on this
-       page instead of sending them somewhere, so it has no "Find out
-       more" and no modal -- its `ex1` block went with the button.
+    /* --- the session card's picture -------------------------------------
+       The tall card's art, /hero-booth.png, the same stand-in the
+       modal uses. Added 2026-12-11 with the card's new contents.
 
-       Substack's snippet is a fixed width="480", which overflows the
-       card on a phone. The attributes stay (they are the iframe's
-       intrinsic size, and they reserve the box before it loads) and CSS
-       overrides the width: full width of the card, never wider than the
-       480 it was drawn for. The HEIGHT stays fixed at Substack's 320 --
-       the iframe is cross-origin, so nothing on this page can measure
-       its content to size it.
+       `height: auto` is load-bearing here for the same reason it is in
+       .ex-modal-img: the <img> carries honest width/height attributes
+       for a 1000x1000 file, that height maps to a presentational
+       `height: 1000px`, and that BEATS aspect-ratio -- aspect-ratio
+       only applies when one axis is auto. Without it the card is a
+       thousand pixels tall.
 
-       THIRD PARTY -- this is the first embed on the site. It loads from
-       substack.com, which privacy.html's "no cookie set by this site"
-       does not cover. See the note in CLAUDE.md.
+       `contain`, not `cover`: the file is square art and cropping it to
+       3:2 beheads the drawing.
+
+       (This slot held the Substack embed from 2026-12-09 until
+       2026-12-11, when Shep gave the card to the CRO session. The
+       iframe and its .ex-embed rules are in git. NOTE that it was the
+       site's only third-party load and the page's only subscribe box --
+       both are gone with it.)
        ------------------------------------------------------------------ */
-    .ex-embed {
+    .ex-card-img {
       display: block;
       width: 100%;
-      max-width: 480px;
-      height: 320px;
-      border: 0;
-      background: transparent;
+      height: auto;
+      aspect-ratio: 3 / 2;
+      object-fit: contain;
+      margin: 0 0 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f3f3f3;
     }
 
 
@@ -584,11 +604,16 @@ permalink: /welcome/
        the surrounding display rules, hence the belt-and-braces. */
     .ex-modal-src { display: none; }
 
-    /* --- the session modal's detail ---------------------------------------
-       The four "what you get" items. They came from the booking
-       section at the foot of the page; that section was removed
-       2026-12-09 (Shep's call), so this modal is now the only place on
-       the page carrying the price and what the hour buys.
+    /* --- the session detail ----------------------------------------------
+       The price, the four "what you get" items and the fine print.
+       They came from the booking section at the foot of the page, which
+       was removed 2026-12-09 (Shep's call).
+
+       Used TWICE since 2026-12-11: by the session modal below, and by
+       the tall card in "Big Projects", which Shep gave the same copy.
+       These rules are shared by both -- they are not scoped to
+       .ex-modal-body, which is why the card can reuse them as they
+       stand.
        ------------------------------------------------------------------ */
     .ex-price { margin: 0 0 16px; font-size: 1.1rem; color: var(--muted); }
     .ex-gets { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; }
@@ -914,7 +939,7 @@ permalink: /welcome/
          the equal-height trick has nothing to equalise -- the rows
          just size to their own copy. */
       .explore-grid { grid-template-columns: minmax(0, 1fr); }
-      .explore-right { grid-template-rows: auto auto; }
+      .explore-stack { grid-template-rows: auto auto; }
       .analytics-grid { grid-template-columns: minmax(0, 1fr); }
       .analytics-right { grid-template-rows: auto auto; }
     }
@@ -1059,23 +1084,7 @@ permalink: /welcome/
 
     <div class="explore-grid">
 
-        <article class="ex-card">
-          <h3>The Real Heroes of Ecommerce Newsletter</h3>
-          <p>This is where it all started - a collection of ramblings about ecommerce, consumer psychology, and conversion rate optimization. It's wildly fun to write and mildly entertaining to read and something you should subscirbe to. It shows up in your inbox irregularly so its always a surprise.</p>
-          <!-- Substack's own embed snippet, pasted 2026-12-09, `src`
-               untouched. Two things added to it: a `title`, because an
-               iframe without one is an unlabelled frame to a screen
-               reader, and `loading="lazy"`, because it is below the fold
-               and third-party. The snippet's inline `style` moved into
-               .ex-embed so the 480 can shrink on a phone. -->
-          <iframe class="ex-embed"
-                  src="https://heroesofecommerce.substack.com/embed?transparent=1"
-                  width="480" height="320"
-                  frameborder="0" scrolling="no" loading="lazy"
-                  title="Subscribe to The Real Heroes of Ecommerce"></iframe>
-        </article>
-
-      <div class="explore-right">
+      <div class="explore-stack">
         <article class="ex-card">
           <!-- Reuses the Snapshot mark already in the repo for
                /cro-strategy/'s header, rather than adding a second copy
@@ -1100,6 +1109,39 @@ permalink: /welcome/
           <a class="ex-link" href="https://apps.shopify.com/idiosync">Go to Shopify App Store <span class="ex-link-arrow" aria-hidden="true">&rarr;</span></a>
         </article>
       </div>
+
+      <!-- The tall card. Shep's call, 2026-12-11: it carries the CRO
+           session -- the same copy the "CRO Session" modal in the
+           section below opens with, so the offer is on the page rather
+           than one click behind a button. The two are now the ONLY
+           places the $150 and the four outcomes are stated, and they
+           say it twice; the modal is still wired to its button and
+           nothing here changed it. If one is edited, edit both.
+
+           It replaced the newsletter card and its Substack embed,
+           which are in git -- that was the page's only subscribe box
+           and the site's only third-party load.
+
+           Same shape as the modal, minus the <h3> it repeats from the
+           card title: picture, price, what the hour buys, the cal.com
+           button, fine print. The art is /hero-booth.png, the same
+           stand-in, until there is a real one. Its alt is empty: the
+           copy beside it says everything it says. -->
+      <article class="ex-card">
+        <h3>Book a Snapshot CRO Session</h3>
+        <img class="ex-card-img" src="/hero-booth.png" width="1000" height="1000" alt="">
+        <p class="ex-price">$150 / 1 hour</p>
+
+        <ul class="ex-gets">
+          <li><strong>A PACE profile of your product&rsquo;s buyer</strong><span>What they expect, how they shop, what makes them buy or leave, and what triggers the sale.</span></li>
+          <li><strong>A read on where shoppers stall</strong><span>From real on-page behavior on that product, not from a hunch or a competitor&rsquo;s site.</span></li>
+          <li><strong>2&ndash;3 hypotheses</strong><span>Each one a reason shoppers aren&rsquo;t converting, tied to something we saw.</span></li>
+          <li><strong>2&ndash;3 tests to run after the call</strong><span>Your roadmap. Run them, keep the winners, then carry what you learn to your other pages.</span></li>
+        </ul>
+
+        <a class="btn btn--primary btn--block" href="https://cal.com/jason-shepherd-fblx2v/snapshot-cro">Book 1:1 CRO Session</a>
+        <p class="ex-fineprint">Pick a time on the next screen. Bring one product.</p>
+      </article>
 
     </div>
   </section>
@@ -1157,10 +1199,12 @@ permalink: /welcome/
          stand-in the app cards used, until there is a real one.
 
          The copy was the booking section at the foot of this page,
-         said once. That section came out 2026-12-09, so this modal is
-         the only place the price and the four outcomes are stated now
-         -- and the cal.com link here and the header pill's are the
-         only two on the page: change one, change both. -->
+         said once. That section came out 2026-12-09, and on 2026-12-11
+         the same copy also went into the tall "Big Projects" card
+         above, which is where most people will read it -- this modal
+         and that card now say it twice, so an edit to one belongs in
+         both. Three cal.com links on the page: here, that card, and
+         the header pill. Change one, change all three. -->
     <div class="ex-modal-src" id="svc-session" hidden>
       <img class="ex-modal-img" src="/hero-booth.png" width="1000" height="1000" alt="">
       <div class="ex-modal-body">
