@@ -155,6 +155,16 @@ being redone later — don't rebuild it from history without asking.
 - `newsletter.html` → `/newsletter/` — newsletter hub (latest issues +
   year-grouped archive, 125 issues). Live, unlisted. On `site.css` since
   2026-11-25; shared 1120 canvas.
+- `watch.html` → `/watch/` — **a draft, added 2026-12-19** (Shep's
+  layout; the URL is Claude's pick and can change). No header, no logo,
+  no footer: a square video, "The Real Heroes of Ecommerce" in Bryndan,
+  a sub, then three 16:9 videos joined by an amber dotted line with a
+  break between each pair where a sentence will go. **Every video, the
+  sub and the three break sentences are placeholders.** It is live but
+  unlisted: nothing links it, `sitemap: false`, and a `noindex` meta —
+  drop both when it is ready. Videos should be self-hosted files, not a
+  YouTube or Loom embed: the public site makes no third-party request,
+  and an embed would make `privacy.html` wrong (see that entry).
 - `cro-strategy.html` → `/cro-strategy/` — the CRO session page. Live
   but unlisted, see above. On `site.css`, which it donated; keeps its
   own `<style>` block for what only it needs.

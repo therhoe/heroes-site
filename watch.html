@@ -1,0 +1,190 @@
+---
+# Draft, 2026-12-19 (Shep's layout). No video files and no copy yet, so
+# nothing links here, it is out of the sitemap, and the page asks search
+# engines not to index it. Drop `sitemap: false` and the robots meta
+# when it is ready. No Liquid in this file -- keep it that way, or check
+# for literal braces before adding any.
+title: The Real Heroes of Ecommerce
+permalink: /watch/
+sitemap: false
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <meta name="robots" content="noindex, follow">
+  <title>The Real Heroes of Ecommerce</title>
+  <link rel="canonical" href="https://therealheroesofecommerce.com/watch/">
+  <link rel="icon" href="/favicon.png" type="image/png">
+  <!-- Same two preloads as the homepage: Space Grotesk for the body,
+       Bryndan Write for the headline. `crossorigin` is required even
+       same-origin, or the browser fetches each file twice. -->
+  <link rel="preload" href="/assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/bryndan-write.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <style>
+    /* ====================================================================
+       /watch/ -- a square video, a headline and a sub, then three videos
+       joined by a dotted line. Shep's layout, 2026-12-19.
+
+       NO header, NO logo, NO footer -- that was the ask. The page is
+       one centred column.
+
+       The dotted line has a BREAK between each pair of videos, and the
+       break is where a sentence will go. The `.link-text` slots are
+       empty on purpose until the copy arrives; they hold their height
+       while empty so the break shows anyway.
+
+       The videos are PLACEHOLDERS. Each `.video` is a box at the right
+       aspect ratio; when a file exists, put a <video> inside it (the
+       comment on the first one shows the markup) and the box sizes it.
+       Self-hosted files, not an embed: the public site makes no
+       third-party request, and an embed would also make privacy.html
+       wrong. See CLAUDE.md before reaching for YouTube or Loom.
+
+       Type: site.css's Space Grotesk for the body, Bryndan Write on the
+       h1 only, as on the homepage. The face ships one weight, so the h1
+       is 400 and scale carries it.
+       ==================================================================== */
+    @font-face {
+      font-family: "Bryndan Write";
+      src: url("/assets/fonts/bryndan-write.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --font-display: "Bryndan Write", var(--font);
+      --col: 600px;             /* the one column everything sits in */
+    }
+
+    main {
+      width: 100%;
+      max-width: calc(var(--col) + 2 * var(--gutter));
+      margin-inline: auto;
+      padding: 56px var(--gutter) 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* ---- videos ------------------------------------------------------
+       The ratio is the only thing that differs: the top one is square
+       (Shep's ask), the three below are 16:9. Set --ratio: 1 / 1 on
+       .steps .video to make them square too. 8px corners, like every
+       other rounded thing in site.css. */
+    .video {
+      position: relative;
+      width: 100%;
+      aspect-ratio: var(--ratio, 16 / 9);
+      margin: 0;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+      background: #fafafa;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+    }
+    .video video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* With a real <video> in the box, the placeholder edge goes. */
+    .video:has(video) { border: 0; background: none; }
+    .video-label { font-size: 0.95rem; color: var(--muted); }
+
+    .video-top { --ratio: 1 / 1; max-width: 440px; }
+
+    /* ---- headline and sub ------------------------------------------- */
+    h1 {
+      margin: 48px 0 16px;
+      font-family: var(--font-display);
+      font-synthesis-weight: none;
+      font-weight: 400;
+      font-size: clamp(2.2rem, 5.4vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      max-width: 46ch;
+      margin: 0;
+      font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+      line-height: 1.6;
+    }
+
+    /* ---- the three, and the line between them -----------------------
+       .steps is a column: video, link, video, link, video. A .link is a
+       dotted segment, the text slot, another dotted segment -- so the
+       line breaks exactly where the sentence sits. Amber, because the
+       homepage's PACE connector is amber: one line language per site.
+       3px dots, not 2 -- amber is light on white and 2px dots fade. */
+    .steps {
+      width: 100%;
+      margin-top: 64px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .link::before,
+    .link::after {
+      content: "";
+      width: 0;
+      height: 56px;
+      border-left: 3px dotted var(--accent);
+    }
+    .link-text {
+      max-width: 36ch;
+      min-height: 1.6em;        /* the break, even while empty */
+      margin: 14px 0;
+      font-size: 1.05rem;
+    }
+
+    @media (max-width: 600px) {
+      main { padding-top: 32px; }
+      h1 { margin-top: 36px; }
+      .steps { margin-top: 48px; }
+      .link::before,
+      .link::after { height: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <figure class="video video-top">
+      <!-- When the file exists, replace the label with:
+           <video src="/assets/video/intro.mp4" controls playsinline preload="metadata"></video>
+           Use `autoplay muted loop` instead of `controls` if it should
+           play on its own -- browsers only autoplay muted video. -->
+      <span class="video-label">Video</span>
+    </figure>
+
+    <h1>The Real Heroes of Ecommerce</h1>
+    <!-- Placeholder: Shep's sub goes here. -->
+    <p class="sub">Subtext goes here.</p>
+
+    <section class="steps" aria-label="Videos">
+      <figure class="video"><span class="video-label">Video 1</span></figure>
+
+      <div class="link"><p class="link-text"></p></div>
+
+      <figure class="video"><span class="video-label">Video 2</span></figure>
+
+      <div class="link"><p class="link-text"></p></div>
+
+      <figure class="video"><span class="video-label">Video 3</span></figure>
+    </section>
+  </main>
+</body>
+</html>
