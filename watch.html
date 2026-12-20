@@ -1,9 +1,9 @@
 ---
-# Draft, 2026-12-19 (Shep's layout). No video files and no copy yet, so
-# nothing links here, it is out of the sitemap, and the page asks search
-# engines not to index it. Drop `sitemap: false` and the robots meta
-# when it is ready. No Liquid in this file -- keep it that way, or check
-# for literal braces before adding any.
+# Draft, 2026-12-19 (Shep's layout). Nothing links here, it is out of
+# the sitemap, and the page asks search engines not to index it. Drop
+# `sitemap: false` and the robots meta when it is ready. No Liquid in
+# this file -- keep it that way, or check for literal braces before
+# adding any.
 title: The Real Heroes of Ecommerce
 permalink: /watch/
 sitemap: false
@@ -26,26 +26,27 @@ sitemap: false
   <link rel="stylesheet" href="/assets/css/site.css">
   <style>
     /* ====================================================================
-       /watch/ -- a square video, a headline and a sub, then three videos
-       joined by a dotted line. Shep's layout, 2026-12-19.
+       /watch/ -- a headline, Shep's four paragraphs, then three videos
+       joined by a dotted line. Shep's layout, 2026-12-19; reworked
+       2026-12-20 when his text arrived.
 
-       NO header, NO logo, NO footer -- that was the ask. The page is
-       one centred column.
+       NO header, NO logo, NO footer -- that was the ask. One column.
+
+       There USED to be a square video above the headline. Shep took it
+       out on 2026-12-20: his text is long enough to open the page on
+       its own ("it's not necessary now"). It is in git at e55a755.
 
        The dotted line has a BREAK between each pair of videos, and the
        break is where a sentence will go. The `.link-text` slots are
        empty on purpose until the copy arrives; they hold their height
        while empty so the break shows anyway.
 
-       The TOP video is real; the three below are still PLACEHOLDERS.
-       Each `.video` is a box at the right aspect ratio; put a <video>
-       inside it (the top one shows the markup) and the box sizes and
-       crops it.
-
-       The top video is loaded from cdn.shopify.com, by Shep's choice
-       (2026-12-19) over copying it into the repo. That makes this the
-       public site's FIRST third-party request, which privacy.html does
-       not mention -- its wording is Shep's call, flagged in CLAUDE.md.
+       All three videos are the SAME file for now, and it is loaded from
+       cdn.shopify.com by Shep's choice (2026-12-19: not copied into the
+       repo). That is the public site's one third-party request, which
+       privacy.html does not mention -- its wording is Shep's call,
+       flagged in CLAUDE.md. Same URL three times, so the browser shares
+       one cached copy rather than fetching it thrice.
 
        Type: site.css's Space Grotesk for the body, Bryndan Write on the
        h1 only, as on the homepage. The face ships one weight, so the h1
@@ -67,60 +68,31 @@ sitemap: false
       width: 100%;
       max-width: calc(var(--col) + 2 * var(--gutter));
       margin-inline: auto;
-      padding: 56px var(--gutter) 100px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
+      padding: 80px var(--gutter) 100px;
     }
 
-    /* ---- videos ------------------------------------------------------
-       The ratio is the only thing that differs: the top one is square
-       (Shep's ask), the three below are 16:9. Set --ratio: 1 / 1 on
-       .steps .video to make them square too. 8px corners, like every
-       other rounded thing in site.css. */
-    .video {
-      position: relative;
-      width: 100%;
-      aspect-ratio: var(--ratio, 16 / 9);
-      margin: 0;
-      border: 1px dashed var(--line);
-      border-radius: 8px;
-      background: #fafafa;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-    }
-    .video video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    /* With a real <video> in the box, the placeholder edge goes. */
-    .video:has(video) { border: 0; background: none; }
-    .video-label { font-size: 0.95rem; color: var(--muted); }
-
-    .video-top { --ratio: 1 / 1; max-width: 440px; }
-
-    /* ---- headline and sub ------------------------------------------- */
+    /* ---- headline and the text under it -----------------------------
+       Smaller than the first draft's (Shep's ask, 2026-12-20): with four
+       paragraphs under it the headline is a title, not a hero. Centred,
+       like the column of videos it heads; the paragraphs are flush left,
+       because four paragraphs centred are hard to read -- every line
+       starts somewhere new. */
     h1 {
-      margin: 48px 0 16px;
+      margin: 0 0 32px;
+      text-align: center;
       font-family: var(--font-display);
       font-synthesis-weight: none;
       font-weight: 400;
-      font-size: clamp(2.2rem, 5.4vw, 3.4rem);
-      line-height: 1.08;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      line-height: 1.1;
       letter-spacing: -0.02em;
     }
-    .sub {
-      max-width: 46ch;
-      margin: 0;
-      font-size: clamp(1.05rem, 1.5vw, 1.18rem);
-      line-height: 1.6;
+    .intro p {
+      margin: 0 0 18px;
+      font-size: 1.05rem;
+      line-height: 1.7;
     }
+    .intro p:last-child { margin-bottom: 0; }
 
     /* ---- the three, and the line between them -----------------------
        .steps is a column: video, link, video, link, video. A .link is a
@@ -129,11 +101,26 @@ sitemap: false
        homepage's PACE connector is amber: one line language per site.
        3px dots, not 2 -- amber is light on white and 2px dots fade. */
     .steps {
-      width: 100%;
       margin-top: 64px;
       display: flex;
       flex-direction: column;
       align-items: center;
+    }
+    /* 16:9, which is what the video is (1280x720), so nothing is
+       cropped. object-fit: cover is there for the day a different file
+       goes in. 8px corners, like every other rounded thing here. */
+    .video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin: 0;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .video video {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
     .link {
       display: flex;
@@ -151,12 +138,13 @@ sitemap: false
       max-width: 36ch;
       min-height: 1.6em;        /* the break, even while empty */
       margin: 14px 0;
+      text-align: center;
       font-size: 1.05rem;
     }
 
     @media (max-width: 600px) {
-      main { padding-top: 32px; }
-      h1 { margin-top: 36px; }
+      main { padding-top: 48px; }
+      h1 { margin-bottom: 24px; }
       .steps { margin-top: 48px; }
       .link::before,
       .link::after { height: 40px; }
@@ -165,28 +153,34 @@ sitemap: false
 </head>
 <body>
   <main>
-    <figure class="video video-top">
-      <!-- Served from Shopify's CDN, not this site (Shep's call,
-           2026-12-19: "dont download"). That is the public site's one
-           third-party request -- see the note at the top. Muted so it
-           can autoplay; the square box crops it with object-fit. -->
-      <video src="https://cdn.shopify.com/videos/c/o/v/d265073fbc8547b285a13cdb023b2e87.mp4" autoplay muted loop playsinline></video>
-    </figure>
-
     <h1>The Real Heroes of Ecommerce</h1>
-    <!-- Placeholder: Shep's sub goes here. -->
-    <p class="sub">Subtext goes here.</p>
+
+    <!-- Shep's, 2026-12-20, verbatim apart from three typo fixes (see
+         CLAUDE.md): "the interact" -> "they interact", "were build" ->
+         "were built", "its something" -> "it's something". -->
+    <div class="intro">
+      <p>The philosophy behind all of this is that the real heroes are your customers. Without them, there is no business. And therefore, we should be paying more attention to what they do, what they think, and how they interact with your business than all of the noise and “expert” advice spouted online.</p>
+      <p>My specialty, conversion rate optimization, is a blend of tech and psychology that is rooted in research. We might start and end with analytics, but everything in the middle is psychology. Our ability to understand the customers, the real heroes, is what makes our work useful to businesses.</p>
+      <p>I started to build my own research tools — the Shopify apps you’ll find below — because there was a lack of CRO tools that were built specifically for ecommerce on Shopify. One is for quantitative research, one is for qualitative research, and the last one is an email app. And I will explain why that relates to CRO later.</p>
+      <p>If you ever need to chat about CRO, reach out. And if it’s something you are incorporating into your own business, use the tools below. They make things a lot easier.</p>
+    </div>
 
     <section class="steps" aria-label="Videos">
-      <figure class="video"><span class="video-label">Video 1</span></figure>
+      <figure class="video">
+        <video src="https://cdn.shopify.com/videos/c/o/v/d265073fbc8547b285a13cdb023b2e87.mp4" autoplay muted loop playsinline></video>
+      </figure>
 
       <div class="link"><p class="link-text"></p></div>
 
-      <figure class="video"><span class="video-label">Video 2</span></figure>
+      <figure class="video">
+        <video src="https://cdn.shopify.com/videos/c/o/v/d265073fbc8547b285a13cdb023b2e87.mp4" autoplay muted loop playsinline></video>
+      </figure>
 
       <div class="link"><p class="link-text"></p></div>
 
-      <figure class="video"><span class="video-label">Video 3</span></figure>
+      <figure class="video">
+        <video src="https://cdn.shopify.com/videos/c/o/v/d265073fbc8547b285a13cdb023b2e87.mp4" autoplay muted loop playsinline></video>
+      </figure>
     </section>
   </main>
 </body>

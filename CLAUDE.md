@@ -157,16 +157,24 @@ being redone later — don't rebuild it from history without asking.
   2026-11-25; shared 1120 canvas.
 - `watch.html` → `/watch/` — **a draft, added 2026-12-19** (Shep's
   layout; the URL is Claude's pick and can change). No header, no logo,
-  no footer: a square video, "The Real Heroes of Ecommerce" in Bryndan,
-  a sub, then three 16:9 videos joined by an amber dotted line with a
-  break between each pair where a sentence will go. **The top video is
-  real; the three below, the sub and the three break sentences are
-  placeholders.** It is live but unlisted: nothing links it,
+  no footer: "The Real Heroes of Ecommerce" in Bryndan, Shep's four
+  paragraphs (2026-12-20), then three 16:9 videos joined by an amber
+  dotted line with a break between each pair where a sentence will go.
+  **The two break sentences are the only placeholders left**, and all
+  three videos are the same file until there are three.
+  The page opened on a **square video** until 2026-12-20, when Shep took
+  it out because his text now opens the page; it is in git at
+  `e55a755`. The h1 came down in size at the same time.
+  **Typos fixed in his text**, flagged here per Style: "how the
+  interact" → "how they interact" (missing word), "were build" →
+  "were built", "its something" → "it's something". Everything else is
+  verbatim, including "the Shopify apps you'll find below", which the
+  videos stand in for.
+  It is live but unlisted: nothing links it,
   `sitemap: false`, and a `noindex` meta — drop both when it is ready.
-  **The top video plays straight from `cdn.shopify.com`** (Shep's call,
+  **The videos play straight from `cdn.shopify.com`** (Shep's call,
   2026-12-19: he said not to download it into the repo). Muted,
-  autoplaying, looping, no controls, cropped to the square by
-  `object-fit: cover`. **That is the public site's first third-party
+  autoplaying, looping, no controls. **That is the public site's first third-party
   request since the fonts were self-hosted**, so "no page of the public
   site makes any third-party request" (under `privacy.html` and Style)
   is no longer true of `/watch/`, and `privacy.html` does not mention
