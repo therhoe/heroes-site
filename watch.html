@@ -37,12 +37,15 @@ sitemap: false
        empty on purpose until the copy arrives; they hold their height
        while empty so the break shows anyway.
 
-       The videos are PLACEHOLDERS. Each `.video` is a box at the right
-       aspect ratio; when a file exists, put a <video> inside it (the
-       comment on the first one shows the markup) and the box sizes it.
-       Self-hosted files, not an embed: the public site makes no
-       third-party request, and an embed would also make privacy.html
-       wrong. See CLAUDE.md before reaching for YouTube or Loom.
+       The TOP video is real; the three below are still PLACEHOLDERS.
+       Each `.video` is a box at the right aspect ratio; put a <video>
+       inside it (the top one shows the markup) and the box sizes and
+       crops it.
+
+       The top video is loaded from cdn.shopify.com, by Shep's choice
+       (2026-12-19) over copying it into the repo. That makes this the
+       public site's FIRST third-party request, which privacy.html does
+       not mention -- its wording is Shep's call, flagged in CLAUDE.md.
 
        Type: site.css's Space Grotesk for the body, Bryndan Write on the
        h1 only, as on the homepage. The face ships one weight, so the h1
@@ -163,11 +166,11 @@ sitemap: false
 <body>
   <main>
     <figure class="video video-top">
-      <!-- When the file exists, replace the label with:
-           <video src="/assets/video/intro.mp4" controls playsinline preload="metadata"></video>
-           Use `autoplay muted loop` instead of `controls` if it should
-           play on its own -- browsers only autoplay muted video. -->
-      <span class="video-label">Video</span>
+      <!-- Served from Shopify's CDN, not this site (Shep's call,
+           2026-12-19: "dont download"). That is the public site's one
+           third-party request -- see the note at the top. Muted so it
+           can autoplay; the square box crops it with object-fit. -->
+      <video src="https://cdn.shopify.com/videos/c/o/v/d265073fbc8547b285a13cdb023b2e87.mp4" autoplay muted loop playsinline></video>
     </figure>
 
     <h1>The Real Heroes of Ecommerce</h1>

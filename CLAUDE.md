@@ -159,12 +159,19 @@ being redone later — don't rebuild it from history without asking.
   layout; the URL is Claude's pick and can change). No header, no logo,
   no footer: a square video, "The Real Heroes of Ecommerce" in Bryndan,
   a sub, then three 16:9 videos joined by an amber dotted line with a
-  break between each pair where a sentence will go. **Every video, the
-  sub and the three break sentences are placeholders.** It is live but
-  unlisted: nothing links it, `sitemap: false`, and a `noindex` meta —
-  drop both when it is ready. Videos should be self-hosted files, not a
-  YouTube or Loom embed: the public site makes no third-party request,
-  and an embed would make `privacy.html` wrong (see that entry).
+  break between each pair where a sentence will go. **The top video is
+  real; the three below, the sub and the three break sentences are
+  placeholders.** It is live but unlisted: nothing links it,
+  `sitemap: false`, and a `noindex` meta — drop both when it is ready.
+  **The top video plays straight from `cdn.shopify.com`** (Shep's call,
+  2026-12-19: he said not to download it into the repo). Muted,
+  autoplaying, looping, no controls, cropped to the square by
+  `object-fit: cover`. **That is the public site's first third-party
+  request since the fonts were self-hosted**, so "no page of the public
+  site makes any third-party request" (under `privacy.html` and Style)
+  is no longer true of `/watch/`, and `privacy.html` does not mention
+  it. **Flagged to Shep 2026-12-19, wording not yet given** — it is
+  his call, per that entry.
 - `cro-strategy.html` → `/cro-strategy/` — the CRO session page. Live
   but unlisted, see above. On `site.css`, which it donated; keeps its
   own `<style>` block for what only it needs.
