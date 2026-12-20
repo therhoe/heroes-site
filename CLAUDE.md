@@ -156,8 +156,11 @@ being redone later — don't rebuild it from history without asking.
   year-grouped archive, 125 issues). Live, unlisted. On `site.css` since
   2026-11-25; shared 1120 canvas.
 - `watch.html` → `/watch/` — **a draft, added 2026-12-19** (Shep's
-  layout; the URL is Claude's pick and can change). No header, no logo,
-  no footer: "The Real Heroes of Ecommerce" in Bryndan, Shep's four
+  layout; the URL is Claude's pick and can change). **The homepage's
+  header** (wordmark, "Book 1:1 CRO Session" pill in Bryndan, the same
+  420px phone sizes) since 2026-12-20 at Shep's ask — it launched with
+  none; a change to that header on `index.html` belongs here too. No
+  footer. Then "The Real Heroes of Ecommerce" in Bryndan, Shep's four
   paragraphs (2026-12-20), then three 16:9 videos joined by an amber
   dotted line with a break between each pair where a sentence will go.
   **The two break sentences are the only placeholders left**, and all

@@ -30,7 +30,12 @@ sitemap: false
        joined by a dotted line. Shep's layout, 2026-12-19; reworked
        2026-12-20 when his text arrived.
 
-       NO header, NO logo, NO footer -- that was the ask. One column.
+       The HOMEPAGE'S HEADER (RHOE wordmark, "Book 1:1 CRO Session"
+       pill), added 2026-12-20 at Shep's ask -- the page launched with
+       no header and no logo. Same markup as index.html's, same Bryndan
+       pill, same 420px phone sizes; a change to one is a change to
+       both. Still NO footer. The column below is one 600px measure;
+       the header uses site.css's 1120 .wrap like every other page.
 
        There USED to be a square video above the headline. Shep took it
        out on 2026-12-20: his text is long enough to open the page on
@@ -64,11 +69,17 @@ sitemap: false
       --col: 600px;             /* the one column everything sits in */
     }
 
+    /* Bryndan on the headline and the header pill, as on the homepage. */
+    h1, .site-nav a {
+      font-family: var(--font-display);
+      font-synthesis-weight: none;
+    }
+
     main {
       width: 100%;
       max-width: calc(var(--col) + 2 * var(--gutter));
       margin-inline: auto;
-      padding: 80px var(--gutter) 100px;
+      padding: 64px var(--gutter) 100px;
     }
 
     /* ---- headline and the text under it -----------------------------
@@ -80,8 +91,6 @@ sitemap: false
     h1 {
       margin: 0 0 32px;
       text-align: center;
-      font-family: var(--font-display);
-      font-synthesis-weight: none;
       font-weight: 400;
       font-size: clamp(1.8rem, 4vw, 2.4rem);
       line-height: 1.1;
@@ -142,8 +151,13 @@ sitemap: false
       font-size: 1.05rem;
     }
 
+    @media (max-width: 420px) {
+      /* The homepage's phone sizes for the same header. */
+      .brand img { width: 170px; }
+      .site-nav a.cta { height: 40px; }
+    }
     @media (max-width: 600px) {
-      main { padding-top: 48px; }
+      main { padding-top: 40px; }
       h1 { margin-bottom: 24px; }
       .steps { margin-top: 48px; }
       .link::before,
@@ -152,6 +166,19 @@ sitemap: false
   </style>
 </head>
 <body>
+  <header class="site-header">
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="/" aria-label="The Real Heroes of Ecommerce home">
+          <img src="/logo.png" alt="The Real Heroes of Ecommerce" width="1000" height="225">
+        </a>
+        <nav class="site-nav">
+          <a class="cta" href="https://cal.com/jason-shepherd-fblx2v/snapshot-cro">Book 1:1 CRO Session</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
   <main>
     <h1>The Real Heroes of Ecommerce</h1>
 
