@@ -151,10 +151,11 @@ sitemap: false
       font-size: 1.05rem;
     }
 
-    @media (max-width: 420px) {
-      /* The homepage's phone sizes for the same header. */
-      .brand img { width: 170px; }
-      .site-nav a.cta { height: 40px; }
+    @media (max-width: 480px) {
+      /* Same as index.html's header. */
+      .site-header .bar { gap: 10px; }
+      .brand img { width: 150px; max-width: 39vw; }
+      .site-nav a.cta { height: 40px; padding: 0 9px; font-size: 0.85rem; }
     }
     @media (max-width: 600px) {
       main { padding-top: 40px; }

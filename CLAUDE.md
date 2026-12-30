@@ -12,24 +12,21 @@ Always `git pull` before starting — Shep edits and commits from his own machin
 Marketing site for a boutique CRO agency (Shep + one other person), built
 around the Snapshot CRO Shopify app.
 
-**The homepage is what used to be `/welcome/`** (Shep's call,
-2026-12-11). `welcome.html` was `git mv`d onto `index.html`, so the
-homepage is now the full page described under `index.html` below: hero
-with the RHOE wordmark and "Get psyched" art, bio card, The Goods, The
-Customers Are The Real Heroes, PACE, Data Analytics, logo marquee,
-shared footer. **`/welcome/` no longer responds** — the content moved
-rather than being copied, so there is one URL and not two. Nothing on
-the site had linked to it.
+**The homepage was cut down 2026-12-29** (Shep's call: "tighter layout
+and less content"): hero, three app cards, email signup, footer. See
+`index.html` under Pages. The long page it replaced (bio card, The
+Goods, PACE, Data Analytics, logo marquee, modals) is in git at
+`4aa2273`; it had been `/welcome/` until 2026-12-11. `/welcome/` does
+not respond.
 
-That replaced **the comic page**, which was the homepage from 2026-12-06
+The `/welcome/` version replaced **the comic page**, which was the homepage from 2026-12-06
 to 2026-12-11: `comic-optimize-it-later.png`, one line of copy, a "Go to
 newsletter" button to Substack, a header with the wordmark and a
 "Contact me" link to LinkedIn, a small privacy link, and nothing else —
 set end to end in Bryndan Write. It is in git, the PNG is still in the
 repo, and it in turn had replaced the 2026-10-26 one-pager (the booth
 drawing, "CRO is a test", Shep's letter and three text links) the same
-way. The homepage has now been three different pages in seven weeks;
-before rebuilding it a fourth time, ask.
+way. The homepage changes often; before rebuilding it again, ask.
 
 **Live but deliberately unlisted**: `/newsletter/` (the hub and all 125
 issues), `/workshop/*` and `/cro-strategy/`. They keep working for
@@ -186,200 +183,24 @@ being redone later — don't rebuild it from history without asking.
 - `cro-strategy.html` → `/cro-strategy/` — the CRO session page. Live
   but unlisted, see above. On `site.css`, which it donated; keeps its
   own `<style>` block for what only it needs.
-- `index.html` → `/` — **the homepage since 2026-12-11** (Shep's call),
-  when `welcome.html` was `git mv`d onto it and `/welcome/` stopped
-  responding. Everything below is as it was written for `/welcome/`,
-  and still describes the page; only the URL changed. Its head was
-  updated in the move: empty front matter (Liquid has to run for the
-  footer include), `<title>` is the site name, canonical is `/`, and the
-  meta description's "three Shopify apps" became two, which is what
-  Shep's own hero copy on the page says.
-  It **started as a copy of
-  `cro-strategy.html`**, taken 2026-12-09 (Shep's call) to be changed
-  over gradually. It has already moved
-  on from the copy in four places:
-  - **The hero.** The RHOE wordmark (`logo.png`) instead of Snapshot's,
-    the "Welcome Heroes!" h1, Shep's scope-creep paragraph, and **no
-    buttons**. The copy was rewritten by Shep 2026-12-11 (the earlier
-    "Welcome to The RHOE" / "still lettering" version is in git; note
-    this one says **two** public Shopify apps where that said three —
-    his number). The right-hand column is **`get-psyched.png`, flat on
-    the page**: Shep's call, 2026-12-11, it took the place of the bio
-    card, which moved down into a section of its own (next bullet). No
-    card, no border, no shadow, no white fill — the PNG is opaque white
-    already, so a frame would box nothing. Don't copy the comic page's
-    fill-and-hairline treatment onto it (that page is gone, but the
-    pattern is in git and may get cited): the comic PNG is transparent
-    and this one isn't. The grid is centred, not
-    `start`-aligned.
-    It had two buttons, "Skip to the apps" and "Contact Shep"; they
-    were hrefless, wired up on 2026-12-09, and removed a few hours later
-    the same day at Shep's request. The `.btn-row` went with them rather
-    than being left empty, and so did the `#apps` id and its
-    `scroll-margin-top`, which existed only as that button's target.
-    All of it is in git. Because the mark is the two-line
-    `logo.png`, this page does NOT carry `/cro-strategy/`'s 190px
-    `.brand img` override — it takes site.css's 240px, and 170px on a
-    phone. Don't copy that override back in.
-  - **The bio card is the page's SECOND section** (Shep's call,
-    2026-12-11), between the hero and The Goods, where it used to be
-    a sidebar in the hero. Same styling, different shape: a
-    full-measure row, photo on the left (104px) and the copy beside it
-    in `.bio-body`, capped at 70ch so one short paragraph doesn't run
-    the whole 1120. It stacks under 600px. `.bio-head` is gone with the
-    move. Its name line is `.bio-name` — **"It's me, Shep"** as of
-    2026-12-11, replacing the "← Shep" that pointed at the photo beside
-    it; the `.bio-arrow` span and its `--font` pinning went with it, so
-    nothing on this page needs the U+2190 fallback any more. (The
-    two-line role list `.bio-titles` it all replaced went 2026-12-09;
-    its dead CSS came out 2026-12-11.) The bio paragraph is Shep's
-    "stumbling through ecommerce since 2014" copy, not the CRO page's.
-  - **A 60/40 `.explore` section** — **"The Goods"** (Shep's call,
-    2026-12-11; it was "Big Projects" from 2026-12-09 and "L'entrée"
-    before that) under the bio card (Shep's
-    call, 2026-12-09): two stacked cards and one tall one.
-    **The sides swapped 2026-12-11** (Shep's call): the two app cards
-    are the LEFT column (`.explore-stack`, renamed from
-    `.explore-right`) and the tall card is on the right, so the grid is
-    `2fr`/`3fr` where it was `3fr`/`2fr` — fractions, not percentages,
-    or the 24px gap overflows. Data Analytics below is still tall-left,
-    so the two no longer mirror each other, which is the point.
-    All three cards are real; nothing in this
-    section is placeholder any more. The two app cards are **titled
-    by a product wordmark**, Snapshot CRO and Idiosync, each an `<img>`
-    inside its `<h3>` rather than a bare image — the heading carries the
-    card in the document outline and the alt text is the title for
-    anyone who cannot see the mark. Both are sized by WIDTH (140px), not
-    height: the two marks share a canvas but not their proportions, so
-    matching heights would leave the titles visibly different lengths.
-    Each ends in an `.ex-link` out to that app's Shopify App Store
-    listing (`/snapshot-cro`, `/idiosync`). Its `&rarr;` is wrapped in
-    `.ex-link-arrow` and pinned to `--font` — `.ex-link` is in the
-    `--font-display` list and U+2192 is outside the Bryndan subset.
-    These cards' own modals are **gone** (Shep's call, 2026-12-09): they
-    link straight out instead. The `<dialog>` itself came back hours
-    later for the CRO Services buttons — see that bullet — so the page
-    does run script again, but nothing in `.explore` uses it.
-    The **tall card is the CRO session** as of 2026-12-11 (Shep's
-    call): a **"CRO Sessions" headline**, the four `.ex-gets` outcomes
-    the "CRO Session" modal below also carries, the cal.com button and
-    the fine print. The picture and the **$150 price came out** the
-    same day (Shep's call, second pass) — the price is stated once
-    again, in the modal only. The outcomes are the part said twice;
-    the modal is still wired to its button, so edit one, edit both.
-    There are **three cal.com links** on the page — this card, the
-    modal, the header pill.
-    Its headline is set TEXT where the two app cards are titled by
-    wordmarks, because the service has no mark. Shep asked for bold and
-    it cannot be bold: `--font-display` ships one weight with
-    `font-synthesis-weight: none`, so size carries it (1.6rem). It is
-    selected as `.ex-card h3.ex-card-head` — a bare class loses to
-    `.ex-card h3` on specificity, whatever the source order.
-    That card held the **newsletter copy and a live Substack embed**
-    (`.ex-embed`) from 2026-12-09 until 2026-12-11, when it was
-    replaced wholesale. It is in git. Two things went with it: the
-    page's only subscribe box, and the site's only third-party load —
-    so the `privacy.html` staleness flagged under that page below is
-    **resolved by deletion**, not by a wording change.
-  - **Bryndan Write on headings and buttons** (Shep's call,
-    2026-12-09), via `--font-display`, with the font preloaded. Body
-    copy stays Space Grotesk. The face ships ONE weight and
-    `font-synthesis-weight: none` is set with it, so every
-    `font-weight: 700` here renders regular — hierarchy is size, not
-    weight, and a heading cannot be fixed by adding weight. `.eyebrow`
-    is deliberately excluded. See Style for the rest of the font's
-    gotchas.
-
-  - **The `.says` section is now "The Customers Are The Real Heroes"**
-    (Shep's call, 2026-12-11 — his capitalisation, verbatim; it was
-    "CRO Services" from 2026-12-09 and "What clients say…" before
-    that). Under the heading:
-    Shep's PACE intro paragraph, then `.svc-grid`, a 2x2 of what the
-    work covers. That grid is a real `<ul>` with `list-style` dropped
-    and the marker drawn as an amber `::before` square — `--accent`
-    cannot carry text, but it is fine as a block of colour. The two
-    client quotes that used to be the whole section were **removed
-    2026-12-09** (Shep's call) along with the timeline and the booking
-    section below — see the last bullet. Under the grid are **two buttons that open a
-    modal**, "Contact me" and "CRO Session" (Shep's call, 2026-12-09).
-    They are `<button>`, not `<a>`: they open something on this page
-    rather than going anywhere. They share ONE `<dialog>`, filled by
-    cloning the trigger's own `.ex-modal-src` block — the same machinery
-    the app cards used before it was deleted that morning and restored
-    for these. Two things to know about it: the `close` handler's
-    `dlg.open` guard is load-bearing (`close` is dispatched
-    asynchronously, so closing one modal and opening another would
-    otherwise wipe the slot the new open had just filled), and
-    `.ex-modal-body h3` carries a right padding because the contact
-    modal has no image and its heading would otherwise sit under the
-    close button. The session modal's copy came from the booking
-    section at the foot of the page; now that that section is gone,
-    **the modal is the only place on the homepage that states the $150
-    price** or what the hour buys (the tall card in The Goods carries
-    the four outcomes, but not the price). The section ends on those
-    two buttons: `.says`' bottom padding is back to 44, the marquee
-    having moved out. **This is the first change below the hero that
-    `/cro-strategy/` does not get**, so the two pages have genuinely
-    started to diverge here.
-
-  - **The logo marquee is the LAST thing on the page** (Shep's call,
-    2026-12-11), its own `.logos wrap` section under Data Analytics.
-    It sat under the hero from 2026-11-25, moved inside `.says` on
-    2026-12-09 (on a scoped `.says .logos` 48/36, now gone), and came
-    out here. Spacing is the unscoped `.logos` rule again, 96 above and
-    100 below — that 100 is the air that used to reach the footer from
-    `.analytics`, which now carries none.
-
-  - **The PACE section is a linear run, not cards** (Shep's call,
-    2026-12-09). It was a 2x2 of four bordered cards, each with a 56px
-    letter tile beside the text; it is now an `<ol class="pace-grid">`
-    built on the same geometry as the `.steps` timeline that sat
-    directly above it, which was the point — the two sections were read
-    one after the other and were saying the same thing in two voices.
-    (That timeline has since been removed, see below; the run keeps its
-    shape, which was the better of the two.) The letter tile
-    IS the node (40px, so four columns leave room for the copy), and
-    the connector runs tile to tile. Stacked, it becomes a rail drawn on
-    the item rather than the node, exactly as `.steps` did, and for the
-    same reason: a 40px tile cannot reach a neighbour that is however
-    tall the copy is. One deliberate difference from `.steps`: **every
-    tile stays amber.** `.steps` darkens its last dot because that run
-    ends somewhere ("you leave with"); P, A, C and E are four aspects of
-    one journey, not four stops with a destination. The copy is
-    unchanged from the card version. `/cro-strategy/` keeps the cards,
-    and the `.steps` rules are gone from this file.
-
-  - **Three sections were cut, 2026-12-09** (Shep's call): the two
-    client quotes that closed `.says`, the whole "Pick a product, pick
-    an hour" four-step timeline (`.cover` / `.steps`, and the
-    `#what-we-cover` anchor with it), and the "What you get out of the
-    call" + $150 booking section (`.outcome`) at the foot. Their CSS
-    went with them; `.btn--block` survived because the session modal's
-    booking button uses it. All of it is in git, and all of it is still
-    on `/cro-strategy/` — don't "restore" it here from that page.
-    `.analytics` is the last section now and carries 100px of bottom
-    padding, which is what `.outcome` used to give the footer. (That
-    bottom padding moved to the marquee 2026-12-11, when the band went
-    under this section.)
-
-  - **The Loom walkthrough is gone, 2026-12-11** (Shep's call: "no use
-    here"). It closed Data Analytics — a 16:9 `.video` figure embedding
-    the same recording the standalone snapshot site uses, share id
-    `8635dcac40f84cc8bc35df5056b1b7d1`. The figure and its CSS are in
-    git, the recording is untouched, and `/cro-strategy/` still embeds
-    it. It was the page's last third-party frame; the Substack embed,
-    the other one, went the same day, so the homepage loads nothing
-    off-site again.
-
-  Everything else under the hero — Data Analytics, less the video — and
-  the header's cal.com pill are
-  still the CRO page's, on purpose. The marquee's *markup* is still the
-  CRO page's too, but it sits somewhere else on this page now. So **the
-  two files still share markup below the hero**: a fix there
-  that isn't in the areas above almost certainly belongs in both —
-  for the marquee, the contents yes, the placement no.
-  The page's own `<style>` block carries long notes on each of these
-  decisions; read them before editing it.
+- `index.html` → `/` — **the homepage, rebuilt short 2026-12-29** (Shep's
+  layout). Top to bottom:
+  - **Header** unchanged: wordmark, "Book 1:1 CRO Session" pill. Its
+    phone sizes now start at 480px, because the 420px ones overflowed;
+    `watch.html` carries the same block.
+  - **Hero**: h1, Shep's 2026-12-11 paragraph less its last two
+    sentences, then his photo with a "Contact me" mailto button to its
+    right. The button is contact rather than booking because the pill
+    already books. `shep.jpg` is 200x200, so 104px is the most it takes.
+  - **Apps for CROs**: three `.card`s, across on desktop and stacked
+    below 800px. Snapshot and Idiosync keep their wordmarks, copy and
+    App Store links. **Sitegeist is a PLACEHOLDER**: Snapshot's logo standing in, and
+    Claude's line, no link. It needs Shep's copy, a URL and a mark.
+  - **Get the newsletter**: `_includes/subscribe-email.html`, restyled
+    in the page as `/newsletter/` does. Heading is Claude's.
+  - Shared footer. The page has no script of its own.
+  Bryndan Write is on headings and buttons via `--font-display`; body
+  copy is Space Grotesk. The $150 price is now only on `/cro-strategy/`.
 
 ## Assets (root, all transparent PNG, Shep's own art)
 
@@ -414,13 +235,14 @@ being redone later — don't rebuild it from history without asking.
   optimization" sign and white panels. Was the homepage drawing
   2026-10-26 → 2026-12-06. Unused now but kept.
 - `get-psyched.png` — 1000x1000, pixel-art superhero under hand-lettered
-  "Get psyched". **The homepage's hero art**, added 2026-12-11. The one
+  "Get psyched". The homepage's hero art 2026-12-11 to
+  2026-12-29; unused now but kept. The one
   art file here that is **opaque, not transparent** (24-bit, white
   background) — which is why it sits flat on the page with no frame.
   The lettering is in the drawing, so the alt text carries it.
 - `hero-booth.png` — the earlier booth, yellow panels and an "ANALYTICS /
-  Help 5¢" sign. **In use** as the stand-in art in the homepage's "CRO
-  Session" modal, until there is a real one. (It was the `.explore`
+  Help 5¢" sign. Unused since the homepage's
+  modals went 2026-12-29, but kept. (It was the `.explore`
   modals' art earlier on 2026-12-09, was briefly unused when those were
   deleted, came back the same day, and spent a few hours in the tall
   "The Goods" card on 2026-12-11 before Shep took the picture out of
@@ -487,10 +309,8 @@ Grotesk v22, Spectral v15) — the swap changed no rendering.
   `ab3aebc`.
 - `_includes/subscribe-email.html` is the email-capture form (posts email
   only to the same Apps Script endpoint as the CRO lead form), used on the
-  newsletter hub and the newsletter layout. **Not on the homepage** —
-  the comic page dropped it, and the page that replaced it had its only
-  subscribe box (a Substack embed) removed on 2026-12-11, hours before
-  it became the homepage. There is no email capture on `/`.
+  newsletter hub and the newsletter layout. **On the
+  homepage too** since 2026-12-29.
 - SEO stance: migrated newsletter pages self-canonicalize via `{% seo %}`.
   The Substack copies stay live and also self-claim (Substack can't emit
   cross-domain canonicals). This is intentional — do not "fix" it with
